@@ -10,6 +10,7 @@ import dev.game.app.ui.GameApp
 import dev.game.app.ui.games.binary.binaryBlitzPlayable
 import dev.game.app.ui.games.digitspan.digitSpanPlayable
 import dev.game.app.ui.games.hiddencode.hiddenCodePlayable
+import dev.game.app.ui.games.lightsout.lightsOutPlayable
 import dev.game.app.ui.games.nim.nimPlayable
 import dev.game.app.ui.match.PlayableGame
 import dev.game.core.Rng
@@ -17,7 +18,7 @@ import java.io.File
 
 /** The games shown on the home screen; each game task adds its own (ADR-T02-1). */
 val installedGames: List<PlayableGame<*, *, *>> =
-    listOf(hiddenCodePlayable, digitSpanPlayable, binaryBlitzPlayable, nimPlayable)
+    listOf(hiddenCodePlayable, digitSpanPlayable, binaryBlitzPlayable, nimPlayable, lightsOutPlayable)
 
 /** Single activity: hosts the Compose UI. */
 class MainActivity : ComponentActivity() {
