@@ -72,6 +72,16 @@ private val MatchResult.label: Int
 @Preview
 @Composable
 private fun ResultScreenPreview() {
-    val record = MatchRecord("fake", 3, 12_345L, 65_400L, MatchResult.Won, mapOf("Jogadas" to 4))
+    val record =
+        MatchRecord(
+            gameId = "fake",
+            level = 3,
+            seed = 12_345L,
+            durationMillis = 65_400L,
+            result = MatchResult.Won,
+            metrics = mapOf("Jogadas" to PREVIEW_MOVES),
+        )
     MaterialTheme { ResultScreen(record, "Jogo de teste", onAgain = {}, onBack = {}) }
 }
+
+private const val PREVIEW_MOVES = 4

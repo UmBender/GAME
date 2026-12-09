@@ -51,8 +51,11 @@ fun GameApp(
     }
 
     when (val current = screen) {
-        Screen.Home -> HomeScreen(registry, onGameClick = { start(it.id) })
-        is Screen.Match ->
+        Screen.Home -> {
+            HomeScreen(registry, onGameClick = { start(it.id) })
+        }
+
+        is Screen.Match -> {
             key(current) {
                 MatchScreen(
                     playable = playables.getValue(current.gameId),
@@ -65,12 +68,18 @@ fun GameApp(
                     },
                 )
             }
-        is Screen.Result ->
+        }
+
+        is Screen.Result -> {
             ResultScreen(
                 record = current.record,
-                gameName = playables.getValue(current.record.gameId).game.info.name,
+                gameName =
+                    playables
+                        .getValue(current.record.gameId)
+                        .game.info.name,
                 onAgain = { start(current.record.gameId) },
                 onBack = { screen = Screen.Home },
             )
+        }
     }
 }
