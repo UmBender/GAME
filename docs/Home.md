@@ -30,16 +30,16 @@ lógica, escolhidos pelo menor custo de implementação).
 | T03 | [[T03 Progressão de nível e histórico]] | 2 | T02 | done |
 | T04 | [[T04 Fases de exibição e recordação]] | 2 | T02 | done |
 | T05 | [[T05 Grade e tabuleiro comum]] | 2 | T02 | done |
-| T06 | [[T06 Span de dígitos]] (memória) | 3 | T03, T04 | review |
+| T06 | [[T06 Span de dígitos]] (memória) | 3 | T03, T04 | done |
 | T07 | [[T07 Teste do chimpanzé]] (memória) | 3 | T03, T04, T05 | done |
 | T08 | [[T08 Padrão visual]] (memória) | 3 | T03, T04, T05 | ready |
 | T09 | [[T09 Dual N-Back]] (memória) | 3 | T03, T04, T05 | ready |
-| T10 | [[T10 Senha oculta]] (memória) | 3 | T03 | review |
-| T11 | [[T11 Apaga-luzes]] (lógica) | 3 | T03, T05 | review |
+| T10 | [[T10 Senha oculta]] (memória) | 3 | T03 | done |
+| T11 | [[T11 Apaga-luzes]] (lógica) | 3 | T03, T05 | done |
 | T12 | [[T12 Deslizante]] (lógica) | 3 | T03, T05 | done |
 | T13 | [[T13 Somas de linha e coluna]] (lógica) | 3 | T03, T05 | ready |
 | T14 | [[T14 Nim contra o app]] (lógica) | 3 | T03 | done |
-| T15 | [[T15 Blitz binário]] (lógica) | 3 | T03 | review |
+| T15 | [[T15 Blitz binário]] (lógica) | 3 | T03 | done |
 | T16 | [[T16 Batch de tasks sem acompanhamento]] (ferramenta) | 0 | T01 | done |
 | T17 | [[T17 Memória do Gradle medida]] (ferramenta) | 0 | T01, T16 | done |
 | T18 | [[T18 Ensaio do batch]] (ensaio) | 0 | T01, T16 | done |
@@ -66,11 +66,11 @@ na `main`.
 - [[ADR-T03-2 Level rules and progress wiring]] (emenda o ADR-T02-1)
 - [[ADR-T04-1 Flash phases driven by the injected clock]]
 - [[ADR-T05-1 Grid coordinates and board sizing]]
-- [[ADR-T10-1 Games reveal text on the result screen]] (emenda o ADR-T02-1)
-- [[ADR-T15-1 Timed games read the match clock]] (emenda o ADR-T02-1)
-- [[ADR-T14-1 Opponent replies are actions after a clock pause]]
-- [[ADR-T11-1 Giving up is a game action that loses]]
 - [[ADR-T07-1 Chimp test starts on the one and stands upright]]
+- [[ADR-T10-1 Games reveal text on the result screen]] (emenda o ADR-T02-1)
+- [[ADR-T11-1 Giving up is a game action that loses]]
+- [[ADR-T14-1 Opponent replies are actions after a clock pause]]
+- [[ADR-T15-1 Timed games read the match clock]] (emenda o ADR-T02-1)
 - [[ADR-T16-1 Unattended batch runner ported from popis]]
 - [[ADR-T16-2 Gradle and Android inside the batch sandbox]]
 - [[ADR-T17-1 Minimal Gradle memory and CPU]] (emenda o ADR-T16-1)
