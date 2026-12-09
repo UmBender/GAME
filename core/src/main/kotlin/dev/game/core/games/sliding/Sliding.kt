@@ -41,5 +41,5 @@ data class SlidingParams(
     val path: List<Cell>,
 ) : GameParams<SlidingState> {
     override val initialState: SlidingState
-        get() = TODO()
+        get() = SlidingState(board = path.fold(SlidingRules.solved(side), SlidingRules::slide), scramble = path.size)
 }
