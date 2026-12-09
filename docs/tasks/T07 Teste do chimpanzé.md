@@ -1,7 +1,7 @@
 ---
 id: T07
 title: Teste do chimpanzé
-status: in-progress
+status: review
 wave: 3
 branch: task/T07-chimp-test
 depends_on: ["[[T03 Progressão de nível e histórico]]", "[[T04 Fases de exibição e recordação]]", "[[T05 Grade e tabuleiro comum]]"]
@@ -110,11 +110,11 @@ Regras de toque, na ordem:
 ## Subtasks (one commit each)
 
 - [x] spec — `docs(T07): specify chimp test acceptance criteria`
-- [ ] tests — `test(T07): add failing tests for chimp test`
-- [ ] models — `feat(T07): add chimp test types`
-- [ ] behaviour — `feat(T07): implement chimp test`
-- [ ] quality — `chore(T07): pass lint and coverage ratchet`
-- [ ] docs — `docs(T07): record chimp test log`
+- [x] tests — `test(T07): add failing tests for chimp test`
+- [x] models — `feat(T07): add chimp test types`
+- [x] behaviour — `feat(T07): implement chimp test`
+- [x] quality — `chore(T07): pass lint and coverage ratchet`
+- [x] docs — `docs(T07): record chimp test log`
 
 ## Log
 
@@ -143,3 +143,31 @@ Regras de toque, na ordem:
   (`proposed`). A nota original não pedia o AC-5 (Home), que entra como
   nas T06, T10, T11, T14 e T15; *Files owned* ganhou os arquivos do
   registro e dos textos.
+- 2026-12-09 — **Testes além dos nomeados no spec:**
+  `ChimpGameTest > game is a memory game named chimp test` e
+  `ChimpGameTest > initial board places each number at its position`.
+  Num commit `test` próprio, depois dos modelos, o `MainActivityTest` e
+  o `HomeFlowTest` passaram a rolar a lista até o grupo de lógica: com o
+  terceiro jogo de memória ele sai da tela padrão do Robolectric. As
+  expectativas são as mesmas.
+- 2026-12-09 — **Implementação:** as N células saem das N primeiras
+  posições de um Fisher–Yates parcial sobre as 40 células da grade 8 × 5.
+  A exibição é `Exposure.Whole` com `endsOnInput`: o tabuleiro fica
+  aberto até o toque no 1, e o `atMillis` desse toque é o tempo de
+  memorização. Antes do 1, qualquer toque é ignorado; depois dele, tocar
+  um número já revelado é ignorado, e tocar o número errado ou uma célula
+  vazia encerra com `Lost`.
+- 2026-12-09 — **Execução em lote:** a execução sem acompanhamento parou
+  no limite de uso logo depois do commit de qualidade (10:50). O passo de
+  docs foi feito depois, com os gates rodados de novo no último commit.
+- 2026-12-09 — **Cobertura:** o `:app` subiu para 96,14%, e o limiar foi
+  de 95% para 96%.
+- 2026-12-09 — **Gates:**
+  - `./gradlew check`: verde no último commit. 289 testes: core 212
+    (incluindo 43 de propriedade), app 77 (Robolectric).
+  - `./gradlew koverVerify`: verde. `:core` 100%; `:app` 96,14% (limiar
+    96%).
+  - `./gradlew :core:test -Pfuzz`: verde, seed `6823907942616187752`.
+  - `./gradlew connectedDebugAndroidTest`: **PENDENTE**. Nenhum aparelho
+    conectado (`adb devices` vazio), então o `HomeFlowTest` não rodou.
+    Rodar de novo com o dono presente.

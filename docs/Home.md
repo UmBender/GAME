@@ -31,7 +31,7 @@ lógica, escolhidos pelo menor custo de implementação).
 | T04 | [[T04 Fases de exibição e recordação]] | 2 | T02 | done |
 | T05 | [[T05 Grade e tabuleiro comum]] | 2 | T02 | done |
 | T06 | [[T06 Span de dígitos]] (memória) | 3 | T03, T04 | review |
-| T07 | [[T07 Teste do chimpanzé]] (memória) | 3 | T03, T04, T05 | ready |
+| T07 | [[T07 Teste do chimpanzé]] (memória) | 3 | T03, T04, T05 | review |
 | T08 | [[T08 Padrão visual]] (memória) | 3 | T03, T04, T05 | ready |
 | T09 | [[T09 Dual N-Back]] (memória) | 3 | T03, T04, T05 | ready |
 | T10 | [[T10 Senha oculta]] (memória) | 3 | T03 | review |
@@ -65,6 +65,7 @@ na `main`.
 - [[ADR-T15-1 Timed games read the match clock]] (emenda o ADR-T02-1; `proposed`, pendente do dono)
 - [[ADR-T14-1 Opponent replies are actions after a clock pause]] (`proposed`, pendente do dono)
 - [[ADR-T11-1 Giving up is a game action that loses]] (`proposed`, pendente do dono)
+- [[ADR-T07-1 Chimp test starts on the one and stands upright]] (`proposed`, pendente do dono)
 
 ## Convenções do vault
 
