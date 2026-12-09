@@ -1,7 +1,7 @@
 ---
 id: T18
 title: Ensaio do batch
-status: review
+status: done
 wave: 0
 branch: task/T18-batch-rehearsal
 depends_on: ["[[T01 Fundação do projeto Android]]", "[[T16 Batch de tasks sem acompanhamento]]"]
@@ -126,3 +126,5 @@ propriedade.
   (como dentro do batch): `./gradlew check koverVerify` BUILD SUCCESSFUL;
   `batchToolTest --rerun` com 83 testes OK, sem escrita no `.batch/` real.
   Status `review`. Passo de qualidade sem commit (nada a mudar).
+- 2026-12-09 — Revisão aprovada pelo dono, que decidiu integrar o ensaio
+  na `main` (apesar do plano inicial de não integrar). Status `done`.
