@@ -1,11 +1,11 @@
 ---
 id: T15
 title: Blitz binário
-status: ready
+status: in-progress
 wave: 3
 branch: task/T15-binary-blitz
 depends_on: ["[[T03 Progressão de nível e histórico]]"]
-adrs: []
+adrs: ["[[ADR-T15-1 Timed games read the match clock]]"]
 feature:
 tutorial:
 tags: [task, game, logic]
@@ -22,35 +22,100 @@ de acertos. Catálogo lógico-matemático, categoria A (L4 em
 
 ## Spec
 
-- **AC-1** — Gerador por nível: binário → decimal (4 bits), decimal →
-  binário, hexadecimal ↔ decimal (8 bits), depois `AND`, `OR`, `XOR`,
-  `<<`, `>>` com operandos de 8 bits e, no fim, 16 bits.
-  *Testes:* `BinaryGeneratorPropTest` (operandos no número de bits do
-  nível; a resposta canônica é aceita; mesma seed → mesma questão).
+Pacotes `dev.game.core.games.binary` e `dev.game.app.ui.games.binary`. O
+tempo chega ao jogo pelas ações (`atMillis` desde o início da rodada) e o
+desenho lê o relógio da partida pelo `LocalMatchClock`:
+[[ADR-T15-1 Timed games read the match clock]].
+
+Tabela de níveis (`maxLevel = 7`, rodada de 60 s, meta de 10 acertos em
+todos os níveis):
+
+| Nível | Questões | Bits | Base dos operandos e da resposta |
+|-------|----------|------|----------------------------------|
+| 1 | binário → decimal | 4 | — |
+| 2 | decimal → binário | 4 | — |
+| 3 | hexadecimal → decimal ou decimal → hexadecimal | 8 | — |
+| 4 | `AND`, `OR`, `XOR` | 8 | binário |
+| 5 | `<<`, `>>` (deslocamento de 1 a 3) | 8 | binário |
+| 6 | `AND`, `OR`, `XOR`, `<<`, `>>` | 8 | binário |
+| 7 | `AND`, `OR`, `XOR`, `<<`, `>>` | 16 | hexadecimal |
+
+Operandos ficam em `0 until 2^bits`. O deslocamento para a esquerda não é
+cortado nos bits do nível (`11111111 << 3` = `11111111000`); números
+negativos ficam fora. A questão `i` da partida (contando de 0) vem de uma
+seed derivada da seed da partida e de `i`, então a seed e o número da
+questão a reproduzem. A questão aparece com os operandos na base pedida
+(binário com zeros à esquerda até os bits do nível; hexadecimal em
+maiúsculas); a quantidade de um deslocamento aparece em decimal.
+
+- **AC-1** — Gerador por nível, pela tabela.
+  *Testes:*
+  `BinaryGeneratorPropTest > operands fit the bits of the level for any seed level and index`,
+  `BinaryGeneratorPropTest > canonical answer is accepted for any seed level and index`,
+  `BinaryGeneratorPropTest > same seed yields same question for any seed level and index`,
+  `BinaryBlitzGameTest > levels go from four-bit binary to sixteen-bit operations`,
+  `BinaryBlitzGameTest > generate rejects a level outside the game`.
 - **AC-2** — Verificador: aceita a resposta na base pedida, ignorando
-  zeros à esquerda e caixa do hexa; rejeita a base errada.
-  *Testes:* `BinaryCheckerTest` (tabela: `0101` = `101`, `ff` = `FF`,
-  decimal no lugar de binário rejeitado).
-- **AC-3** — Rodada: termina em 60 s no `Clock`; vence o nível com
-  acertos ≥ meta do nível (começa em 10).
-  *Testes:* `BinaryGameTest > round ends at duration`,
-  `BinaryGameTest > reaching target wins`.
-- **AC-4** — Métricas: `correct`, `meanMs`, `slowest` (com seed da questão).
-  *Testes:* `BinaryGameTest > record carries correct and mean time`.
-- **AC-5** — Tela: questão, teclado adequado à base (0/1, 0–9 ou 0–F),
-  aceite automático e próxima questão na hora.
+  zeros à esquerda e caixa do hexa; rejeita a base errada, sinais,
+  prefixos, espaços e o texto vazio.
+  *Testes:* `BinaryCheckerTest > checker accepts the answer in the asked base`
+  (tabela: `0101` = `101`, `ff` = `FF`, `007` = `7`, `000` = `0`),
+  `BinaryCheckerTest > checker rejects near misses and the wrong base`
+  (decimal no lugar de binário, binário no lugar de decimal, `+101`,
+  `0x1F`, um a mais, vazio).
+- **AC-3** — Rodada: termina em 60 s (a primeira ação com `atMillis ≥
+  60 000`); vence com acertos ≥ meta do nível (10), senão perde. A
+  resposta é conferida a cada tecla: certa, conta o acerto e passa na hora
+  para a próxima questão; errada, fica digitada. Resposta depois do fim
+  da rodada não conta.
+  *Testes:* `BinaryBlitzGameTest > round ends at duration`,
+  `BinaryBlitzGameTest > reaching target wins`,
+  `BinaryBlitzGameTest > missing the target loses`,
+  `BinaryBlitzGameTest > correct answer moves to the next question`,
+  `BinaryBlitzGameTest > wrong answer keeps the question and the typed text`,
+  `BinaryBlitzGameTest > answer after the round is ignored`.
+- **AC-4** — Métricas: `Acertos`, `Média (ms)` (tempo médio por acerto,
+  da questão aparecer à resposta aceita), `Mais lenta (ms)` e
+  `Mais lenta (nº)` (o número da questão, a partir de 1, que com a seed da
+  partida a reproduz; métricas são inteiras e a seed de uma questão não
+  cabe num `Int`). Sem acertos, as três de tempo valem 0.
+  *Testes:* `BinaryBlitzGameTest > record carries correct and mean time`.
+- **AC-5** — Tela: tempo restante ("Tempo: 0:42"), acertos e meta
+  ("Acertos: 3 de 10"), a questão e o que ela pede ("binário → decimal",
+  "resposta em binário"), o texto digitado, teclado adequado à base da
+  resposta (0/1, 0–9 ou 0–9 e A–F) e "Apagar". Aceite automático, próxima
+  questão na hora; a partida acaba sozinha quando o tempo zera.
   *Testes:* `BinaryScreenTest > correct answer advances without enter`,
-  `BinaryScreenTest > keypad matches answer base`.
+  `BinaryScreenTest > keypad matches answer base`,
+  `BinaryScreenTest > erase removes the last digit`,
+  `BinaryScreenTest > round ends when time runs out`.
+- **AC-6** — O desenho de um jogo lê o relógio da partida
+  (`LocalMatchClock`, ADR-T15-1).
+  *Testes:* `MatchScreenTest > game content reads the match clock`.
+- **AC-7** — O jogo está instalado: aparece na Home, em Lógica.
+  *Testes:* `MainActivityTest > main activity lists binary blitz under logic`,
+  `HomeFlowTest > appLaunchesOnHome` (instrumentado).
 
 ## Out of scope
 
 - Complemento de dois e números negativos.
+- Pular uma questão.
 
 ## Files owned
 
 - `core/src/main/kotlin/**/games/binary/**` e testes
 - `app/src/main/kotlin/**/ui/games/binary/**` e testes
-- registro do jogo em `GameRegistry` e no mapa de telas
+- registro do jogo em `GameRegistry` e no mapa de telas:
+  `app/src/main/kotlin/dev/game/app/MainActivity.kt` (`installedGames`).
+- `app/src/main/res/values/strings.xml` — textos da tela.
+- Relógio da partida (ADR-T15-1):
+  `app/src/main/kotlin/dev/game/app/ui/match/MatchScreen.kt`,
+  `app/src/main/kotlin/dev/game/app/ui/match/LocalMatchClock.kt` e
+  `app/src/test/kotlin/dev/game/app/ui/match/MatchScreenTest.kt`.
+- `app/src/test/kotlin/dev/game/app/MainActivityTest.kt`,
+  `app/src/androidTest/kotlin/dev/game/app/HomeFlowTest.kt` (AC-7).
+- `app/build.gradle.kts` — limiar de cobertura do `:app`, se ela subir.
+- `docs/decisions/ADR-T15-1 Timed games read the match clock.md`
 
 ## Subtasks (one commit each)
 
@@ -65,3 +130,18 @@ de acertos. Catálogo lógico-matemático, categoria A (L4 em
 
 - 2026-12-08 — Proposta em [[Primeira leva de jogos]].
 - 2026-12-09 — T03 `done`: dependências cumpridas, status `ready`.
+- 2026-12-09 — Branch `task/T15-binary-blitz` sai de `task/T10-hidden-code`
+  (branches empilhadas, trabalho sem acompanhamento do dono).
+- 2026-12-09 — Spec detalhado. **DECISÃO PENDENTE DO DONO:**
+  - como o desenho de um jogo lê o relógio e como o tempo entra num jogo
+    puro: [[ADR-T15-1 Timed games read the match clock]] (`proposed`);
+  - a tabela de 7 níveis, com 16 bits em hexadecimal no último (16 dígitos
+    binários por operando ficariam longos demais na tela);
+  - a meta fixa de 10 acertos em todos os níveis: o spec dizia "começa em
+    10" e não dizia como cresce. As questões é que ficam mais difíceis, e
+    a escada de nível ajusta o resto;
+  - "slowest (com seed da questão)" virou o número da questão: a seed de
+    uma questão é um `Long` e as métricas são `Int`, mas o número da
+    questão e a seed da partida a reproduzem;
+  - o deslocamento para a esquerda não é cortado nos bits do nível.
+  As métricas usam rótulos em português, como as da T10.
