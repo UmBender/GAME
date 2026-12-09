@@ -94,6 +94,8 @@ class FlashHostTest {
         shows("Item 0")
 
         compose.onNodeWithText("Tocar").performClick()
+        // The paused frame clock recomposes only on the next frame.
+        compose.mainClock.advanceTimeByFrame()
         shows("Recordar")
         compose.onNodeWithText("Tocar").performClick()
 
