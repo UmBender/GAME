@@ -7,7 +7,11 @@ package dev.game.core.games.hiddencode
 data class Feedback(
     val exact: Int,
     val misplaced: Int,
-)
+) {
+    init {
+        require(exact >= 0 && misplaced >= 0) { "feedback counts must not be negative: $exact, $misplaced" }
+    }
+}
 
 /**
  * The feedback of [guess] against [secret], which must have the same
@@ -17,4 +21,15 @@ data class Feedback(
 fun feedback(
     secret: List<Int>,
     guess: List<Int>,
-): Feedback = TODO()
+): Feedback {
+    require(secret.size == guess.size) { "codes must have the same length: ${secret.size} and ${guess.size}" }
+    val exact = secret.indices.count { secret[it] == guess[it] }
+    val inGuess = guess.groupingBy { it }.eachCount()
+    val shared =
+        secret
+            .groupingBy { it }
+            .eachCount()
+            .entries
+            .sumOf { (symbol, count) -> minOf(count, inGuess[symbol] ?: 0) }
+    return Feedback(exact = exact, misplaced = shared - exact)
+}

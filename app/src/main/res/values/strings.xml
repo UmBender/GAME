@@ -21,4 +21,14 @@
     <string name="result_again">De novo</string>
     <string name="result_back">Voltar</string>
     <string name="grid_cell">Linha %1$d, coluna %2$d</string>
+    <string name="hidden_code_rules">%1$d casas · %2$d símbolos · %3$s</string>
+    <string name="hidden_code_repeats">com repetição</string>
+    <string name="hidden_code_no_repeats">sem repetição</string>
+    <string name="hidden_code_left">Palpites restantes: %1$d</string>
+    <string name="hidden_code_none">Nenhum palpite ainda</string>
+    <string name="hidden_code_last">Último palpite</string>
+    <string name="hidden_code_feedback">No lugar: %1$d · Fora do lugar: %2$d</string>
+    <string name="hidden_code_erase">Apagar</string>
+    <string name="hidden_code_send">Enviar</string>
+    <string name="hidden_code_reveal">Senha: %1$s</string>
 </resources>

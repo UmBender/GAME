@@ -40,6 +40,9 @@ fun ResultScreen(
         ) {
             Text(text = gameName, style = MaterialTheme.typography.titleMedium)
             Text(text = stringResource(record.result.label), style = MaterialTheme.typography.headlineLarge)
+            if (reveal != null) {
+                Text(text = reveal, style = MaterialTheme.typography.titleLarge)
+            }
             Text(text = stringResource(R.string.level, record.level))
             if (levelChange != null) {
                 Text(

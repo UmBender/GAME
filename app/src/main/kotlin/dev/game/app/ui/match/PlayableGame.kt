@@ -1,6 +1,7 @@
 package dev.game.app.ui.match
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import dev.game.core.game.Game
 import dev.game.core.game.GameParams
 import dev.game.core.game.MatchRecord
@@ -17,5 +18,8 @@ class PlayableGame<P : GameParams<S>, S, A>(
 ) {
     /** What [reveal] says about the match of [record], rebuilt from its level and seed. */
     @Composable
-    fun revealOf(record: MatchRecord): String? = TODO()
+    fun revealOf(record: MatchRecord): String? {
+        val params = remember(record) { game.generate(record.level, record.seed) }
+        return reveal(params)
+    }
 }

@@ -30,7 +30,7 @@ data class HiddenCodeState(
     val guessesUsed: Int = 0,
     val last: LastGuess? = null,
 ) {
-    val guessesLeft: Int get() = TODO()
+    val guessesLeft: Int get() = HiddenCodeGame.MAX_GUESSES - guessesUsed
 }
 
 data class HiddenCodeParams(
@@ -39,5 +39,5 @@ data class HiddenCodeParams(
     val rules: CodeRules,
     val secret: List<Int>,
 ) : GameParams<HiddenCodeState> {
-    override val initialState: HiddenCodeState get() = TODO()
+    override val initialState: HiddenCodeState get() = HiddenCodeState(secret, rules)
 }
