@@ -7,6 +7,7 @@ import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import dev.game.core.game.MatchRecord
 import dev.game.core.game.MatchResult
+import dev.game.core.progress.LevelChange
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -68,5 +69,37 @@ class ResultScreenTest {
         compose.onNodeWithText("Voltar").performClick()
 
         assertEquals(listOf("again", "back"), clicks)
+    }
+
+    @Test
+    fun `result shows level change`() {
+        compose.setContent {
+            ResultScreen(
+                record = won,
+                gameName = "Jogo de teste",
+                levelChange = LevelChange(from = 3, to = 4),
+                onAgain = {},
+                onBack = {},
+            )
+        }
+
+        compose.onNodeWithText("Nível 3 → 4").assertIsDisplayed()
+        compose.onNodeWithText("Nível mantido").assertDoesNotExist()
+    }
+
+    @Test
+    fun `result shows kept level`() {
+        compose.setContent {
+            ResultScreen(
+                record = won,
+                gameName = "Jogo de teste",
+                levelChange = LevelChange(from = 3, to = 3),
+                onAgain = {},
+                onBack = {},
+            )
+        }
+
+        compose.onNodeWithText("Nível mantido").assertIsDisplayed()
+        compose.onNodeWithText("Nível 3").assertIsDisplayed()
     }
 }

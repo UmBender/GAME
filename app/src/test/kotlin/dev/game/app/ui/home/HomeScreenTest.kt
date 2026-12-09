@@ -13,6 +13,7 @@ import dev.game.core.game.Category
 import dev.game.core.game.FakeGame
 import dev.game.core.game.GameInfo
 import dev.game.core.game.GameRegistry
+import dev.game.core.progress.GameProgress
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -73,5 +74,22 @@ class HomeScreenTest {
         compose.onNodeWithText("Nível 1").assertIsDisplayed()
         compose.onNodeWithText("Total 0 de $target").assertIsDisplayed()
         compose.onNodeWithText("Lógica").assertDoesNotExist()
+    }
+
+    @Test
+    fun `home shows level and best per game`() {
+        val registry =
+            GameRegistry(
+                listOf(
+                    FakeGame(GameInfo("pairs", "Pares", Category.MEMORY, maxLevel = 9)),
+                    FakeGame(GameInfo("sums", "Somas", Category.LOGIC, maxLevel = 9)),
+                ),
+            )
+        val progress = mapOf("pairs" to GameProgress(level = 3, best = 5))
+
+        compose.setContent { HomeScreen(registry, progressOf = { progress[it] ?: GameProgress() }) }
+
+        compose.onNodeWithText("Nível 3 · recorde 5").assertIsDisplayed()
+        compose.onNodeWithText("Nível 1 · recorde 1").assertIsDisplayed()
     }
 }
