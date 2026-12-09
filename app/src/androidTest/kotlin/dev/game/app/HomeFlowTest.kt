@@ -1,8 +1,11 @@
 package dev.game.app
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasScrollToNodeAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performScrollToNode
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Rule
 import org.junit.Test
@@ -21,6 +24,8 @@ class HomeFlowTest {
         compose.onNodeWithText("Span de dígitos").assertIsDisplayed()
         compose.onNodeWithText("Lógica").assertIsDisplayed()
         compose.onNodeWithText("Blitz binário").assertIsDisplayed()
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Nim contra o app"))
+        compose.onNodeWithText("Nim contra o app").assertIsDisplayed()
         compose.onNodeWithText("Nenhum jogo ainda").assertDoesNotExist()
     }
 }

@@ -38,8 +38,8 @@ lógica, escolhidos pelo menor custo de implementação).
 | T11 | [[T11 Apaga-luzes]] (lógica) | 3 | T03, T05 | ready |
 | T12 | [[T12 Deslizante]] (lógica) | 3 | T03, T05 | ready |
 | T13 | [[T13 Somas de linha e coluna]] (lógica) | 3 | T03, T05 | ready |
-| T14 | [[T14 Nim contra o app]] (lógica) | 3 | T03 | ready |
-| T15 | [[T15 Blitz binário]] (lógica) | 3 | T03 | done |
+| T14 | [[T14 Nim contra o app]] (lógica) | 3 | T03 | done |
+| T15 | [[T15 Blitz binário]] (lógica) | 3 | T03 | review |
 | T16 | [[T16 Batch de tasks sem acompanhamento]] (ferramenta) | 0 | T01 | done |
 | T17 | [[T17 Memória do Gradle medida]] (ferramenta) | 0 | T01, T16 | done |
 | T18 | [[T18 Ensaio do batch]] (ensaio) | 0 | T01, T16 | done |
@@ -68,6 +68,7 @@ na `main`.
 - [[ADR-T05-1 Grid coordinates and board sizing]]
 - [[ADR-T10-1 Games reveal text on the result screen]] (emenda o ADR-T02-1)
 - [[ADR-T15-1 Timed games read the match clock]] (emenda o ADR-T02-1)
+- [[ADR-T14-1 Opponent replies are actions after a clock pause]]
 - [[ADR-T16-1 Unattended batch runner ported from popis]]
 - [[ADR-T16-2 Gradle and Android inside the batch sandbox]]
 - [[ADR-T17-1 Minimal Gradle memory and CPU]] (emenda o ADR-T16-1)
