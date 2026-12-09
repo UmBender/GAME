@@ -24,7 +24,8 @@ class GridPropTest {
             }
         }
 
-    private fun cellOf(grid: Grid<*>): Arb<Cell> = Arb.bind(Arb.int(0, grid.rows - 1), Arb.int(0, grid.cols - 1), ::Cell)
+    private fun cellOf(grid: Grid<*>): Arb<Cell> =
+        Arb.bind(Arb.int(0, grid.rows - 1), Arb.int(0, grid.cols - 1), ::Cell)
 
     /** A grid and two cells inside it. */
     private val gridAndCells: Arb<Triple<Grid<Int>, Cell, Cell>> =

@@ -71,6 +71,8 @@ conta a partir de 0; listas de células saem em ordem de linha.
 - `app/src/main/kotlin/**/ui/grid/**` e testes
 - `app/src/main/res/values/strings.xml` — texto "Linha L, coluna C" da
   descrição das células (ADR-T05-1).
+- `app/build.gradle.kts` — subir o limiar de cobertura do `:app` (ver
+  *Log*).
 - `docs/decisions/ADR-T05-1 Grid coordinates and board sizing.md`
 
 ## Subtasks (one commit each)

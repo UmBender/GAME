@@ -48,37 +48,15 @@ class Grid<T> private constructor(
     /** A grid of the same shape with [transform] applied to every cell. */
     fun <R> map(transform: (Cell, T) -> R): Grid<R> = Grid(rows, cols, cells.map { transform(it, get(it)) })
 
-    /** The orthogonal neighbors of [cell] inside the grid, in row-major order. */
-    fun neighbors4(cell: Cell): List<Cell> = around(cell).filter { it.row == cell.row || it.col == cell.col }
-
-    /** The orthogonal and diagonal neighbors of [cell] inside the grid, in row-major order. */
-    fun neighbors8(cell: Cell): List<Cell> = around(cell)
-
     /** The values, one list per row. */
     fun toRows(): List<List<T>> = values.chunked(cols)
 
-    override fun equals(other: Any?): Boolean = other is Grid<*> && rows == other.rows && cols == other.cols && values == other.values
+    override fun equals(other: Any?): Boolean =
+        other is Grid<*> && rows == other.rows && cols == other.cols && values == other.values
 
     override fun hashCode(): Int = (rows * HASH_BASE + cols) * HASH_BASE + values.hashCode()
 
     override fun toString(): String = "Grid($rows × $cols, ${toRows()})"
-
-    /** The cells one step away from [cell] in any direction, inside the grid, in row-major order. */
-    private fun around(cell: Cell): List<Cell> {
-        requireInside(cell)
-        return (cell.row - 1..cell.row + 1).flatMap { row ->
-            (cell.col - 1..cell.col + 1).map { col -> Cell(row, col) }
-        }.filter { it != cell && it in this }
-    }
-
-    private fun indexOf(cell: Cell): Int {
-        requireInside(cell)
-        return cell.row * cols + cell.col
-    }
-
-    private fun requireInside(cell: Cell) {
-        require(cell in this) { "cell (${cell.row}, ${cell.col}) is outside the $rows × $cols grid" }
-    }
 
     companion object {
         private const val HASH_BASE = 31
@@ -101,4 +79,15 @@ class Grid<T> private constructor(
             return Grid(rows.size, cols, rows.flatten())
         }
     }
+}
+
+/** The index of [cell] in the row-major values; fails if it is outside the grid. */
+private fun Grid<*>.indexOf(cell: Cell): Int {
+    requireInside(cell)
+    return cell.row * cols + cell.col
+}
+
+/** Fails with the cell and the grid size when [cell] is outside the grid (ADR-T05-1). */
+internal fun Grid<*>.requireInside(cell: Cell) {
+    require(cell in this) { "cell (${cell.row}, ${cell.col}) is outside the $rows × $cols grid" }
 }
