@@ -20,4 +20,10 @@ class MainActivityTest {
         compose.onNodeWithText("Senha oculta").assertIsDisplayed()
         compose.onNodeWithText("Nenhum jogo ainda").assertDoesNotExist()
     }
+
+    @Test
+    fun `main activity lists binary blitz under logic`() {
+        compose.onNodeWithText("Lógica").assertIsDisplayed()
+        compose.onNodeWithText("Blitz binário").assertIsDisplayed()
+    }
 }
