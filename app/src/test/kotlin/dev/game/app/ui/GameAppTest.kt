@@ -77,6 +77,7 @@ class GameAppTest {
     fun `abandoning a match returns home`() {
         launch()
 
+        compose.waitForIdle()
         compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
         compose.onNodeWithText("Abandonar").performClick()
 
