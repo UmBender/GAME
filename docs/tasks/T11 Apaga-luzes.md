@@ -1,7 +1,7 @@
 ---
 id: T11
 title: Apaga-luzes
-status: todo
+status: ready
 wave: 3
 branch: task/T11-lights-out
 depends_on: ["[[T03 Progressão de nível e histórico]]", "[[T05 Grade e tabuleiro comum]]"]
@@ -65,3 +65,4 @@ não importa. Catálogo lógico-matemático, categoria F (L1 em
 ## Log
 
 - 2026-12-08 — Proposta em [[Primeira leva de jogos]].
+- 2026-12-09 — T03 e T05 `done`: dependências cumpridas, status `ready`.
