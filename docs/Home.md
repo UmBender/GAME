@@ -40,6 +40,7 @@ lógica, escolhidos pelo menor custo de implementação).
 | T13 | [[T13 Somas de linha e coluna]] (lógica) | 3 | T03, T05 | ready |
 | T14 | [[T14 Nim contra o app]] (lógica) | 3 | T03 | ready |
 | T15 | [[T15 Blitz binário]] (lógica) | 3 | T03 | ready |
+| T16 | [[T16 Batch de tasks sem acompanhamento]] (ferramenta) | 0 | T01 | done |
 
 Ordem de implementação, com a justificativa de cada posição:
 [[Primeira leva de jogos#Ordem de implementação]]. Resumo da onda 3: T10,
@@ -61,6 +62,8 @@ na `main`.
 - [[ADR-T03-2 Level rules and progress wiring]] (emenda o ADR-T02-1)
 - [[ADR-T04-1 Flash phases driven by the injected clock]]
 - [[ADR-T05-1 Grid coordinates and board sizing]]
+- [[ADR-T16-1 Unattended batch runner ported from popis]]
+- [[ADR-T16-2 Gradle and Android inside the batch sandbox]]
 
 ## Convenções do vault
 
