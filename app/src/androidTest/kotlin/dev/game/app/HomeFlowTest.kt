@@ -16,6 +16,8 @@ class HomeFlowTest {
     @Test
     fun appLaunchesOnHome() {
         compose.onNodeWithText("GAME").assertIsDisplayed()
-        compose.onNodeWithText("Nenhum jogo ainda").assertIsDisplayed()
+        compose.onNodeWithText("Memória").assertIsDisplayed()
+        compose.onNodeWithText("Senha oculta").assertIsDisplayed()
+        compose.onNodeWithText("Nenhum jogo ainda").assertDoesNotExist()
     }
 }

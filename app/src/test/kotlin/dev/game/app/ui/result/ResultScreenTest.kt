@@ -101,4 +101,22 @@ class ResultScreenTest {
         compose.onNodeWithText("Nível mantido").assertIsDisplayed()
         compose.onNodeWithText("Nível 3").assertIsDisplayed()
     }
+
+    @Test
+    fun `result shows the revealed text`() {
+        val lost = won.copy(result = MatchResult.Lost)
+
+        compose.setContent {
+            ResultScreen(
+                record = lost,
+                gameName = "Jogo de teste",
+                reveal = "Senha: 3 1 4",
+                onAgain = {},
+                onBack = {},
+            )
+        }
+
+        compose.onNodeWithText("Derrota").assertIsDisplayed()
+        compose.onNodeWithText("Senha: 3 1 4").assertIsDisplayed()
+    }
 }

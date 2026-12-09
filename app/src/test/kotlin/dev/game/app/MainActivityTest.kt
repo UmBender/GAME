@@ -14,8 +14,10 @@ class MainActivityTest {
     val compose = createAndroidComposeRule<MainActivity>()
 
     @Test
-    fun `main activity opens on home`() {
+    fun `main activity lists hidden code under memory`() {
         compose.onNodeWithText("GAME").assertIsDisplayed()
-        compose.onNodeWithText("Nenhum jogo ainda").assertIsDisplayed()
+        compose.onNodeWithText("Memória").assertIsDisplayed()
+        compose.onNodeWithText("Senha oculta").assertIsDisplayed()
+        compose.onNodeWithText("Nenhum jogo ainda").assertDoesNotExist()
     }
 }
