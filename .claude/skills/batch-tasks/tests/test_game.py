@@ -593,12 +593,35 @@ class TestRunner(unittest.TestCase):
 
         args = log.read_text().splitlines()
         props = dict(a.split("=", 1) for a in args if re.match(r"Memory\w+=", a))
-        self.assertEqual(props["MemoryHigh"], "5G")
-        self.assertEqual(props["MemoryMax"], "6G")
-        # The Gradle daemon alone takes -Xmx4g; the machine has 7 GB.
-        self.assertGreaterEqual(size(props["MemoryHigh"]), size("4G") + size("1G"))
-        self.assertLess(size(props["MemoryMax"]), size("7G"))
+        # ADR-T17-1: a cold check peaks at 2.3-2.5 GB; the machine has 7 GB
+        # shared with other sessions, so the batch is killed before it is.
+        self.assertEqual(props["MemoryHigh"], "3G")
+        self.assertEqual(props["MemoryMax"], "3584M")
+        self.assertEqual(props["MemorySwapMax"], "512M")
+        self.assertGreaterEqual(size(props["MemoryHigh"]), size("2560M"))
+        self.assertLessEqual(size(props["MemoryMax"]), size("3584M"))
         self.assertTrue(any(a.startswith("--unit=game-batch-") for a in args), args)
+
+    def test_batch_scope_caps_cpu_and_yields_priority(self):
+        repo = Repo(self)
+        fake_bin = repo.home / "bin"
+        fake_bin.mkdir()
+        log = repo.home / "systemd-run.args"
+        (fake_bin / "systemd-run").write_text(f'#!/bin/sh\nprintf "%s\\n" "$@" > {log}\n')
+        (fake_bin / "systemd-run").chmod(0o755)
+        path = f"{fake_bin}:{os.environ['PATH']}"
+
+        repo.run(BATCH_MEMORY_MAX=None, BATCH_SCOPED=None, BATCH_CPU_QUOTA=None, PATH=path)
+        props = dict(a.split("=", 1) for a in log.read_text().splitlines() if re.match(r"\w+=", a))
+
+        self.assertEqual(props["CPUQuota"], "200%")
+        self.assertEqual(props["CPUWeight"], "20")
+        self.assertEqual(props["IOWeight"], "20")
+
+        repo.run(BATCH_MEMORY_MAX=None, BATCH_SCOPED=None, BATCH_CPU_QUOTA="100%", PATH=path)
+        props = dict(a.split("=", 1) for a in log.read_text().splitlines() if re.match(r"\w+=", a))
+
+        self.assertEqual(props["CPUQuota"], "100%")
 
     def test_min_free_disk_counts_gradle_caches(self):
         repo = Repo(self)
@@ -606,6 +629,45 @@ class TestRunner(unittest.TestCase):
         r = repo.batch("check", BATCH_MIN_FREE_GB=None)
 
         self.assertRegex(r.stdout, r"disk: \d+ GB free \(min 10\)")
+
+
+# --- T17: the build itself uses little memory and CPU -------------------------
+
+PROJECT = SKILL.parents[2]
+
+
+def gradle_properties():
+    props = {}
+    for line in (PROJECT / "gradle.properties").read_text().splitlines():
+        if "=" in line and not line.lstrip().startswith("#"):
+            k, v = line.split("=", 1)
+            props[k.strip()] = v.strip()
+    return props
+
+
+class TestResources(unittest.TestCase):
+    def test_gradle_properties_minimize_memory_and_cpu(self):
+        props = gradle_properties()
+        jvm = props["org.gradle.jvmargs"].split()
+
+        for arg in ("-Xmx1280m", "-XX:MaxMetaspaceSize=768m", "-XX:+UseSerialGC", "-XX:ActiveProcessorCount=2", "-XX:CICompilerCount=2"):
+            self.assertIn(arg, jvm)
+        self.assertEqual([a for a in jvm if a.startswith("-Xmx")], ["-Xmx1280m"])
+        self.assertEqual(props["kotlin.compiler.execution.strategy"], "in-process")
+        self.assertNotIn("kotlin.daemon.jvmargs", props)
+        self.assertEqual(props["org.gradle.workers.max"], "1")
+        self.assertEqual(props["org.gradle.parallel"], "false")
+        self.assertEqual(props["org.gradle.daemon.idletimeout"], "600000")
+
+    def test_test_jvms_are_capped(self):
+        build = (PROJECT / "build.gradle.kts").read_text()
+        block = build.split("subprojects {", 1)[1]
+
+        self.assertRegex(block, r"tasks\.withType<Test>\(\)\.configureEach \{")
+        self.assertIn('maxHeapSize = "512m"', block)
+        self.assertIn("maxParallelForks = 1", block)
+        for arg in ("-XX:+UseSerialGC", "-XX:ActiveProcessorCount=1", "-XX:TieredStopAtLevel=1"):
+            self.assertIn(f'"{arg}"', block)
 
 
 if __name__ == "__main__":
