@@ -79,7 +79,7 @@ propriedade.
 ## Subtasks (one commit each)
 
 - [x] spec — `docs(T18): specify clock text acceptance criteria`
-- [ ] tests — `test(T18): add failing tests for clock text`
+- [x] tests — `test(T18): add failing tests for clock text`
 - [ ] models — `feat(T18): add clock text signature`
 - [ ] behaviour — `feat(T18): implement clock text`
 - [ ] quality — `chore(T18): pass check`
