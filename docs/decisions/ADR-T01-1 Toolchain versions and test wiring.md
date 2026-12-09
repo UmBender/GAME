@@ -1,7 +1,7 @@
 ---
 id: ADR-T01-1
 title: Toolchain versions and test wiring
-status: proposed
+status: accepted
 kind: decision
 date: 2026-12-08
 task: T01

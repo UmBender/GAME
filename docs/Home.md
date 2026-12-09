@@ -25,7 +25,7 @@ lógica, escolhidos pelo menor custo de implementação).
 
 | Id | Título | Onda | Depende de | Status |
 |----|--------|------|------------|--------|
-| T01 | [[T01 Fundação do projeto Android]] | 0 | — | ready |
+| T01 | [[T01 Fundação do projeto Android]] | 0 | — | review |
 | T02 | [[T02 Catálogo de jogos e partida comum]] | 1 | T01 | todo |
 | T03 | [[T03 Progressão de nível e histórico]] | 2 | T02 | todo |
 | T04 | [[T04 Fases de exibição e recordação]] | 2 | T02 | todo |
@@ -51,6 +51,11 @@ na `main`.
 
 - [[ADR-0001 Native Android app in Kotlin and Jetpack Compose]]
 - [[ADR-0002 Pure core module and Android app module]]
+
+## Decisões das tasks
+
+- [[ADR-T01-1 Toolchain versions and test wiring]]
+- [[ADR-T01-2 Compile against SDK 37]] (emenda o ADR-0001)
 
 ## Convenções do vault
 

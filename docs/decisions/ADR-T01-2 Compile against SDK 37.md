@@ -1,7 +1,7 @@
 ---
 id: ADR-T01-2
 title: Compile against SDK 37
-status: proposed
+status: accepted
 kind: decision
 date: 2026-12-08
 task: T01

@@ -1,7 +1,7 @@
 ---
 id: T01
 title: Fundação do projeto Android
-status: in-progress
+status: review
 wave: 0
 branch: task/T01-android-foundation
 depends_on: []
@@ -92,12 +92,12 @@ Versões, pacotes e ligação dos testes: [[ADR-T01-1 Toolchain versions and tes
 
 ## Subtasks (one commit each)
 
-- [ ] spec — `docs(T01): specify android foundation acceptance criteria`
-- [ ] tests — `test(T01): add failing tests for rng, clock and purity`
-- [ ] models — `feat(T01): add gradle modules, rng and clock types`
-- [ ] behaviour — `feat(T01): implement rng, clock and home screen`
-- [ ] quality — `chore(T01): pass ktlint, detekt, lint and coverage`
-- [ ] docs — `docs(T01): record android foundation log`
+- [x] spec — `docs(T01): specify android foundation acceptance criteria`
+- [x] tests — `test(T01): add failing tests for rng, clock and purity`
+- [x] models — `feat(T01): add gradle modules, rng and clock types`
+- [x] behaviour — `feat(T01): implement rng, clock and home screen`
+- [x] quality — `chore(T01): pass ktlint, detekt, lint and coverage`
+- [x] docs — `docs(T01): record android foundation log`
 
 ## Log
 
@@ -105,3 +105,52 @@ Versões, pacotes e ligação dos testes: [[ADR-T01-1 Toolchain versions and tes
 - 2026-12-08 — `main` não tinha commits: commit inicial `docs: bootstrap
   process docs and obsidian vault` com o vault e o processo, base da
   branch. Spec detalhado e ADR-T01-1 criado.
+- 2026-12-08 — **compileSdk.** O Compose BOM estável (2026.12.00) exige
+  `compileSdk` 37.1+, em conflito com o `compileSdk 35` do ADR-0001. O dono
+  escolheu compilar contra 37.2 e manter `targetSdk 35`:
+  [[ADR-T01-2 Compile against SDK 37]] (emenda o ADR-0001). Plataforma
+  `android-37.2` e build-tools 37.0.0 instaladas via `sdkmanager`.
+- 2026-12-08 — **Build no commit de testes.** O passo de testes trouxe o
+  build do Gradle (wrapper, catálogo, módulos, manifesto mínimo): sem ele
+  nenhum teste roda. Vermelho pelo motivo certo: só faltavam `Rng`,
+  `FakeClock`, `SourceRules`, `HomeScreen` e `MainActivity`.
+- 2026-12-08 — **Testes corrigidos em commits `test` próprios** (nenhum
+  afrouxado):
+  - `PropConfig`: opt-in de `ExperimentalKotest` (o `PropTestConfig` é
+    experimental na Kotest 6 e o aviso quebrava `allWarningsAsErrors`).
+  - Telas: `createComposeRule`/`createAndroidComposeRule` v1 estão
+    depreciados; troca para os de `junit4.v2`.
+  - `RngPropTest` **não rodava**: o corpo `= runBlocking { checkAll(...) }`
+    devolvia o resultado do `checkAll`, e o JUnit Jupiter ignora sem aviso
+    métodos de teste que não retornam `void`. Corpos em bloco; os 3 testes
+    passaram a rodar (e falharam com `TODO()` antes do comportamento).
+    Todo `*PropTest` futuro precisa do corpo em bloco.
+  - `HomeFlowTest`: o D8 recusa espaço em nome de método antes do DEX 040
+    (`minSdk` < 30). Nome `appLaunchesOnHome`; exceção registrada no
+    ADR-T01-1 e no AC-6.
+- 2026-12-08 — **Testes além do spec:** `RngTest > rng with a known seed
+  yields the pinned SplitMix64 values`, `RngTest > nextInt over the full int
+  range stays within bounds`, `FakeClockTest > fake clock is usable where a
+  clock is injected`, `MainActivityTest > main activity opens on home`
+  (Robolectric, AC-6).
+- 2026-12-08 — **Qualidade.** Lint: regras de backup
+  (`data_extraction_rules.xml`, `backup_rules.xml`: nada sai do aparelho);
+  `OldTargetApi` desligado (decisão do ADR-T01-2); `ObsoleteSdkInt`
+  ignorado só para `mipmap-anydpi-v26` em `app/lint.xml`, porque mover o
+  ícone adaptativo para `mipmap-anydpi` faz o AGP 9.5 descartá-lo e o
+  manifesto não linka. Detekt: `UnusedPrivateMember` ignora `@Preview`.
+  `testReleaseUnitTest` não roda no `check` (o AGP 9 só liga os testes de
+  unidade do `debug`).
+- 2026-12-08 — **Gates:**
+  - `./gradlew check`: verde no último commit e num clone limpo da branch
+    (AC-0). 27 testes: core 25 (incluindo 3 de propriedade), app 2
+    (Robolectric).
+  - `./gradlew koverVerify`: verde. Limiares novos: `:core` 100%, `:app`
+    80% (medido 80,77%).
+  - `./gradlew :core:test -Pfuzz`: verde, 100 000 iterações, seed
+    `5715863718066179815`.
+  - `./gradlew assembleDebugAndroidTest`: verde.
+- 2026-12-08 — **Pendente (sem aparelho plugado):**
+  `./gradlew connectedDebugAndroidTest` (`HomeFlowTest`, AC-6) e
+  `./gradlew installDebug` (AC-7) não foram rodados. O dono precisa
+  rodá-los com o celular no `adb` antes de marcar `done`.
