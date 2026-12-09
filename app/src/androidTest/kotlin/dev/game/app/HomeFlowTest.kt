@@ -18,6 +18,7 @@ class HomeFlowTest {
         compose.onNodeWithText("GAME").assertIsDisplayed()
         compose.onNodeWithText("Memória").assertIsDisplayed()
         compose.onNodeWithText("Senha oculta").assertIsDisplayed()
+        compose.onNodeWithText("Span de dígitos").assertIsDisplayed()
         compose.onNodeWithText("Lógica").assertIsDisplayed()
         compose.onNodeWithText("Blitz binário").assertIsDisplayed()
         compose.onNodeWithText("Nenhum jogo ainda").assertDoesNotExist()
