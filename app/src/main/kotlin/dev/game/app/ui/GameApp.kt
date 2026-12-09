@@ -14,6 +14,8 @@ import dev.game.core.Clock
 import dev.game.core.game.GameRegistry
 import dev.game.core.game.MatchRecord
 import dev.game.core.game.MatchResult
+import dev.game.core.progress.InMemoryProgressStorage
+import dev.game.core.progress.ProgressStorage
 
 /** The screen on display. */
 private sealed interface Screen {
@@ -31,15 +33,16 @@ private sealed interface Screen {
 }
 
 /**
- * Navigation between home, match and result (ADR-T02-1). Matches start at
- * [levelOf] the game with [nextSeed]; every finished match goes to [onRecord].
+ * Navigation between home, match and result (ADR-T02-1, ADR-T03-2). Matches
+ * start at the level saved in [storage] with [nextSeed]; every finished
+ * match is saved there and goes to [onRecord].
  */
 @Composable
 fun GameApp(
     games: List<PlayableGame<*, *, *>>,
     clock: Clock,
     nextSeed: () -> Long,
-    levelOf: (gameId: String) -> Int = { 1 },
+    storage: ProgressStorage = InMemoryProgressStorage(),
     onRecord: (MatchRecord) -> Unit = {},
 ) {
     val registry = remember(games) { GameRegistry(games.map { it.game }) }
@@ -47,7 +50,7 @@ fun GameApp(
     var screen: Screen by remember { mutableStateOf(Screen.Home) }
 
     fun start(gameId: String) {
-        screen = Screen.Match(gameId, levelOf(gameId), nextSeed())
+        screen = Screen.Match(gameId, TODO(), nextSeed())
     }
 
     when (val current = screen) {

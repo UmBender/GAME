@@ -7,7 +7,9 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.material3.MaterialTheme
 import dev.game.app.ui.GameApp
 import dev.game.app.ui.match.PlayableGame
+import dev.game.app.storage.ProgressStore
 import dev.game.core.Rng
+import java.io.File
 
 /** The games shown on the home screen; each game task adds its own (ADR-T02-1). */
 val installedGames: List<PlayableGame<*, *, *>> = emptyList()
@@ -24,6 +26,7 @@ class MainActivity : ComponentActivity() {
                     games = installedGames,
                     clock = RealClock,
                     nextSeed = seeds::nextLong,
+                    storage = ProgressStore(File(filesDir, "progress.json")),
                 )
             }
         }
