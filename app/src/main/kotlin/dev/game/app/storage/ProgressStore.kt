@@ -1,8 +1,14 @@
 package dev.game.app.storage
 
+import android.util.AtomicFile
+import dev.game.core.game.MatchRecord
+import dev.game.core.game.MatchResult
+import dev.game.core.progress.GameProgress
 import dev.game.core.progress.ProgressBook
 import dev.game.core.progress.ProgressStorage
+import kotlinx.serialization.json.Json
 import java.io.File
+import java.io.IOException
 
 /**
  * The progress book in [file], as versioned JSON (ADR-T03-1). Bad or
@@ -11,7 +17,67 @@ import java.io.File
 class ProgressStore(
     private val file: File,
 ) : ProgressStorage {
-    override fun load(): ProgressBook = TODO()
+    private val atomic = AtomicFile(file)
+    private val badFile = File(file.path + BAD_SUFFIX)
 
-    override fun save(book: ProgressBook): Unit = TODO()
+    override fun load(): ProgressBook {
+        if (!file.exists()) return ProgressBook()
+        val text = atomic.readFully().decodeToString()
+        return try {
+            decode(text)
+        } catch (
+            // Bad data is the expected case here, not an error to report: it is
+            // kept in the .bad file. SerializationException is an
+            // IllegalArgumentException, and so is a value the core types refuse.
+            @Suppress("SwallowedException") error: IllegalArgumentException,
+        ) {
+            badFile.writeText(text)
+            ProgressBook()
+        }
+    }
+
+    override fun save(book: ProgressBook) {
+        val bytes = json.encodeToString(StoredFileV1.serializer(), book.toStored()).encodeToByteArray()
+        val stream = atomic.startWrite()
+        try {
+            stream.write(bytes)
+            atomic.finishWrite(stream)
+        } catch (error: IOException) {
+            atomic.failWrite(stream)
+            throw error
+        }
+    }
+
+    private fun decode(text: String): ProgressBook {
+        val version = lenient.decodeFromString(StoredVersion.serializer(), text).version
+        require(version == VERSION) { "unknown progress format version: $version" }
+        return json.decodeFromString(StoredFileV1.serializer(), text).toBook()
+    }
+
+    private companion object {
+        const val BAD_SUFFIX = ".bad"
+        val json = Json
+        val lenient = Json { ignoreUnknownKeys = true }
+    }
 }
+
+private const val VERSION = 1
+
+private fun ProgressBook.toStored() =
+    StoredFileV1(
+        version = VERSION,
+        progress = progress.mapValues { (_, p) -> StoredProgress(p.level, p.best, p.lossStreak) },
+        history =
+            history.map {
+                StoredRecord(it.gameId, it.level, it.seed, it.durationMillis, it.result.name, it.metrics)
+            },
+    )
+
+private fun StoredFileV1.toBook() =
+    ProgressBook(
+        progress = progress.mapValues { (_, p) -> GameProgress(p.level, p.best, p.lossStreak) },
+        history =
+            history.map {
+                MatchRecord(it.gameId, it.level, it.seed, it.durationMillis, MatchResult.valueOf(it.result), it.metrics)
+            },
+    )

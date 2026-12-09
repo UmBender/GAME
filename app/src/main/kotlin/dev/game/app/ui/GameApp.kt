@@ -15,6 +15,7 @@ import dev.game.core.game.GameRegistry
 import dev.game.core.game.MatchRecord
 import dev.game.core.game.MatchResult
 import dev.game.core.progress.InMemoryProgressStorage
+import dev.game.core.progress.LevelChange
 import dev.game.core.progress.ProgressStorage
 
 /** The screen on display. */
@@ -29,6 +30,7 @@ private sealed interface Screen {
 
     data class Result(
         val record: MatchRecord,
+        val levelChange: LevelChange,
     ) : Screen
 }
 
@@ -47,15 +49,29 @@ fun GameApp(
 ) {
     val registry = remember(games) { GameRegistry(games.map { it.game }) }
     val playables = remember(games) { games.associateBy { it.game.info.id } }
+    var book by remember(storage) { mutableStateOf(storage.load()) }
     var screen: Screen by remember { mutableStateOf(Screen.Home) }
 
     fun start(gameId: String) {
-        screen = Screen.Match(gameId, TODO(), nextSeed())
+        val maxLevel = playables.getValue(gameId).game.info.maxLevel
+        screen = Screen.Match(gameId, book.progressOf(gameId).level.coerceAtMost(maxLevel), nextSeed())
+    }
+
+    fun finish(record: MatchRecord) {
+        book = book.record(record, playables.getValue(record.gameId).game)
+        storage.save(book)
+        onRecord(record)
+        screen =
+            if (record.result == MatchResult.Abandoned) {
+                Screen.Home
+            } else {
+                Screen.Result(record, LevelChange(from = record.level, to = book.progressOf(record.gameId).level))
+            }
     }
 
     when (val current = screen) {
         Screen.Home -> {
-            HomeScreen(registry, onGameClick = { start(it.id) })
+            HomeScreen(registry, progressOf = book::progressOf, onGameClick = { start(it.id) })
         }
 
         is Screen.Match -> {
@@ -65,10 +81,7 @@ fun GameApp(
                     level = current.level,
                     seed = current.seed,
                     clock = clock,
-                    onFinished = { record ->
-                        onRecord(record)
-                        screen = if (record.result == MatchResult.Abandoned) Screen.Home else Screen.Result(record)
-                    },
+                    onFinished = ::finish,
                 )
             }
         }
@@ -80,6 +93,7 @@ fun GameApp(
                     playables
                         .getValue(current.record.gameId)
                         .game.info.name,
+                levelChange = current.levelChange,
                 onAgain = { start(current.record.gameId) },
                 onBack = { screen = Screen.Home },
             )

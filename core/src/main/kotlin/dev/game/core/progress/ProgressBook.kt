@@ -9,13 +9,18 @@ data class ProgressBook(
     val history: List<MatchRecord> = emptyList(),
 ) {
     /** The progress of [gameId]; a game never played starts at level 1. */
-    fun progressOf(gameId: String): GameProgress = TODO()
+    fun progressOf(gameId: String): GameProgress = progress[gameId] ?: GameProgress()
 
     /** The book after [record] of [game], by the game's own level rule. */
     fun record(
         record: MatchRecord,
         game: Game<*, *, *>,
-    ): ProgressBook = TODO()
+    ): ProgressBook {
+        val gameId = game.info.id
+        require(record.gameId == gameId) { "record of ${record.gameId} given with game $gameId" }
+        val next = game.levelRule.next(progressOf(gameId), record, game.info.maxLevel)
+        return ProgressBook(progress = progress + (gameId to next), history = history + record)
+    }
 }
 
 /** Where the [ProgressBook] is kept between app runs. */
@@ -29,7 +34,11 @@ interface ProgressStorage {
 class InMemoryProgressStorage(
     initial: ProgressBook = ProgressBook(),
 ) : ProgressStorage {
-    override fun load(): ProgressBook = TODO()
+    private var book: ProgressBook = initial
 
-    override fun save(book: ProgressBook): Unit = TODO()
+    override fun load(): ProgressBook = book
+
+    override fun save(book: ProgressBook) {
+        this.book = book
+    }
 }
