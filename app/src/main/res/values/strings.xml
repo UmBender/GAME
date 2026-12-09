@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GAME</string>
+    <string name="home_empty">Nenhum jogo ainda</string>
+</resources>
