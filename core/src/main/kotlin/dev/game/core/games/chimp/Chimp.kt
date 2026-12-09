@@ -23,7 +23,7 @@ data class ChimpState(
     val missed: Cell? = null,
 ) {
     /** How many numbers the board holds. */
-    val count: Int get() = TODO()
+    val count: Int get() = board.cells.count { board[it] != null }
 }
 
 /** Numbers 1 to N on the board: `positions[i]` holds the number `i + 1`. */
@@ -32,5 +32,9 @@ data class ChimpParams(
     override val seed: Long,
     val positions: List<Cell>,
 ) : GameParams<ChimpState> {
-    override val initialState: ChimpState get() = TODO()
+    override val initialState: ChimpState
+        get() {
+            val numbers = positions.withIndex().associate { (index, cell) -> cell to index + 1 }
+            return ChimpState(Grid.of(ChimpGame.ROWS, ChimpGame.COLS) { numbers[it] })
+        }
 }
