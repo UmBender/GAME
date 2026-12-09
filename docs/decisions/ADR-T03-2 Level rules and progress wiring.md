@@ -1,7 +1,7 @@
 ---
 id: ADR-T03-2
 title: Level rules and progress wiring
-status: proposed
+status: accepted
 kind: decision
 date: 2026-12-09
 task: T03

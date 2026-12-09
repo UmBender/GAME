@@ -1,7 +1,7 @@
 ---
 id: T03
 title: Progressão de nível e histórico
-status: in-progress
+status: review
 wave: 2
 branch: task/T03-level-progress
 depends_on: ["[[T02 Catálogo de jogos e partida comum]]"]
@@ -93,6 +93,7 @@ maior nível já alcançado.
   — trocar `levelOf` pelo `ProgressStorage` e criar o `ProgressStore`
   (ADR-T03-2).
 - `app/src/main/res/values/strings.xml` — textos de nível e recorde.
+- `core/build.gradle.kts` — `jvmDefault = NO_COMPATIBILITY` (ver *Log*).
 - Testes correspondentes em `app/src/test/**` (`GameAppTest`,
   `HomeScreenTest`, `ResultScreenTest`, `ProgressStoreTest`).
 - `docs/decisions/ADR-T03-1 Progress stored as a versioned JSON file.md`,
@@ -101,15 +102,15 @@ maior nível já alcançado.
 ## Subtasks (one commit each)
 
 - [x] spec — `docs(T03): specify level ladder and progress store`
-- [ ] tests — `test(T03): add failing tests for ladder and store`
-- [ ] models — `feat(T03): add ladder and progress types`
-- [ ] behaviour — `feat(T03): implement ladder, store and level display`
-- [ ] quality — `chore(T03): pass lint and coverage ratchet`
-- [ ] docs — `docs(T03): record progress log`
+- [x] tests — `test(T03): add failing tests for ladder and store`
+- [x] models — `feat(T03): add ladder and progress types`
+- [x] behaviour — `feat(T03): implement ladder, store and level display`
+- [x] quality — `chore(T03): pass lint and coverage ratchet`
+- [x] docs — `docs(T03): record progress log`
 
 y`
-- [ ] quality — `chore(T03): pass lint and coverage ratchet`
-- [ ] docs — `docs(T03): record progress log`
+- [x] quality — `chore(T03): pass lint and coverage ratchet`
+- [x] docs — `docs(T03): record progress log`
 
 ## Log
 
@@ -122,3 +123,38 @@ y`
   `build.gradle.kts` raiz, `Game.kt`, `GameApp.kt`, `MainActivity.kt` e
   `strings.xml` (motivo em cada item): o progresso só chega às telas pela
   navegação e pela activity, que a nota original não listava.
+- 2026-12-09 — **Teste além do spec:**
+  `LevelLadderTest > game progress starts at level one`. Os `GameAppTest`
+  da T02 passaram a receber um `InMemoryProgressStorage` explícito, sem
+  mudar nenhuma asserção.
+- 2026-12-09 — **Teste corrigido em commit `test` próprio** (nenhum
+  afrouxado): o `LevelLadderPropTest` descartava o resultado de um `fold`,
+  e o Kotlin 2.5 acusa valor de retorno não usado (erro com
+  `allWarningsAsErrors`). Virou um laço que confere cada passo.
+- 2026-12-09 — **`LevelChange` mudou de lugar:** de `core/.../progress`
+  para `app/.../ui/result`. Só a tela de resultado e o `GameApp` o usam, e
+  no `:core` ele era a única classe sem teste (cobertura 97,1% < 100%). O
+  `ResultScreenTest` só trocou o import. O ADR-T03-2 já descrevia o
+  `LevelChange` só no lado do `GameApp`.
+- 2026-12-09 — **`jvmDefault = NO_COMPATIBILITY` no `:core`:** o
+  `Game.levelRule` é o primeiro membro com padrão numa interface do
+  `:core`, e o Kotlin gerava uma ponte `Game$DefaultImpls` para chamadas
+  vindas de Java, que nunca roda (o `:core` não tem código Java). Sem a
+  ponte, a cobertura do `:core` volta a 100%. `core/build.gradle.kts`
+  entrou em *Files owned*.
+- 2026-12-09 — **Formato gravado:** um teste fixa o texto literal da
+  versão 1 (`ProgressStoreTest > stored format is versioned json`).
+  Qualquer mudança de formato precisa da versão 2 e de migração
+  ([[ADR-T03-1 Progress stored as a versioned JSON file]]).
+- 2026-12-09 — **Gates:**
+  - `./gradlew check`: verde no último commit. 105 testes: core 75
+    (incluindo 10 de propriedade), app 30 (Robolectric).
+  - `./gradlew koverVerify`: verde. `:core` 100%; `:app` subiu de 88,20%
+    para 90,42%, limiar de 88% para 90%.
+  - `./gradlew :core:test -Pfuzz`: verde, 100 000 iterações, seed
+    `-4302616411053712278`.
+- 2026-12-09 — **Pendente:** `./gradlew connectedDebugAndroidTest` falhou
+  com "No compose hierarchies found" porque o tablet plugado (`HVA7295T`)
+  estava com a tela bloqueada por PIN (`isKeyguardShowing=true`, sem crash
+  no logcat). O dono precisa desbloquear o aparelho e rodar de novo antes
+  de marcar `done`.

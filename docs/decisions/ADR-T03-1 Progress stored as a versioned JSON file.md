@@ -1,7 +1,7 @@
 ---
 id: ADR-T03-1
 title: Progress stored as a versioned JSON file
-status: proposed
+status: accepted
 kind: decision
 date: 2026-12-09
 task: T03
