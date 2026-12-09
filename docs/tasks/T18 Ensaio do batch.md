@@ -81,8 +81,10 @@ propriedade.
 - [x] spec — `docs(T18): specify clock text acceptance criteria`
 - [x] tests — `test(T18): add failing tests for clock text`
 - [x] models — `feat(T18): add clock text signature`
-- [ ] behaviour — `feat(T18): implement clock text`
-- [ ] quality — `chore(T18): pass check`
+- [x] behaviour — `feat(T18): implement clock text` (d9d1d5e)
+- [ ] quality — `chore(T18): pass check` — sem commit: `check` e
+  `koverVerify` verdes sem nenhuma mudança a fazer (o `TODO()` saiu no
+  passo de comportamento).
 - [ ] docs — `docs(T18): record clock text log`
 
 ## Log
@@ -93,3 +95,28 @@ propriedade.
 - 2026-12-09 — Spec: `docs/Home.md` entrou em *Files owned* porque o passo
   de docs atualiza o status da task nessa tabela (skill `implement-task`).
   Nenhum ADR novo.
+- 2026-12-09 — Sessão de fase 2 (impl, modelo haiku). Passo de
+  comportamento em d9d1d5e: `formatClock` com aritmética inteira,
+  `require(millis >= 0)` e `padStart`, sem `String.format`. Nenhum teste
+  foi reparado: `TEST REPAIR:` não se aplica, e nenhuma decisão de
+  comportamento foi contestada. `DECISÃO PENDENTE DO DONO:` não se aplica.
+- 2026-12-09 — Gates: `./gradlew :core:test --tests '*ClockTextTest'`
+  verde. `./gradlew check koverVerify` verde **só com `BATCH_ROOT`
+  desligado no ambiente** (`env -u BATCH_ROOT`): BUILD SUCCESSFUL; cobertura
+  do `:core` em 100% (limiar mantido, sem subir); `:app` (limiar 91) sem
+  mudança. Com `BATCH_ROOT` definido (como o runner exporta na sessão),
+  `batchToolTest` falha em 1 de 81 testes (`ApproveToolTest`), porque o
+  helper `Repo.env` herda `BATCH_ROOT` e `approve.py` escreve no
+  repositório real. Bug que já está na `main`: `docs/tasks/T20 Teste do
+  runner herda BATCH_ROOT.md`. Não foi corrigido aqui.
+- 2026-12-09 — BLOCKED (batch, owner): o gate `./gradlew check` fica
+  vermelho dentro do batch por causa do bug de T20, que está fora de
+  *Files owned* desta task. Opções: (a) o dono autoriza T20 a rodar antes
+  e esta task é retomada depois dela; (b) aceitar o `review` com este
+  achado registrado. Recomendado: (a) — a correção é uma linha no
+  `Repo.env` de `test_batch.py`, mais um teste de regressão, e não toca o
+  comportamento do `approve.py`. Os passos de docs (status `review`,
+  `docs/Home.md`) continuam pendentes até a decisão.
+- 2026-12-09 — Manual checks: nenhum (sem tela). Instrumentado:
+  `connectedDebugAndroidTest` **PENDENTE** (esta task não tem testes
+  instrumentados; não foi rodado no batch, por regra).
