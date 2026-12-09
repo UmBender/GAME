@@ -5,7 +5,17 @@ class GameRegistry(
     val games: List<Game<*, *, *>>,
 ) {
     /** Game infos grouped by category, in [Category] order, leaving out empty groups. */
-    fun byCategory(): Map<Category, List<GameInfo>> = TODO()
+    private val byId: Map<String, Game<*, *, *>> = games.associateBy { it.info.id }
 
-    operator fun get(id: String): Game<*, *, *>? = TODO()
+    init {
+        val repeated = games.groupBy { it.info.id }.filterValues { it.size > 1 }.keys
+        require(repeated.isEmpty()) { "repeated game ids: ${repeated.joinToString()}" }
+    }
+
+    fun byCategory(): Map<Category, List<GameInfo>> =
+        Category.entries
+            .associateWith { category -> games.map { it.info }.filter { it.category == category } }
+            .filterValues { it.isNotEmpty() }
+
+    operator fun get(id: String): Game<*, *, *>? = byId[id]
 }

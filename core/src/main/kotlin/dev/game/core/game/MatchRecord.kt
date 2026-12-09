@@ -11,4 +11,9 @@ data class MatchRecord(
     val durationMillis: Long,
     val result: MatchResult,
     val metrics: Map<String, Int>,
-)
+) {
+    init {
+        require(level >= 1) { "level must be at least 1: $level" }
+        require(durationMillis >= 0) { "duration must not be negative: $durationMillis ms" }
+    }
+}

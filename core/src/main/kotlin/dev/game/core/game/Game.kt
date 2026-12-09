@@ -15,7 +15,13 @@ data class GameInfo(
     val name: String,
     val category: Category,
     val maxLevel: Int,
-)
+) {
+    init {
+        require(id.isNotBlank()) { "game id must not be blank" }
+        require(name.isNotBlank()) { "game name must not be blank: $id" }
+        require(maxLevel >= 1) { "max level must be at least 1: $id has $maxLevel" }
+    }
+}
 
 /** What [Game.generate] returns: the level and seed that made it, and the initial state. */
 interface GameParams<S> {

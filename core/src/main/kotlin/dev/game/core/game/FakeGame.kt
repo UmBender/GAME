@@ -1,9 +1,15 @@
 package dev.game.core.game
 
+import dev.game.core.Rng
+
 /** A move of [FakeGame]: adds [amount] (at least 1) to the total. */
 data class FakeAction(
     val amount: Int,
-)
+) {
+    init {
+        require(amount >= 1) { "a move adds at least 1: $amount" }
+    }
+}
 
 data class FakeState(
     val target: Int,
@@ -16,7 +22,7 @@ data class FakeParams(
     override val seed: Long,
     val target: Int,
 ) : GameParams<FakeState> {
-    override val initialState: FakeState get() = TODO()
+    override val initialState: FakeState get() = FakeState(target, total = 0, moves = 0)
 }
 
 /**
@@ -30,19 +36,29 @@ class FakeGame(
     override fun generate(
         level: Int,
         seed: Long,
-    ): FakeParams = TODO()
+    ): FakeParams {
+        require(level in 1..info.maxLevel) { "level must be in 1..${info.maxLevel}: $level" }
+        return FakeParams(level, seed, target = Rng(seed).nextInt(level, level * TARGET_SPREAD))
+    }
 
     override fun apply(
         state: FakeState,
         action: FakeAction,
-    ): FakeState = TODO()
+    ): FakeState = state.copy(total = state.total + action.amount, moves = state.moves + 1)
 
-    override fun outcome(state: FakeState): Outcome = TODO()
+    override fun outcome(state: FakeState): Outcome =
+        when {
+            state.total < state.target -> Outcome.Playing
+            state.total == state.target -> Outcome.Won
+            else -> Outcome.Lost
+        }
 
-    override fun metrics(state: FakeState): Map<String, Int> = TODO()
+    override fun metrics(state: FakeState): Map<String, Int> = mapOf("Jogadas" to state.moves)
 
     companion object {
         /** The canonical answer: one move with the whole target. */
-        fun solution(params: FakeParams): List<FakeAction> = TODO()
+        fun solution(params: FakeParams): List<FakeAction> = listOf(FakeAction(params.target))
+
+        private const val TARGET_SPREAD = 10
     }
 }

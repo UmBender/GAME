@@ -2,4 +2,19 @@
 <resources>
     <string name="app_name">GAME</string>
     <string name="home_empty">Nenhum jogo ainda</string>
+    <string name="category_memory">Memória</string>
+    <string name="category_logic">Lógica</string>
+    <string name="level">Nível %1$d</string>
+    <string name="abandon_title">Abandonar a partida?</string>
+    <string name="abandon_text">A partida fica registrada como abandonada.</string>
+    <string name="abandon_confirm">Abandonar</string>
+    <string name="abandon_cancel">Continuar</string>
+    <string name="result_won">Vitória</string>
+    <string name="result_lost">Derrota</string>
+    <string name="result_abandoned">Abandonada</string>
+    <string name="result_duration">Duração: %1$s</string>
+    <string name="result_metric">%1$s: %2$d</string>
+    <string name="result_seed">Seed: %1$d</string>
+    <string name="result_again">De novo</string>
+    <string name="result_back">Voltar</string>
 </resources>

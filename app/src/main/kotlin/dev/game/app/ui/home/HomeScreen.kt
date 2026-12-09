@@ -1,7 +1,24 @@
 package dev.game.app.ui.home
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Card
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import dev.game.app.R
+import dev.game.core.game.Category
+import dev.game.core.game.FakeGame
 import dev.game.core.game.GameInfo
 import dev.game.core.game.GameRegistry
 
@@ -11,4 +28,66 @@ fun HomeScreen(
     registry: GameRegistry,
     modifier: Modifier = Modifier,
     onGameClick: (GameInfo) -> Unit = {},
-): Unit = TODO()
+) {
+    val groups = registry.byCategory()
+    Surface(modifier = modifier.fillMaxSize()) {
+        LazyColumn(
+            modifier = Modifier.safeDrawingPadding().padding(horizontal = 24.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            item {
+                Text(
+                    text = stringResource(R.string.app_name),
+                    style = MaterialTheme.typography.headlineLarge,
+                    modifier = Modifier.padding(top = 24.dp),
+                )
+            }
+            if (groups.isEmpty()) {
+                item {
+                    Text(
+                        text = stringResource(R.string.home_empty),
+                        style = MaterialTheme.typography.bodyLarge,
+                    )
+                }
+            }
+            groups.forEach { (category, games) ->
+                item(key = category) {
+                    Text(
+                        text = stringResource(category.label),
+                        style = MaterialTheme.typography.titleMedium,
+                        modifier = Modifier.padding(top = 12.dp),
+                    )
+                }
+                items(games, key = { it.id }) { info ->
+                    Card(onClick = { onGameClick(info) }, modifier = Modifier.fillMaxWidth()) {
+                        Text(
+                            text = info.name,
+                            style = MaterialTheme.typography.bodyLarge,
+                            modifier = Modifier.padding(16.dp),
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+private val Category.label: Int
+    get() =
+        when (this) {
+            Category.MEMORY -> R.string.category_memory
+            Category.LOGIC -> R.string.category_logic
+        }
+
+@Preview
+@Composable
+private fun HomeScreenPreview() {
+    val registry =
+        GameRegistry(
+            listOf(
+                FakeGame(GameInfo("span", "Span de dígitos", Category.MEMORY, maxLevel = 1)),
+                FakeGame(),
+            ),
+        )
+    MaterialTheme { HomeScreen(registry) }
+}
