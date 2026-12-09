@@ -51,4 +51,9 @@
     <string name="digit_span_direct">Digite na mesma ordem</string>
     <string name="digit_span_reverse">Digite na ordem inversa</string>
     <string name="digit_span_erase">Apagar</string>
+    <string name="nim_pile">Pilha %1$d: %2$d</string>
+    <string name="nim_stick">Pilha %1$d, palito %2$d</string>
+    <string name="nim_your_turn">Sua vez</string>
+    <string name="nim_app_thinking">O app está pensando…</string>
+    <string name="nim_app_took">O app tirou %1$d da pilha %2$d</string>
 </resources>
