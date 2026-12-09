@@ -51,4 +51,12 @@ class MainActivityTest {
         compose.onNodeWithText("Memória").assertIsDisplayed()
         compose.onNodeWithText("Span de dígitos").assertIsDisplayed()
     }
+
+    @Test
+    fun `main activity lists chimp test under memory`() {
+        compose.onNodeWithText("Memória").assertIsDisplayed()
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Teste do chimpanzé"))
+
+        compose.onNodeWithText("Teste do chimpanzé").assertIsDisplayed()
+    }
 }
