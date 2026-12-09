@@ -4,9 +4,9 @@ package dev.game.core.games.binary
 enum class Base(
     val radix: Int,
 ) {
-    BINARY(2),
-    DECIMAL(10),
-    HEX(16),
+    BINARY(BINARY_RADIX),
+    DECIMAL(DECIMAL_RADIX),
+    HEX(HEX_RADIX),
     ;
 
     /** [value] in this base, in capitals, with zeros on the left up to [digits]: `HEX.format(10, 4)` is "000A". */
@@ -18,3 +18,7 @@ enum class Base(
         return value.toString(radix).uppercase().padStart(digits, '0')
     }
 }
+
+private const val BINARY_RADIX = 2
+private const val DECIMAL_RADIX = 10
+private const val HEX_RADIX = 16

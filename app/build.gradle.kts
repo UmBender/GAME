@@ -89,7 +89,7 @@ kover {
     reports {
         verify {
             rule {
-                minBound(93)
+                minBound(94)
             }
         }
     }

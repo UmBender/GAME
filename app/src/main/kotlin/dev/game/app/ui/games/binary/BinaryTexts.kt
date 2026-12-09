@@ -18,7 +18,8 @@ internal fun secondsLeftAt(elapsedMillis: Long): Long {
 }
 
 /** Minutes and seconds: 42 is "0:42". */
-internal fun formatSeconds(seconds: Long): String = "%d:%02d".format(seconds / SECONDS_PER_MINUTE, seconds % SECONDS_PER_MINUTE)
+internal fun formatSeconds(seconds: Long): String =
+    "%d:%02d".format(seconds / SECONDS_PER_MINUTE, seconds % SECONDS_PER_MINUTE)
 
 /**
  * The question as the screen writes it. A conversion shows its value with
@@ -28,7 +29,8 @@ internal fun formatSeconds(seconds: Long): String = "%d:%02d".format(seconds / S
 internal fun questionText(question: BinaryQuestion): String =
     when (question) {
         is BinaryQuestion.Conversion -> {
-            question.from.format(question.value, digitsOf(question.from, question.bits)) + subscript(question.from.radix)
+            val from = question.from
+            from.format(question.value, digitsOf(from, question.bits)) + subscript(from.radix)
         }
 
         is BinaryQuestion.Operation -> {
