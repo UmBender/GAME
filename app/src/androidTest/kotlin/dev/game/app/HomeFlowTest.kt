@@ -31,6 +31,8 @@ class HomeFlowTest {
         compose.onNodeWithText("Nim contra o app").assertIsDisplayed()
         compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Apaga-luzes"))
         compose.onNodeWithText("Apaga-luzes").assertIsDisplayed()
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Deslizante"))
+        compose.onNodeWithText("Deslizante").assertIsDisplayed()
         compose.onNodeWithText("Nenhum jogo ainda").assertDoesNotExist()
     }
 }
