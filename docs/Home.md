@@ -39,7 +39,7 @@ lógica, escolhidos pelo menor custo de implementação).
 | T12 | [[T12 Deslizante]] (lógica) | 3 | T03, T05 | ready |
 | T13 | [[T13 Somas de linha e coluna]] (lógica) | 3 | T03, T05 | ready |
 | T14 | [[T14 Nim contra o app]] (lógica) | 3 | T03 | ready |
-| T15 | [[T15 Blitz binário]] (lógica) | 3 | T03 | ready |
+| T15 | [[T15 Blitz binário]] (lógica) | 3 | T03 | review |
 
 Ordem de implementação, com a justificativa de cada posição:
 [[Primeira leva de jogos#Ordem de implementação]]. Resumo da onda 3: T10,
@@ -62,6 +62,7 @@ na `main`.
 - [[ADR-T04-1 Flash phases driven by the injected clock]]
 - [[ADR-T05-1 Grid coordinates and board sizing]]
 - [[ADR-T10-1 Games reveal text on the result screen]] (emenda o ADR-T02-1)
+- [[ADR-T15-1 Timed games read the match clock]] (emenda o ADR-T02-1; `proposed`, pendente do dono)
 
 ## Convenções do vault
 

@@ -1,7 +1,7 @@
 ---
 id: T15
 title: Blitz binário
-status: in-progress
+status: review
 wave: 3
 branch: task/T15-binary-blitz
 depends_on: ["[[T03 Progressão de nível e histórico]]"]
@@ -119,12 +119,12 @@ maiúsculas); a quantidade de um deslocamento aparece em decimal.
 
 ## Subtasks (one commit each)
 
-- [ ] spec — `docs(T15): specify binary blitz acceptance criteria`
-- [ ] tests — `test(T15): add failing tests for binary blitz`
-- [ ] models — `feat(T15): add binary blitz types`
-- [ ] behaviour — `feat(T15): implement binary blitz`
-- [ ] quality — `chore(T15): pass lint and coverage ratchet`
-- [ ] docs — `docs(T15): record binary blitz log`
+- [x] spec — `docs(T15): specify binary blitz acceptance criteria`
+- [x] tests — `test(T15): add failing tests for binary blitz`
+- [x] models — `feat(T15): add binary blitz types`
+- [x] behaviour — `feat(T15): implement binary blitz`
+- [x] quality — `chore(T15): pass lint and coverage ratchet`
+- [x] docs — `docs(T15): record binary blitz log`
 
 ## Log
 
@@ -145,3 +145,37 @@ maiúsculas); a quantidade de um deslocamento aparece em decimal.
     questão e a seed da partida a reproduzem;
   - o deslocamento para a esquerda não é cortado nos bits do nível.
   As métricas usam rótulos em português, como as da T10.
+- 2026-12-09 — **Testes além dos nomeados no spec:**
+  `BinaryCheckerTest > base writes a value padded and in capitals`,
+  `BinaryBlitzGameTest > game is a logic game named binary blitz`,
+  `BinaryBlitzGameTest > operations compute their answer`,
+  `BinaryBlitzGameTest > record without correct answers has zero times` e,
+  num commit `test` próprio depois do comportamento, `BinaryTextsTest`
+  (texto das questões em cada base, teclas por base, arredondamento do
+  tempo). O `BinaryTextsTest` cobre o que os testes de tela só tocavam em
+  parte: com ele a cobertura do `:app` subiu em vez de cair.
+- 2026-12-09 — **Implementação:** a seed da questão `i` é o `i`-ésimo
+  valor da sequência do `Rng` da seed da partida. O verificador aceita só
+  os dígitos da base (sem sinal, prefixo ou espaço) e compara o texto sem
+  os zeros à esquerda com a resposta escrita na base. Uma ação com
+  `atMillis ≥ 60 000` só avança o tempo, e a rodada acaba nela. A tela
+  guarda o instante em que a rodada começou, pede quadros enquanto ela
+  corre, atualiza o tempo restante e manda o `Tick` quando o tempo zera.
+  As questões de conversão mostram a base como subscrito ("0101₂"). Isso
+  também evita que o texto da questão seja igual ao de uma tecla. Os
+  testes de tela usam a tela de 360 × 640 dp, como os da T10.
+- 2026-12-09 — **Cobertura:** o `:app` foi de 93,93% para 94,82%, e o
+  limiar foi de 93% para 94%.
+- 2026-12-09 — **Gates:**
+  - `./gradlew check`: verde no último commit. 202 testes: core 143
+    (incluindo 26 de propriedade), app 59 (Robolectric).
+  - `./gradlew koverVerify`: verde. `:core` 100%; `:app` 94,82% (limiar
+    94%).
+  - `./gradlew :core:test -Pfuzz`: verde, 100 000 iterações, seed
+    `-3008117870829072525`.
+  - `./gradlew connectedDebugAndroidTest`: **PENDENTE**. O aparelho
+    conectado agora (modelo 24094RAD4G, outro que o da T10) recusou a
+    instalação com `INSTALL_FAILED_USER_RESTRICTED`: ele pede confirmação
+    na tela para instalar por USB, e não havia ninguém para tocar. Nenhum
+    teste instrumentado rodou (0 testes, apesar do código de saída 0). Rodar
+    de novo com o dono presente.
