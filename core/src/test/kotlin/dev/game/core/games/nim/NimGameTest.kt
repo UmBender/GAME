@@ -6,7 +6,7 @@ import dev.game.core.game.MatchResult
 import dev.game.core.game.MatchSession
 import dev.game.core.game.Outcome
 import io.kotest.assertions.throwables.shouldThrow
-import io.kotest.matchers.collections.shouldBeOneOf
+import io.kotest.matchers.collections.shouldBeIn
 import io.kotest.matchers.shouldBe
 import org.junit.jupiter.api.Test
 
@@ -71,7 +71,7 @@ class NimGameTest {
     @Test
     fun `player taking the last stick wins`() {
         val afterReply = play(paramsOf(1, 1, 2).initialState, take(2, 2), NimAction.Reply)
-        afterReply.piles shouldBeOneOf listOf(listOf(0, 1, 0), listOf(1, 0, 0))
+        afterReply.piles shouldBeIn listOf(listOf(0, 1, 0), listOf(1, 0, 0))
         game.outcome(afterReply) shouldBe Outcome.Playing
 
         val end = play(afterReply, takeTheRest(afterReply))
