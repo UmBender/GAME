@@ -59,23 +59,18 @@ fun ChimpScreen(
             },
             modifier = Modifier.fillMaxWidth(),
         ) { _, number ->
-            when {
-                number == null -> Unit
-
-                memorizing || number <= state.reached -> {
-                    Text(text = "$number", style = MaterialTheme.typography.headlineMedium)
-                }
-
-                else -> {
-                    Box(
-                        modifier =
-                            Modifier
-                                .fillMaxSize()
-                                .clip(RoundedCornerShape(COVER_CORNER.dp))
-                                .background(covered)
-                                .semantics { stateDescription = coveredDescription },
-                    )
-                }
+            // An empty cell stays blank.
+            if (number != null && (memorizing || number <= state.reached)) {
+                Text(text = "$number", style = MaterialTheme.typography.headlineMedium)
+            } else if (number != null) {
+                Box(
+                    modifier =
+                        Modifier
+                            .fillMaxSize()
+                            .clip(RoundedCornerShape(COVER_CORNER.dp))
+                            .background(covered)
+                            .semantics { stateDescription = coveredDescription },
+                )
             }
         }
     }

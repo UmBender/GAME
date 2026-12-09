@@ -32,7 +32,8 @@ class ChimpGeneratorPropTest {
                 start.board.rows shouldBe ChimpGame.ROWS
                 start.board.cols shouldBe ChimpGame.COLS
                 start.count shouldBe count
-                start.board.cells.mapNotNull { start.board[it] }.sorted() shouldBe (1..count).toList()
+                val numbers = start.board.cells.mapNotNull { start.board[it] }
+                numbers.sorted() shouldBe (1..count).toList()
                 params.positions.forEachIndexed { index, cell -> start.board[cell] shouldBe index + 1 }
                 start.reached shouldBe 0
                 start.missed.shouldBeNull()
