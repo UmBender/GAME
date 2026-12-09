@@ -1,0 +1,72 @@
+package dev.game.app.ui.result
+
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import dev.game.core.game.MatchRecord
+import dev.game.core.game.MatchResult
+import org.junit.Assert.assertEquals
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+
+@RunWith(AndroidJUnit4::class)
+class ResultScreenTest {
+    @get:Rule
+    val compose = createComposeRule()
+
+    private val won =
+        MatchRecord(
+            gameId = "fake",
+            level = 3,
+            seed = 12_345L,
+            durationMillis = 65_400L,
+            result = MatchResult.Won,
+            metrics = mapOf("Jogadas" to 4),
+        )
+
+    @Test
+    fun `result shows outcome, level and seed`() {
+        compose.setContent { ResultScreen(record = won, gameName = "Jogo de teste", onAgain = {}, onBack = {}) }
+
+        compose.onNodeWithText("Jogo de teste").assertIsDisplayed()
+        compose.onNodeWithText("Vitória").assertIsDisplayed()
+        compose.onNodeWithText("Nível 3").assertIsDisplayed()
+        compose.onNodeWithText("Duração: 1:05").assertIsDisplayed()
+        compose.onNodeWithText("Jogadas: 4").assertIsDisplayed()
+        compose.onNodeWithText("Seed: 12345").assertIsDisplayed()
+        compose.onNodeWithText("De novo").assertIsDisplayed()
+        compose.onNodeWithText("Voltar").assertIsDisplayed()
+    }
+
+    @Test
+    fun `result shows defeat`() {
+        val lost = won.copy(result = MatchResult.Lost, durationMillis = 3_600_000L)
+
+        compose.setContent { ResultScreen(record = lost, gameName = "Jogo de teste", onAgain = {}, onBack = {}) }
+
+        compose.onNodeWithText("Derrota").assertIsDisplayed()
+        compose.onNodeWithText("Duração: 60:00").assertIsDisplayed()
+        compose.onNodeWithText("Vitória").assertDoesNotExist()
+    }
+
+    @Test
+    fun `result buttons trigger again and back`() {
+        val clicks = mutableListOf<String>()
+        compose.setContent {
+            ResultScreen(
+                record = won,
+                gameName = "Jogo de teste",
+                onAgain = { clicks += "again" },
+                onBack = { clicks += "back" },
+            )
+        }
+
+        compose.onNodeWithText("De novo").performClick()
+        compose.onNodeWithText("Voltar").performClick()
+
+        assertEquals(listOf("again", "back"), clicks)
+    }
+}

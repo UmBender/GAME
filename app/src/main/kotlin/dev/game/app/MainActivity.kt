@@ -5,15 +5,26 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.material3.MaterialTheme
+import dev.game.app.ui.GameApp
+import dev.game.app.ui.match.PlayableGame
+import dev.game.core.Rng
+
+/** The games shown on the home screen; each game task adds its own (ADR-T02-1). */
+val installedGames: List<PlayableGame<*, *, *>> = emptyList()
 
 /** Single activity: hosts the Compose UI. */
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        val seeds = Rng(RealClock.nowMillis())
         setContent {
             MaterialTheme {
-                HomeScreen()
+                GameApp(
+                    games = installedGames,
+                    clock = RealClock,
+                    nextSeed = seeds::nextLong,
+                )
             }
         }
     }

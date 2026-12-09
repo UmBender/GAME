@@ -1,7 +1,7 @@
 ---
 id: T05
 title: Grade e tabuleiro comum
-status: todo
+status: ready
 wave: 2
 branch: task/T05-grid-board
 depends_on: ["[[T02 Catálogo de jogos e partida comum]]"]
@@ -55,3 +55,4 @@ Base de 7 dos 10 jogos da primeira leva.
 ## Log
 
 - 2026-12-08 — Proposta em [[Primeira leva de jogos]].
+- 2026-12-09 — T02 `done`: dependências cumpridas, status `ready`.

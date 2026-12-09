@@ -1,0 +1,87 @@
+package dev.game.app.ui.result
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import dev.game.app.R
+import dev.game.core.game.MatchRecord
+import dev.game.core.game.MatchResult
+
+/** The outcome of a finished match, with buttons to play again or go back home. */
+@Composable
+fun ResultScreen(
+    record: MatchRecord,
+    gameName: String,
+    onAgain: () -> Unit,
+    onBack: () -> Unit,
+) {
+    Surface(modifier = Modifier.fillMaxSize()) {
+        Column(
+            modifier = Modifier.safeDrawingPadding().padding(24.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Text(text = gameName, style = MaterialTheme.typography.titleMedium)
+            Text(text = stringResource(record.result.label), style = MaterialTheme.typography.headlineLarge)
+            Text(text = stringResource(R.string.level, record.level))
+            Text(text = stringResource(R.string.result_duration, formatDuration(record.durationMillis)))
+            record.metrics.forEach { (name, value) ->
+                Text(text = stringResource(R.string.result_metric, name, value))
+            }
+            Text(
+                text = stringResource(R.string.result_seed, record.seed),
+                style = MaterialTheme.typography.bodySmall,
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Button(onClick = onAgain) { Text(stringResource(R.string.result_again)) }
+                OutlinedButton(onClick = onBack) { Text(stringResource(R.string.result_back)) }
+            }
+        }
+    }
+}
+
+/** Minutes and seconds, rounded down: 65 400 ms is "1:05". */
+internal fun formatDuration(millis: Long): String {
+    val seconds = millis / MILLIS_PER_SECOND
+    return "%d:%02d".format(seconds / SECONDS_PER_MINUTE, seconds % SECONDS_PER_MINUTE)
+}
+
+private const val MILLIS_PER_SECOND = 1_000L
+private const val SECONDS_PER_MINUTE = 60L
+
+private val MatchResult.label: Int
+    get() =
+        when (this) {
+            MatchResult.Won -> R.string.result_won
+            MatchResult.Lost -> R.string.result_lost
+            MatchResult.Abandoned -> R.string.result_abandoned
+        }
+
+@Preview
+@Composable
+private fun ResultScreenPreview() {
+    val record =
+        MatchRecord(
+            gameId = "fake",
+            level = 3,
+            seed = 12_345L,
+            durationMillis = 65_400L,
+            result = MatchResult.Won,
+            metrics = mapOf("Jogadas" to PREVIEW_MOVES),
+        )
+    MaterialTheme { ResultScreen(record, "Jogo de teste", onAgain = {}, onBack = {}) }
+}
+
+private const val PREVIEW_MOVES = 4

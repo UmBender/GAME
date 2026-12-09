@@ -26,10 +26,10 @@ lógica, escolhidos pelo menor custo de implementação).
 | Id | Título | Onda | Depende de | Status |
 |----|--------|------|------------|--------|
 | T01 | [[T01 Fundação do projeto Android]] | 0 | — | done |
-| T02 | [[T02 Catálogo de jogos e partida comum]] | 1 | T01 | ready |
-| T03 | [[T03 Progressão de nível e histórico]] | 2 | T02 | todo |
-| T04 | [[T04 Fases de exibição e recordação]] | 2 | T02 | todo |
-| T05 | [[T05 Grade e tabuleiro comum]] | 2 | T02 | todo |
+| T02 | [[T02 Catálogo de jogos e partida comum]] | 1 | T01 | done |
+| T03 | [[T03 Progressão de nível e histórico]] | 2 | T02 | ready |
+| T04 | [[T04 Fases de exibição e recordação]] | 2 | T02 | ready |
+| T05 | [[T05 Grade e tabuleiro comum]] | 2 | T02 | ready |
 | T06 | [[T06 Span de dígitos]] (memória) | 3 | T03, T04 | todo |
 | T07 | [[T07 Teste do chimpanzé]] (memória) | 3 | T03, T04, T05 | todo |
 | T08 | [[T08 Padrão visual]] (memória) | 3 | T03, T04, T05 | todo |
@@ -56,6 +56,7 @@ na `main`.
 
 - [[ADR-T01-1 Toolchain versions and test wiring]]
 - [[ADR-T01-2 Compile against SDK 37]] (emenda o ADR-0001)
+- [[ADR-T02-1 Game contract and match flow]]
 
 ## Convenções do vault
 
