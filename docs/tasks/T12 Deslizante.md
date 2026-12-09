@@ -1,7 +1,7 @@
 ---
 id: T12
 title: Deslizante
-status: in-progress
+status: review
 wave: 3
 branch: task/T12-sliding-puzzle
 depends_on: ["[[T03 Progressão de nível e histórico]]", "[[T05 Grade e tabuleiro comum]]"]
@@ -124,12 +124,12 @@ Nome na Home: "Deslizante", em Lógica.
 
 ## Subtasks (one commit each)
 
-- [ ] spec — `docs(T12): specify sliding puzzle acceptance criteria`
-- [ ] tests — `test(T12): add failing tests for sliding puzzle`
-- [ ] models — `feat(T12): add sliding puzzle types`
-- [ ] behaviour — `feat(T12): implement sliding puzzle`
-- [ ] quality — `chore(T12): pass lint and coverage ratchet`
-- [ ] docs — `docs(T12): record sliding puzzle log`
+- [x] spec — `docs(T12): specify sliding puzzle acceptance criteria`
+- [x] tests — `test(T12): add failing tests for sliding puzzle`
+- [x] models — `feat(T12): add sliding puzzle types`
+- [x] behaviour — `feat(T12): implement sliding puzzle`
+- [x] quality — `chore(T12): pass lint and coverage ratchet`
+- [x] docs — `docs(T12): record sliding puzzle log`
 
 ## Log
 
@@ -155,3 +155,45 @@ Nome na Home: "Deslizante", em Lógica.
   textos. O AC-3 ganhou a desistência e a contagem de movimentos que a
   nota já sugeria; o AC-4 usa rótulos em português no lugar de `side`,
   `moves` e `scramble`.
+- 2026-12-09 — **Testes além dos nomeados no spec:**
+  `SlidingGameTest > game is a logic game named sliding puzzle` (id,
+  nome, categoria e nível máximo),
+  `SlidingGameTest > initial board is the path applied to the solved board`
+  e o caso de toque na casa vazia e fora da linha em
+  `SlidingGameTest > tap that changes nothing does not count`. O
+  `record carries moves` também cobre um toque que não conta e a
+  desistência. `SlidingScreenTest > sorted board wins` leva a vazia de
+  volta pelo caminho do embaralhamento e para de tocar quando a partida
+  acaba, porque o caminho pode passar por um tabuleiro ordenado antes do
+  fim. As propriedades das regras usam permutações quaisquer (solúveis
+  ou não), de lado 2 a 6: o invariante se mantém nos dois casos.
+- 2026-12-09 — **Implementação:** o `slide` troca a vazia com a casa
+  seguinte na direção do toque até chegar nela, com `Grid.swap`; toque
+  fora da linha e da coluna da vazia devolve o mesmo tabuleiro, e o
+  `apply` só conta um movimento quando o tabuleiro muda. O invariante
+  conta as inversões da ordem de linha (a vazia vale `n²`) e compara a
+  paridade com a distância da vazia ao canto inferior direito. O gerador
+  anda com a vazia por `neighbors4`, tirando a casa de onde ela acabou
+  de sair, e sorteia de novo com o mesmo `Rng` se o tabuleiro sair
+  ordenado; o estado inicial é calculado dos parâmetros (`path` sobre o
+  tabuleiro resolvido). Na tela, o contador e o botão "Desistir" ficam
+  numa linha acima do tabuleiro, como no Apaga-luzes; cada peça é uma
+  caixa arredondada em `primaryContainer` com o número, e a casa vazia
+  não desenha nada e diz "Vazia" (`stateDescription`), que o nó da
+  célula junta a "Linha L, coluna C". Todos os arquivos tocados estão em
+  *Files owned*. Nenhum bug achado.
+- 2026-12-09 — **Qualidade:** detekt e ktlint pediram quebra de linha em
+  três trechos dos testes novos; só formatação, nenhuma expectativa
+  mudou.
+- 2026-12-09 — **Cobertura:** o `:app` foi de 96,14% para 96,35%. Fica
+  abaixo do próximo limiar inteiro, então o limiar continua em 96% e o
+  `app/build.gradle.kts` não mudou.
+- 2026-12-09 — **Gates:**
+  - `./gradlew check`: verde no último commit. 315 testes: core 234
+    (incluindo 48 de propriedade), app 81 (Robolectric).
+  - `./gradlew koverVerify`: verde. `:core` 100%; `:app` 96,35% (limiar
+    96%).
+  - `./gradlew :core:test -Pfuzz`: verde, seed `2665465138329478175`.
+  - `./gradlew connectedDebugAndroidTest`: **PENDENTE**. Nenhum aparelho
+    conectado (`adb devices` vazio), então o `HomeFlowTest` mudado nesta
+    task não rodou. Rodar de novo com o dono presente.
