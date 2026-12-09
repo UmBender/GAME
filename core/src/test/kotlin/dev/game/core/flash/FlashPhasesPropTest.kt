@@ -63,7 +63,8 @@ class FlashPhasesPropTest {
                 seen.shouldBeSortedWith(compareBy(::rank))
                 seen.indexOfFirst { it == FlashPhase.Recall } shouldBe total.toInt()
                 val lit = seen.mapNotNull { (it as? FlashPhase.Memorize)?.visibleItem }
-                lit.groupingBy { it }.eachCount() shouldBe (0 until sequence.count).associateWith { sequence.onMillis.toInt() }
+                val litMillis = (0 until sequence.count).associateWith { sequence.onMillis.toInt() }
+                lit.groupingBy { it }.eachCount() shouldBe litMillis
                 lit shouldBe lit.sorted()
                 timeline.map { it.second } shouldBe millisToChange(seen)
             }

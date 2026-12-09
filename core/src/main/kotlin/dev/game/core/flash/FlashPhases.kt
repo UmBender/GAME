@@ -28,18 +28,14 @@ class FlashPhases(
     }
 
     /** Takes an input at the current time and says what it did. */
-    fun input(): FlashInput =
-        when (phase()) {
-            is FlashPhase.Memorize ->
-                if (config.endsOnInput) {
-                    memorizeEnd = elapsed()
-                    FlashInput.EndsMemorize
-                } else {
-                    FlashInput.Ignored
-                }
-            FlashPhase.Transform -> FlashInput.Ignored
-            FlashPhase.Recall -> FlashInput.Accepted
+    fun input(): FlashInput {
+        val phase = phase()
+        if (phase is FlashPhase.Memorize && config.endsOnInput) {
+            memorizeEnd = elapsed()
+            return FlashInput.EndsMemorize
         }
+        return if (phase == FlashPhase.Recall) FlashInput.Accepted else FlashInput.Ignored
+    }
 
     /** How long until the phase or the visible item changes, or null if only an input (or nothing) changes it. */
     fun millisToNextChange(): Long? {
