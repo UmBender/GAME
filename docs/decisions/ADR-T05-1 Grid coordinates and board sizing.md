@@ -1,7 +1,7 @@
 ---
 id: ADR-T05-1
 title: Grid coordinates and board sizing
-status: proposed
+status: accepted
 kind: decision
 date: 2026-12-09
 task: T05

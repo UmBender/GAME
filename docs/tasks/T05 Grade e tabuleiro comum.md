@@ -1,7 +1,7 @@
 ---
 id: T05
 title: Grade e tabuleiro comum
-status: in-progress
+status: review
 wave: 2
 branch: task/T05-grid-board
 depends_on: ["[[T02 Catálogo de jogos e partida comum]]"]
@@ -78,11 +78,11 @@ conta a partir de 0; listas de células saem em ordem de linha.
 ## Subtasks (one commit each)
 
 - [x] spec — `docs(T05): specify grid and board`
-- [ ] tests — `test(T05): add failing tests for grid and board`
-- [ ] models — `feat(T05): add grid types`
-- [ ] behaviour — `feat(T05): implement grid and board`
-- [ ] quality — `chore(T05): pass lint and coverage ratchet`
-- [ ] docs — `docs(T05): record grid log`
+- [x] tests — `test(T05): add failing tests for grid and board`
+- [x] models — `feat(T05): add grid types`
+- [x] behaviour — `feat(T05): implement grid and board`
+- [x] quality — `chore(T05): pass lint and coverage ratchet`
+- [x] docs — `docs(T05): record grid log`
 
 ## Log
 
@@ -95,3 +95,29 @@ conta a partir de 0; listas de células saem em ordem de linha.
   baixa e o tabuleiro desligado (as T07 e T08 travam a grade durante a
   memorização). *Files owned* ganhou o `strings.xml`: os textos do app
   ficam em recursos, como os das T02 e T03.
+- 2026-12-09 — **Teste corrigido em commit `test` próprio** (nenhum
+  afrouxado): o `FocusedTest` acusou o `GridBoardTest`, que passava ao
+  helper o flag com o mesmo texto que marca um teste desligado. O flag do
+  helper virou `locked` e o tabuleiro recebe a negação dele; o teste e a
+  asserção são os mesmos. Isso deu um commit `test` a mais, entre os
+  testes e os modelos.
+- 2026-12-09 — **Implementação:** a grade guarda os valores numa lista em
+  ordem de linha. Para ficar abaixo do limite de funções por classe do
+  detekt, `neighbors4` e `neighbors8` são extensões de `Grid` em
+  `Neighbors.kt` (mesmo pacote; quem usa de outro pacote importa
+  `dev.game.core.grid.neighbors4`). A chamada é a mesma,
+  `grid.neighbors4(cell)`. Cada célula do `GridBoard` é um nó só de
+  acessibilidade (`mergeDescendants`): o leitor de tela lê a descrição e o
+  conteúdo juntos, e os testes acham o texto do conteúdo no nó da célula.
+- 2026-12-09 — **Cobertura:** o `:app` subiu de 90,94% para 91,75%, e o
+  limiar foi de 90% para 91% em `app/build.gradle.kts`, que entrou em
+  *Files owned* para isso.
+- 2026-12-09 — Nenhum teste instrumentado novo: nenhuma tela do app usa o
+  `GridBoard` ainda.
+- 2026-12-09 — **Gates:**
+  - `./gradlew check`: verde no último commit. 144 testes: core 105
+    (incluindo 16 de propriedade), app 39 (Robolectric).
+  - `./gradlew koverVerify`: verde. `:core` 100%; `:app` 91,75% (limiar
+    91%).
+  - `./gradlew :core:test -Pfuzz`: verde, 100 000 iterações, seed
+    `228932428770467082`.

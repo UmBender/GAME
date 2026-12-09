@@ -29,7 +29,7 @@ lógica, escolhidos pelo menor custo de implementação).
 | T02 | [[T02 Catálogo de jogos e partida comum]] | 1 | T01 | done |
 | T03 | [[T03 Progressão de nível e histórico]] | 2 | T02 | done |
 | T04 | [[T04 Fases de exibição e recordação]] | 2 | T02 | done |
-| T05 | [[T05 Grade e tabuleiro comum]] | 2 | T02 | ready |
+| T05 | [[T05 Grade e tabuleiro comum]] | 2 | T02 | review |
 | T06 | [[T06 Span de dígitos]] (memória) | 3 | T03, T04 | ready |
 | T07 | [[T07 Teste do chimpanzé]] (memória) | 3 | T03, T04, T05 | todo |
 | T08 | [[T08 Padrão visual]] (memória) | 3 | T03, T04, T05 | todo |
@@ -60,6 +60,7 @@ na `main`.
 - [[ADR-T03-1 Progress stored as a versioned JSON file]]
 - [[ADR-T03-2 Level rules and progress wiring]] (emenda o ADR-T02-1)
 - [[ADR-T04-1 Flash phases driven by the injected clock]]
+- [[ADR-T05-1 Grid coordinates and board sizing]]
 
 ## Convenções do vault
 
