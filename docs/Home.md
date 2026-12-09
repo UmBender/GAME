@@ -28,9 +28,9 @@ lógica, escolhidos pelo menor custo de implementação).
 | T01 | [[T01 Fundação do projeto Android]] | 0 | — | done |
 | T02 | [[T02 Catálogo de jogos e partida comum]] | 1 | T01 | done |
 | T03 | [[T03 Progressão de nível e histórico]] | 2 | T02 | done |
-| T04 | [[T04 Fases de exibição e recordação]] | 2 | T02 | review |
+| T04 | [[T04 Fases de exibição e recordação]] | 2 | T02 | done |
 | T05 | [[T05 Grade e tabuleiro comum]] | 2 | T02 | ready |
-| T06 | [[T06 Span de dígitos]] (memória) | 3 | T03, T04 | todo |
+| T06 | [[T06 Span de dígitos]] (memória) | 3 | T03, T04 | ready |
 | T07 | [[T07 Teste do chimpanzé]] (memória) | 3 | T03, T04, T05 | todo |
 | T08 | [[T08 Padrão visual]] (memória) | 3 | T03, T04, T05 | todo |
 | T09 | [[T09 Dual N-Back]] (memória) | 3 | T03, T04, T05 | todo |

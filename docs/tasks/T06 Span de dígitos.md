@@ -1,7 +1,7 @@
 ---
 id: T06
 title: Span de dígitos
-status: todo
+status: ready
 wave: 3
 branch: task/T06-digit-span
 depends_on: ["[[T03 Progressão de nível e histórico]]", "[[T04 Fases de exibição e recordação]]"]
@@ -59,3 +59,4 @@ nível. Catálogo de memória, categoria 1 (M3 em [[Primeira leva de jogos]]).
 ## Log
 
 - 2026-12-08 — Proposta em [[Primeira leva de jogos]].
+- 2026-12-09 — T03 e T04 `done`: dependências cumpridas, status `ready`.

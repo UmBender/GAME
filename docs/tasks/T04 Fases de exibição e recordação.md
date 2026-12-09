@@ -1,7 +1,7 @@
 ---
 id: T04
 title: Fases de exibição e recordação
-status: review
+status: done
 wave: 2
 branch: task/T04-flash-phases
 depends_on: ["[[T02 Catálogo de jogos e partida comum]]"]
@@ -113,3 +113,4 @@ cada vez. A recordação começa quando o último item apaga.
     para 90,94%, abaixo de 91%: o limiar inteiro continua em 90%.
   - `./gradlew :core:test -Pfuzz`: verde, 100 000 iterações, seed
     `-5996557838962164751`.
+- 2026-12-09 — Revisada pelo dono e integrada na `main` (`--no-ff`). Status `done`.
