@@ -40,5 +40,9 @@ data class LightsOutParams(
     val side: Int,
     val scramble: List<Cell>,
 ) : GameParams<LightsOutState> {
-    override val initialState: LightsOutState get() = TODO()
+    override val initialState: LightsOutState
+        get() {
+            val dark = Grid.of(side, side) { false }
+            return LightsOutState(board = scramble.fold(dark, LightsOutRules::tap), par = scramble.size)
+        }
 }

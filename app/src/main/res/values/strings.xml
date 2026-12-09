@@ -56,4 +56,8 @@
     <string name="nim_your_turn">Sua vez</string>
     <string name="nim_app_thinking">O app está pensando…</string>
     <string name="nim_app_took">O app tirou %1$d da pilha %2$d</string>
+    <string name="lights_out_counter">Toques: %1$d / par %2$d</string>
+    <string name="lights_out_give_up">Desistir</string>
+    <string name="lights_out_lit">Acesa</string>
+    <string name="lights_out_off">Apagada</string>
 </resources>
