@@ -35,8 +35,8 @@ lógica, escolhidos pelo menor custo de implementação).
 | T08 | [[T08 Padrão visual]] (memória) | 3 | T03, T04, T05 | ready |
 | T09 | [[T09 Dual N-Back]] (memória) | 3 | T03, T04, T05 | ready |
 | T10 | [[T10 Senha oculta]] (memória) | 3 | T03 | review |
-| T11 | [[T11 Apaga-luzes]] (lógica) | 3 | T03, T05 | done |
-| T12 | [[T12 Deslizante]] (lógica) | 3 | T03, T05 | ready |
+| T11 | [[T11 Apaga-luzes]] (lógica) | 3 | T03, T05 | review |
+| T12 | [[T12 Deslizante]] (lógica) | 3 | T03, T05 | done |
 | T13 | [[T13 Somas de linha e coluna]] (lógica) | 3 | T03, T05 | ready |
 | T14 | [[T14 Nim contra o app]] (lógica) | 3 | T03 | done |
 | T15 | [[T15 Blitz binário]] (lógica) | 3 | T03 | review |
