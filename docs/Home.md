@@ -42,7 +42,7 @@ lógica, escolhidos pelo menor custo de implementação).
 | T15 | [[T15 Blitz binário]] (lógica) | 3 | T03 | ready |
 | T16 | [[T16 Batch de tasks sem acompanhamento]] (ferramenta) | 0 | T01 | done |
 | T17 | [[T17 Memória do Gradle medida]] (ferramenta) | 0 | T01, T16 | done |
-| T18 | [[T18 Ensaio do batch]] (ensaio, não integra) | 0 | T01, T16 | ready |
+| T18 | [[T18 Ensaio do batch]] (ensaio, não integra) | 0 | T01, T16 | in-progress |
 | T19 | [[T19 Dependências em wikilink no batch]] (correção) | 0 | T16 | done |
 
 Ordem de implementação, com a justificativa de cada posição:
