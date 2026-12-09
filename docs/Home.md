@@ -39,7 +39,7 @@ lógica, escolhidos pelo menor custo de implementação).
 | T12 | [[T12 Deslizante]] (lógica) | 3 | T03, T05 | ready |
 | T13 | [[T13 Somas de linha e coluna]] (lógica) | 3 | T03, T05 | ready |
 | T14 | [[T14 Nim contra o app]] (lógica) | 3 | T03 | ready |
-| T15 | [[T15 Blitz binário]] (lógica) | 3 | T03 | review |
+| T15 | [[T15 Blitz binário]] (lógica) | 3 | T03 | done |
 
 Ordem de implementação, com a justificativa de cada posição:
 [[Primeira leva de jogos#Ordem de implementação]]. Resumo da onda 3: T10,

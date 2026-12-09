@@ -1,7 +1,7 @@
 ---
 id: ADR-T15-1
 title: Timed games read the match clock
-status: proposed
+status: accepted
 kind: decision
 date: 2026-12-09
 task: T15

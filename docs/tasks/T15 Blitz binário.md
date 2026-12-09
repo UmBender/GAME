@@ -1,7 +1,7 @@
 ---
 id: T15
 title: Blitz binário
-status: review
+status: done
 wave: 3
 branch: task/T15-binary-blitz
 depends_on: ["[[T03 Progressão de nível e histórico]]"]
@@ -179,3 +179,5 @@ maiúsculas); a quantidade de um deslocamento aparece em decimal.
     na tela para instalar por USB, e não havia ninguém para tocar. Nenhum
     teste instrumentado rodou (0 testes, apesar do código de saída 0). Rodar
     de novo com o dono presente.
+- 2026-12-09 — Revisão aprovada pelo dono, que aceitou as decisões
+  marcadas como pendentes neste *Log* e o [[ADR-T15-1 Timed games read the match clock]] (agora `accepted`). Testes instrumentados rodados no aparelho depois da integração (ver o merge da T12). Status `done`, integrada na `main`.
