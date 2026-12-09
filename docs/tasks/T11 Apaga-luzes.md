@@ -1,7 +1,7 @@
 ---
 id: T11
 title: Apaga-luzes
-status: review
+status: done
 wave: 3
 branch: task/T11-lights-out
 depends_on: ["[[T03 Progressão de nível e histórico]]", "[[T05 Grade e tabuleiro comum]]"]
@@ -175,3 +175,5 @@ na Home: "Apaga-luzes", em Lógica.
     (pede confirmação na tela, e não havia ninguém para tocar). Nenhum
     teste instrumentado rodou; o `HomeFlowTest` mudado nesta task não foi
     verificado no aparelho. Rodar de novo com o dono presente.
+- 2026-12-09 — Revisão aprovada pelo dono, que aceitou as decisões
+  marcadas como pendentes neste *Log* e o [[ADR-T11-1 Giving up is a game action that loses]] (agora `accepted`). Testes instrumentados rodados no aparelho depois da integração (ver o merge da T12). Status `done`, integrada na `main`.

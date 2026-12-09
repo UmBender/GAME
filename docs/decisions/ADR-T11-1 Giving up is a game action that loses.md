@@ -1,7 +1,7 @@
 ---
 id: ADR-T11-1
 title: Giving up is a game action that loses
-status: proposed
+status: accepted
 kind: decision
 date: 2026-12-09
 task: T11
