@@ -38,8 +38,10 @@ class LevelLadderPropTest {
         sequence: List<MatchResult>,
         check: (GameProgress) -> Unit,
     ) {
-        sequence.fold(start) { progress, result ->
-            LevelLadder.next(progress, record(progress.level, result), max).also(check)
+        var progress = start
+        for (result in sequence) {
+            progress = LevelLadder.next(progress, record(progress.level, result), max)
+            check(progress)
         }
     }
 
