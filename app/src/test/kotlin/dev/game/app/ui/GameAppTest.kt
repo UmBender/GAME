@@ -54,6 +54,17 @@ class GameAppTest {
     }
 
     @Test
+    fun `result shows what the game reveals`() {
+        launch()
+
+        compose.onNodeWithText("Estourar").performClick()
+
+        val target = FakeGame().generate(level = 1, seed = 11L).target
+        compose.onNodeWithText("Derrota").assertIsDisplayed()
+        compose.onNodeWithText("Alvo: $target").assertIsDisplayed()
+    }
+
+    @Test
     fun `again starts a new match with a new seed`() {
         launch()
         compose.onNodeWithText("Estourar").performClick()

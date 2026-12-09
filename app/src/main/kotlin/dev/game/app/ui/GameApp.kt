@@ -90,13 +90,12 @@ fun GameApp(
         }
 
         is Screen.Result -> {
+            val playable = playables.getValue(current.record.gameId)
             ResultScreen(
                 record = current.record,
-                gameName =
-                    playables
-                        .getValue(current.record.gameId)
-                        .game.info.name,
+                gameName = playable.game.info.name,
                 levelChange = current.levelChange,
+                reveal = playable.revealOf(current.record),
                 onAgain = { start(current.record.gameId) },
                 onBack = { screen = Screen.Home },
             )

@@ -20,12 +20,19 @@ import dev.game.app.R
 import dev.game.core.game.MatchRecord
 import dev.game.core.game.MatchResult
 
-/** The outcome of a finished match, with buttons to play again or go back home. */
+/**
+ * The outcome of a finished match, with buttons to play again or go back
+ * home. [reveal] is what the game shows about the match (ADR-T10-1). The
+ * parameter list is long on purpose: a screen takes its content and
+ * callbacks as parameters, the Compose way.
+ */
+@Suppress("LongParameterList")
 @Composable
 fun ResultScreen(
     record: MatchRecord,
     gameName: String,
     levelChange: LevelChange? = null,
+    reveal: String? = null,
     onAgain: () -> Unit,
     onBack: () -> Unit,
 ) {
@@ -36,6 +43,9 @@ fun ResultScreen(
         ) {
             Text(text = gameName, style = MaterialTheme.typography.titleMedium)
             Text(text = stringResource(record.result.label), style = MaterialTheme.typography.headlineLarge)
+            if (reveal != null) {
+                Text(text = reveal, style = MaterialTheme.typography.titleLarge)
+            }
             Text(text = stringResource(R.string.level, record.level))
             if (levelChange != null) {
                 Text(

@@ -34,7 +34,7 @@ lógica, escolhidos pelo menor custo de implementação).
 | T07 | [[T07 Teste do chimpanzé]] (memória) | 3 | T03, T04, T05 | ready |
 | T08 | [[T08 Padrão visual]] (memória) | 3 | T03, T04, T05 | ready |
 | T09 | [[T09 Dual N-Back]] (memória) | 3 | T03, T04, T05 | ready |
-| T10 | [[T10 Senha oculta]] (memória) | 3 | T03 | ready |
+| T10 | [[T10 Senha oculta]] (memória) | 3 | T03 | done |
 | T11 | [[T11 Apaga-luzes]] (lógica) | 3 | T03, T05 | ready |
 | T12 | [[T12 Deslizante]] (lógica) | 3 | T03, T05 | ready |
 | T13 | [[T13 Somas de linha e coluna]] (lógica) | 3 | T03, T05 | ready |
@@ -66,6 +66,7 @@ na `main`.
 - [[ADR-T03-2 Level rules and progress wiring]] (emenda o ADR-T02-1)
 - [[ADR-T04-1 Flash phases driven by the injected clock]]
 - [[ADR-T05-1 Grid coordinates and board sizing]]
+- [[ADR-T10-1 Games reveal text on the result screen]] (emenda o ADR-T02-1)
 - [[ADR-T16-1 Unattended batch runner ported from popis]]
 - [[ADR-T16-2 Gradle and Android inside the batch sandbox]]
 - [[ADR-T17-1 Minimal Gradle memory and CPU]] (emenda o ADR-T16-1)

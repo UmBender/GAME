@@ -1,4 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="ic_launcher_background">#FF3949AB</color>
+    <!-- Hidden code (T10): one color per symbol, named by the digit it shows. -->
+    <color name="hidden_code_symbol_1">#FFE53935</color>
+    <color name="hidden_code_symbol_2">#FFFB8C00</color>
+    <color name="hidden_code_symbol_3">#FFFDD835</color>
+    <color name="hidden_code_symbol_4">#FF43A047</color>
+    <color name="hidden_code_symbol_5">#FF00ACC1</color>
+    <color name="hidden_code_symbol_6">#FF1E88E5</color>
+    <color name="hidden_code_symbol_7">#FF8E24AA</color>
+    <color name="hidden_code_symbol_8">#FFD81B60</color>
+    <color name="hidden_code_symbol_9">#FF6D4C41</color>
+    <color name="hidden_code_symbol_0">#FF546E7A</color>
 </resources>
