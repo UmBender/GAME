@@ -30,7 +30,7 @@ lógica, escolhidos pelo menor custo de implementação).
 | T03 | [[T03 Progressão de nível e histórico]] | 2 | T02 | done |
 | T04 | [[T04 Fases de exibição e recordação]] | 2 | T02 | done |
 | T05 | [[T05 Grade e tabuleiro comum]] | 2 | T02 | done |
-| T06 | [[T06 Span de dígitos]] (memória) | 3 | T03, T04 | review |
+| T06 | [[T06 Span de dígitos]] (memória) | 3 | T03, T04 | done |
 | T07 | [[T07 Teste do chimpanzé]] (memória) | 3 | T03, T04, T05 | ready |
 | T08 | [[T08 Padrão visual]] (memória) | 3 | T03, T04, T05 | ready |
 | T09 | [[T09 Dual N-Back]] (memória) | 3 | T03, T04, T05 | ready |
@@ -62,7 +62,7 @@ na `main`.
 - [[ADR-T04-1 Flash phases driven by the injected clock]]
 - [[ADR-T05-1 Grid coordinates and board sizing]]
 - [[ADR-T10-1 Games reveal text on the result screen]] (emenda o ADR-T02-1)
-- [[ADR-T15-1 Timed games read the match clock]] (emenda o ADR-T02-1; `proposed`, pendente do dono)
+- [[ADR-T15-1 Timed games read the match clock]] (emenda o ADR-T02-1)
 
 ## Convenções do vault
 

@@ -1,7 +1,7 @@
 ---
 id: T06
 title: Span de dígitos
-status: review
+status: done
 wave: 3
 branch: task/T06-digit-span
 depends_on: ["[[T03 Progressão de nível e histórico]]", "[[T04 Fases de exibição e recordação]]"]
@@ -138,3 +138,5 @@ modo inverso), e a primeira posição diferente, contando de 1, é o erro.
   - `./gradlew connectedDebugAndroidTest`: **PENDENTE**. Nenhum aparelho
     conectado (`adb devices` vazio), então o `HomeFlowTest` não rodou.
     Rodar de novo com o dono presente.
+- 2026-12-09 — Revisão aprovada pelo dono, que aceitou as decisões
+  marcadas como pendentes neste *Log*. Testes instrumentados rodados no aparelho depois da integração (ver o merge da T12). Status `done`, integrada na `main`.
