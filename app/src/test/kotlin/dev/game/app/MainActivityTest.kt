@@ -26,6 +26,9 @@ class MainActivityTest {
 
     @Test
     fun `main activity lists binary blitz under logic`() {
+        // The memory group pushes the logic group below the default Robolectric screen.
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Blitz binário"))
+
         compose.onNodeWithText("Lógica").assertIsDisplayed()
         compose.onNodeWithText("Blitz binário").assertIsDisplayed()
     }
@@ -50,5 +53,13 @@ class MainActivityTest {
     fun `main activity lists digit span under memory`() {
         compose.onNodeWithText("Memória").assertIsDisplayed()
         compose.onNodeWithText("Span de dígitos").assertIsDisplayed()
+    }
+
+    @Test
+    fun `main activity lists chimp test under memory`() {
+        compose.onNodeWithText("Memória").assertIsDisplayed()
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Teste do chimpanzé"))
+
+        compose.onNodeWithText("Teste do chimpanzé").assertIsDisplayed()
     }
 }
