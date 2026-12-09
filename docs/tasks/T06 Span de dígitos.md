@@ -1,7 +1,7 @@
 ---
 id: T06
 title: Span de dígitos
-status: in-progress
+status: review
 wave: 3
 branch: task/T06-digit-span
 depends_on: ["[[T03 Progressão de nível e histórico]]", "[[T04 Fases de exibição e recordação]]"]
@@ -89,12 +89,12 @@ modo inverso), e a primeira posição diferente, contando de 1, é o erro.
 
 ## Subtasks (one commit each)
 
-- [ ] spec — `docs(T06): specify digit span acceptance criteria`
-- [ ] tests — `test(T06): add failing tests for digit span`
-- [ ] models — `feat(T06): add digit span types`
-- [ ] behaviour — `feat(T06): implement digit span`
-- [ ] quality — `chore(T06): pass lint and coverage ratchet`
-- [ ] docs — `docs(T06): record digit span log`
+- [x] spec — `docs(T06): specify digit span acceptance criteria`
+- [x] tests — `test(T06): add failing tests for digit span`
+- [x] models — `feat(T06): add digit span types`
+- [x] behaviour — `feat(T06): implement digit span`
+- [x] quality — `chore(T06): pass lint, format and coverage ratchet`
+- [x] docs — `docs(T06): record digit span log`
 
 ## Log
 
@@ -114,3 +114,27 @@ modo inverso), e a primeira posição diferente, contando de 1, é o erro.
     é conferida inteira quando o K-ésimo dígito é digitado, e o erro é a
     primeira posição diferente dela.
   As métricas usam rótulos em português, como as da T10.
+- 2026-12-09 — **Testes além dos nomeados no spec:**
+  `DigitSpanCheckerTest > mode orders the expected answer` e
+  `DigitSpanGameTest > game is a memory game named digit span`.
+- 2026-12-09 — **Implementação:** o primeiro dígito sai de `0..9`; cada
+  um dos seguintes sai entre os nove diferentes do anterior (sorteia
+  `0..8` e pula o anterior). O modo é sorteado depois dos dígitos, só do
+  nível 5 em diante. O tempo aceso é a reta de 1000 a 500 ms arredondada
+  para baixo. O verificador devolve a primeira posição diferente
+  (dígito faltando ou sobrando conta na sua posição); o `apply` só aceita
+  respostas com `k` dígitos de 0 a 9. A tela cria as fases com o
+  `LocalMatchClock`, mostra o dígito aceso pelo `visibleItem` da fase,
+  liga o teclado só na recordação e envia a resposta no `k`-ésimo dígito.
+  Todos os arquivos tocados estão em *Files owned*.
+- 2026-12-09 — **Cobertura:** o `:app` foi de 94,82% para 95,32%, e o
+  limiar foi de 94% para 95%.
+- 2026-12-09 — **Gates:**
+  - `./gradlew check`: verde no último commit. 222 testes: core 157
+    (incluindo 30 de propriedade), app 65 (Robolectric).
+  - `./gradlew koverVerify`: verde. `:core` 100%; `:app` 95,32% (limiar
+    95%).
+  - `./gradlew :core:test -Pfuzz`: verde, seed `5658236161890452973`.
+  - `./gradlew connectedDebugAndroidTest`: **PENDENTE**. Nenhum aparelho
+    conectado (`adb devices` vazio), então o `HomeFlowTest` não rodou.
+    Rodar de novo com o dono presente.
