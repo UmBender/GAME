@@ -41,6 +41,7 @@ lógica, escolhidos pelo menor custo de implementação).
 | T14 | [[T14 Nim contra o app]] (lógica) | 3 | T03 | ready |
 | T15 | [[T15 Blitz binário]] (lógica) | 3 | T03 | ready |
 | T16 | [[T16 Batch de tasks sem acompanhamento]] (ferramenta) | 0 | T01 | done |
+| T17 | [[T17 Memória do Gradle medida]] (ferramenta) | 0 | T01, T16 | ready |
 
 Ordem de implementação, com a justificativa de cada posição:
 [[Primeira leva de jogos#Ordem de implementação]]. Resumo da onda 3: T10,
@@ -64,6 +65,7 @@ na `main`.
 - [[ADR-T05-1 Grid coordinates and board sizing]]
 - [[ADR-T16-1 Unattended batch runner ported from popis]]
 - [[ADR-T16-2 Gradle and Android inside the batch sandbox]]
+- [[ADR-T17-1 Gradle memory sized from measured peaks]] (proposto; emenda o ADR-T16-1)
 
 ## Convenções do vault
 
