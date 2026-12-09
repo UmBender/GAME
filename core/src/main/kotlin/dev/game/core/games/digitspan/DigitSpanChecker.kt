@@ -1,0 +1,14 @@
+package dev.game.core.games.digitspan
+
+/** Compares a typed answer with the expected digits. */
+object DigitSpanChecker {
+    /**
+     * The first position, from 1, where [typed] differs from [expected]
+     * (a missing or extra digit counts at its position), or null when they
+     * are equal.
+     */
+    fun firstError(
+        expected: List<Int>,
+        typed: List<Int>,
+    ): Int? = TODO()
+}
