@@ -15,9 +15,3 @@ data class GameProgress(
         require(lossStreak >= 0) { "loss streak must not be negative: $lossStreak" }
     }
 }
-
-/** The level before and after a match, shown on the result screen. */
-data class LevelChange(
-    val from: Int,
-    val to: Int,
-)

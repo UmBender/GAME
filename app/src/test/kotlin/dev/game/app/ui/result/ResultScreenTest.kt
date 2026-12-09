@@ -7,7 +7,6 @@ import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import dev.game.core.game.MatchRecord
 import dev.game.core.game.MatchResult
-import dev.game.core.progress.LevelChange
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test

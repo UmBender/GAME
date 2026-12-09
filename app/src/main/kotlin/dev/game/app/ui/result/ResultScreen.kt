@@ -19,7 +19,6 @@ import androidx.compose.ui.unit.dp
 import dev.game.app.R
 import dev.game.core.game.MatchRecord
 import dev.game.core.game.MatchResult
-import dev.game.core.progress.LevelChange
 
 /** The outcome of a finished match, with buttons to play again or go back home. */
 @Composable

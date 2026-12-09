@@ -5,9 +5,9 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.material3.MaterialTheme
+import dev.game.app.storage.ProgressStore
 import dev.game.app.ui.GameApp
 import dev.game.app.ui.match.PlayableGame
-import dev.game.app.storage.ProgressStore
 import dev.game.core.Rng
 import java.io.File
 

@@ -9,13 +9,13 @@ import androidx.compose.runtime.setValue
 import dev.game.app.ui.home.HomeScreen
 import dev.game.app.ui.match.MatchScreen
 import dev.game.app.ui.match.PlayableGame
+import dev.game.app.ui.result.LevelChange
 import dev.game.app.ui.result.ResultScreen
 import dev.game.core.Clock
 import dev.game.core.game.GameRegistry
 import dev.game.core.game.MatchRecord
 import dev.game.core.game.MatchResult
 import dev.game.core.progress.InMemoryProgressStorage
-import dev.game.core.progress.LevelChange
 import dev.game.core.progress.ProgressStorage
 
 /** The screen on display. */
@@ -53,7 +53,10 @@ fun GameApp(
     var screen: Screen by remember { mutableStateOf(Screen.Home) }
 
     fun start(gameId: String) {
-        val maxLevel = playables.getValue(gameId).game.info.maxLevel
+        val maxLevel =
+            playables
+                .getValue(gameId)
+                .game.info.maxLevel
         screen = Screen.Match(gameId, book.progressOf(gameId).level.coerceAtMost(maxLevel), nextSeed())
     }
 

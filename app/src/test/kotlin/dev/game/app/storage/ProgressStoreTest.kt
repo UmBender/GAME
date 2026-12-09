@@ -89,12 +89,13 @@ class ProgressStoreTest {
     @Test
     fun `invalid values fall back to defaults`() {
         val record = """{"gameId":"fake","level":1,"seed":1,"durationMillis":1,"result":"Won","metrics":{}}"""
+        val negative = record.replace("\"durationMillis\":1", "\"durationMillis\":-1")
         val invalid =
             listOf(
                 """{"version":1,"progress":{"fake":{"level":0,"best":1,"lossStreak":0}},"history":[]}""",
                 """{"version":1,"progress":{"fake":{"level":3,"best":2,"lossStreak":0}},"history":[]}""",
                 """{"version":1,"progress":{},"history":[${record.replace("Won", "Draw")}]}""",
-                """{"version":1,"progress":{},"history":[${record.replace("\"durationMillis\":1", "\"durationMillis\":-1")}]}""",
+                """{"version":1,"progress":{},"history":[$negative]}""",
             )
         for (text in invalid) {
             file.writeText(text)
