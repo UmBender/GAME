@@ -157,7 +157,7 @@ class Repo:
             BATCH_NET_WAIT="1",
             BATCH_NOTIFY="off",
         )
-        for k in ("BATCH_AGENT", "BATCH_MODEL", "BATCH_STOP_AT", "TMUX"):
+        for k in ("BATCH_AGENT", "BATCH_MODEL", "BATCH_STOP_AT", "BATCH_ROOT", "TMUX"):
             env.pop(k, None)
         for k, v in over.items():
             if v is None:
