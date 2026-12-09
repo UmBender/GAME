@@ -1,7 +1,7 @@
 ---
 id: T10
 title: Senha oculta
-status: review
+status: done
 wave: 3
 branch: task/T10-hidden-code
 depends_on: ["[[T03 Progressão de nível e histórico]]"]
@@ -197,3 +197,5 @@ não existe histórico para mostrar.
 - 2026-12-09 — Branch base das próximas tasks da onda 3 (branches
   empilhadas, por decisão do dono para trabalho sem acompanhamento): a T15
   sai de `task/T10-hidden-code`.
+- 2026-12-09 — Revisão aprovada pelo dono, que aceitou as decisões
+  marcadas como pendentes neste *Log*. Testes instrumentados rodados no aparelho depois da integração (ver o merge da T12). Status `done`, integrada na `main`.
