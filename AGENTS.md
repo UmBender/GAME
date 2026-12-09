@@ -32,6 +32,11 @@ que `core` nem compila se importar Android.
 
 - **`implement-task`** (`/implement-task T02`): implementa uma task de
   `docs/tasks/` seguindo este fluxo, um commit por passo.
+- **`batch-tasks`** (`/batch-tasks plan T13 T08 …`): planeja com o dono uma
+  fila de tasks e entrega o comando `.claude/skills/batch-tasks/batch.sh
+  run`, que as implementa sem ninguém olhando, uma sessão por fase, num
+  sandbox `bwrap` (ADR-T16-1, ADR-T16-2). O estado fica em `.batch/`
+  (ignorado pelo git); `batch.sh status|report` de manhã.
 
 ## Idioma
 
@@ -167,6 +172,7 @@ formato quebrar os dados de um deles, migre os dados e mantenha o teste.
 | Android Lint | `lintDebug` | zero erros, `warningsAsErrors` |
 | Testes | `test` (core + app via Robolectric) | tudo passa, incluindo propriedade e regressões |
 | Build | `assembleDebug` | gera o APK |
+| Runner do batch | `batchToolTest` (`python3 -m unittest` do skill `batch-tasks`) | tudo passa; em dia enquanto o skill não muda |
 
 Fora do `check`:
 

@@ -1,7 +1,7 @@
 ---
 id: T16
 title: Batch de tasks sem acompanhamento
-status: in-progress
+status: review
 wave: 0
 branch: task/T16-batch-runner
 depends_on: ["[[T01 Fundação do projeto Android]]"]
@@ -202,12 +202,12 @@ e o ignora em `.git/info/exclude`.
 
 ## Subtasks (one commit each)
 
-- [ ] spec — `docs(T16): specify batch runner acceptance criteria`
-- [ ] tests — `test(T16): add failing tests for the gradle batch runner`
-- [ ] models — `feat(T16): import the batch runner from popis`
-- [ ] behaviour — `feat(T16): adapt the batch runner to gradle and kotlin`
-- [ ] quality — `chore(T16): wire runner tests into check`
-- [ ] docs — `docs(T16): record batch runner log`
+- [x] spec — `docs(T16): specify batch runner acceptance criteria`
+- [x] tests — `test(T16): add failing tests for the gradle batch runner`
+- [x] models — `feat(T16): import the batch runner from popis`
+- [x] behaviour — `feat(T16): adapt the batch runner to gradle and kotlin`
+- [x] quality — `chore(T16): wire runner tests into check`
+- [x] docs — `docs(T16): record batch runner log`
 
 ## Log
 
@@ -238,3 +238,45 @@ e o ignora em `.git/info/exclude`.
   `--no-daemon --max-workers=1`, heap de 640 MB e Kotlin em processo).
   O preflight `./gradlew check` na `main` passou assim. Isso vale para
   esta sessão; os padrões do runner (AC-7) continuam os da máquina.
+- 2026-12-09 — Passos: spec (`ad7bd58`), testes vermelhos (`14449c4`:
+  76 testes, todos com `FileNotFoundError` porque o skill não existia),
+  modelos (`13b84f8`: cópia fiel do popis; os testes portados caem no
+  pre-flight do popis, "node_modules missing", e os do GAME nos
+  comportamentos de npm), comportamento (`8eecc70`), qualidade
+  (`1aecd24`) e docs.
+- 2026-12-09 — TEST REPAIR (commit próprio `79ff9f0`, antes do código que
+  o faz passar): `TestKotlinAudit.test_freezes_regression_tests_of_core_and_app`
+  usava `sed 's/…/… // same/'`; o `//` fechava o comando do `sed`, a
+  sessão falsa não commitava nada e a auditoria não tinha o que reverter.
+  O delimitador virou `|`; a expectativa é a mesma (AC-3).
+- 2026-12-09 — Desvios do spec, todos pequenos: (1) o `junit-check.py`
+  recebe a lista de relatórios separada por `:` (o runner junta as
+  palavras de `BATCH_SPEC_JUNIT`), e um caminho ausente é pulado em vez
+  de dar erro 2: sem nenhum caso, o gate reprova com "no test cases";
+  (2) a contagem do AC-3 também soma `def test_` (os testes Python do
+  runner são arquivos de teste); (3) a linha de disco do `check` mostra
+  `(min N)` também quando falha; (4) a porta do `adb` no sandbox é
+  `BATCH_ADB_PORT` (padrão 15037); (5) `.agents/hooks.json` saiu dos
+  *Files owned*: o `install_agy` do runner já o grava e o ignora.
+- 2026-12-09 — Gates, todos sob o limite pedido pelo dono (1 GB, 1
+  núcleo): `./gradlew check` verde (5 min, `:batchToolTest` com 76 testes
+  OK em 250 s); `./gradlew check --dry-run` lista `:batchToolTest` antes
+  de `:check` (AC-8); `./gradlew batchToolTest` de novo: `UP-TO-DATE`;
+  `./gradlew koverVerify` verde (sem código Kotlin novo, limiares
+  iguais); `./gradlew :core:test -Pfuzz` verde (seed
+  231689678699965883).
+- 2026-12-09 — **PENDENTE (AC-9), para o dono depois de integrar na
+  `main`:** `run` e `check` se reexecutam de uma cópia do skill tirada da
+  `main` (`git archive main`), que ainda não tem a T16; e um ensaio de
+  verdade abre uma sessão paga do Claude e precisa de mais que o 1 GB
+  desta sessão (o escopo do runner é de 6G). Depois do merge:
+  `/batch-tasks plan <uma task pequena>` (ou uma task de teste), então
+  `.claude/skills/batch-tasks/batch.sh check` (tudo `ok`, incluindo
+  `gradle: ./gradlew --offline help runs in the sandbox`) e
+  `BATCH_STOP_AT=$(date -d '+40 min' +%s) .claude/skills/batch-tasks/batch.sh run`;
+  conferir `batch.sh report`. Registrar a saída aqui.
+- 2026-12-09 — **DECISÃO PENDENTE DO DONO:** a lista de negação pega
+  `install`/`connected` em qualquer linha que comece por `gradlew`, então
+  `./gradlew test --tests '*installs*'` também seria negado (falso
+  positivo, raro). Escolhi a regra larga porque o `adb` sem servidor do
+  sandbox é a proteção de verdade e a lista é só a primeira barreira.
