@@ -1,7 +1,7 @@
 ---
 id: T10
 title: Senha oculta
-status: todo
+status: ready
 wave: 3
 branch: task/T10-hidden-code
 depends_on: ["[[T03 Progressão de nível e histórico]]"]
@@ -64,3 +64,4 @@ em [[Primeira leva de jogos]]).
 ## Log
 
 - 2026-12-08 — Proposta em [[Primeira leva de jogos]].
+- 2026-12-09 — T03 `done`: dependências cumpridas, status `ready`.

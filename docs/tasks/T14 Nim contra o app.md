@@ -1,7 +1,7 @@
 ---
 id: T14
 title: Nim contra o app
-status: todo
+status: ready
 wave: 3
 branch: task/T14-nim
 depends_on: ["[[T03 Progressão de nível e histórico]]"]
@@ -65,3 +65,4 @@ que zera o XOR, a cada vez. Catálogo lógico-matemático, categoria F (L3 em
 ## Log
 
 - 2026-12-08 — Proposta em [[Primeira leva de jogos]].
+- 2026-12-09 — T03 `done`: dependências cumpridas, status `ready`.

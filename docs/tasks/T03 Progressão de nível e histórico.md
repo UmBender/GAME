@@ -1,7 +1,7 @@
 ---
 id: T03
 title: Progressão de nível e histórico
-status: review
+status: done
 wave: 2
 branch: task/T03-level-progress
 depends_on: ["[[T02 Catálogo de jogos e partida comum]]"]
@@ -161,3 +161,4 @@ y`
 - 2026-12-09 — **Verificado no aparelho** (`TB330FU`, Android 15,
   desbloqueado pelo dono): `./gradlew connectedDebugAndroidTest` passou com
   `HomeFlowTest > appLaunchesOnHome`. Nada mais pendente.
+- 2026-12-09 — Revisada pelo dono e integrada na `main` (`--no-ff`). Status `done`.
