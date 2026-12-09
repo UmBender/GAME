@@ -1,7 +1,7 @@
 ---
 id: ADR-T10-1
 title: Games reveal text on the result screen
-status: proposed
+status: accepted
 kind: decision
 date: 2026-12-09
 task: T10

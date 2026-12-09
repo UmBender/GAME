@@ -1,7 +1,7 @@
 ---
 id: T10
 title: Senha oculta
-status: in-progress
+status: review
 wave: 3
 branch: task/T10-hidden-code
 depends_on: ["[[T03 Progressão de nível e histórico]]"]
@@ -126,16 +126,18 @@ não existe histórico para mostrar.
   `app/src/androidTest/kotlin/dev/game/app/HomeFlowTest.kt`.
 - `app/build.gradle.kts` — subir o limiar de cobertura do `:app`, se ela
   subir.
+- `app/src/main/res/values/colors.xml` — as cores dos símbolos (ver
+  *Log*).
 - `docs/decisions/ADR-T10-1 Games reveal text on the result screen.md`
 
 ## Subtasks (one commit each)
 
-- [ ] spec — `docs(T10): specify hidden code acceptance criteria`
-- [ ] tests — `test(T10): add failing tests for hidden code`
-- [ ] models — `feat(T10): add hidden code types`
-- [ ] behaviour — `feat(T10): implement hidden code`
-- [ ] quality — `chore(T10): pass lint and coverage ratchet`
-- [ ] docs — `docs(T10): record hidden code log`
+- [x] spec — `docs(T10): specify hidden code acceptance criteria`
+- [x] tests — `test(T10): add failing tests for hidden code`
+- [x] models — `feat(T10): add hidden code types`
+- [x] behaviour — `feat(T10): implement hidden code`
+- [x] quality — `chore(T10): pass lint and coverage ratchet`
+- [x] docs — `docs(T10): record hidden code log`
 
 ## Log
 
@@ -152,3 +154,46 @@ não existe histórico para mostrar.
   de "Nenhum jogo ainda" continua no `HomeScreenTest`, que monta uma Home
   sem jogos. As métricas usam rótulos em português, como as do `FakeGame`
   ("Jogadas").
+- 2026-12-09 — **Testes além dos nomeados no spec:**
+  `HiddenCodeGameTest > game is a memory game named hidden code` (id, nome,
+  categoria e nível máximo) e
+  `HiddenCodeScreenTest > last guess shows its feedback` (o texto "No lugar:
+  1 · Fora do lugar: 2").
+- 2026-12-09 — **Testes corrigidos em commits `test` próprios** (nenhum
+  afrouxado):
+  - `HiddenCodeGeneratorPropTest`: chamadas infixas se ligam da esquerda
+    para a direita, e `it shouldBeInRange 0 until n` não compilava. O
+    intervalo ganhou parênteses; a asserção é a mesma.
+  - `HiddenCodeScreenTest`: a tela padrão do Robolectric (320 × 470 dp,
+    menos as barras do sistema) é menor que qualquer celular do app. Com
+    ela, o "Enviar" ficava fora da tela depois do primeiro palpite e os
+    toques erravam. A classe roda em `w360dp-h640dp`, o menor celular
+    comum, com as mesmas asserções. A tela também rola, para o caso de
+    telas ainda menores.
+- 2026-12-09 — **Implementação:** a senha sem repetição sai de um sorteio
+  sem reposição. O retorno conta os exatos e, por símbolo, o mínimo das
+  ocorrências nos dois códigos, menos os exatos. O estado tem só
+  `last: LastGuess?`: palpites anteriores não existem em lugar nenhum,
+  nem no modelo. `PlayableGame.revealOf` guarda (`remember`) os parâmetros
+  refeitos do registro. Para os gates: os auxiliares de símbolo
+  (rótulo, cores, textos coloridos) foram para `HiddenCodeSymbols.kt`,
+  porque o detekt limita o número de funções por arquivo. As cores dos
+  símbolos ficam em `colors.xml`, que entrou em *Files owned*: como
+  literais, o detekt as acusava de números mágicos. As contagens "3 casas"
+  e "6 símbolos" usam `plurals` (`PluralsCandidate` do Android Lint).
+  `ResultScreen` tem um `@Suppress("LongParameterList")` com o motivo no
+  KDoc, como o `@Suppress` que já existe no `ProgressStore`.
+- 2026-12-09 — **Cobertura:** o `:app` subiu de 91,75% para 93,93%, e o
+  limiar foi de 91% para 93% em `app/build.gradle.kts`.
+- 2026-12-09 — **Gates:**
+  - `./gradlew check`: verde no último commit. 175 testes: core 125
+    (incluindo 23 de propriedade), app 50 (Robolectric).
+  - `./gradlew koverVerify`: verde. `:core` 100%; `:app` 93,93% (limiar
+    93%).
+  - `./gradlew :core:test -Pfuzz`: verde, 100 000 iterações, seed
+    `8733598161606107323`.
+  - `./gradlew connectedDebugAndroidTest`: verde no aparelho (`HomeFlowTest`
+    mostra a Senha oculta em Memória).
+- 2026-12-09 — Branch base das próximas tasks da onda 3 (branches
+  empilhadas, por decisão do dono para trabalho sem acompanhamento): a T15
+  sai de `task/T10-hidden-code`.
