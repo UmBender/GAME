@@ -14,7 +14,8 @@ class NimGameTest {
     private val game = NimGame()
 
     /** A match from the literal [piles], with a fixed seed for the app's draws. */
-    private fun paramsOf(vararg piles: Int): NimParams = NimParams(level = 1, seed = 0L, piles = piles.toList(), replySeed = 7L)
+    private fun paramsOf(vararg piles: Int): NimParams =
+        NimParams(level = 1, seed = 0L, piles = piles.toList(), replySeed = 7L)
 
     private fun take(
         pile: Int,
@@ -154,8 +155,8 @@ class NimGameTest {
         later.play(NimAction.Take(aMistake(later.state.piles)))
         later.state.firstMistakeAt shouldBe 2
         while (!later.isOver) {
-            val action = if (later.state.turn == Turn.APP) NimAction.Reply else NimAction.Take(aMistake(later.state.piles))
-            later.play(action)
+            val state = later.state
+            later.play(if (state.turn == Turn.APP) NimAction.Reply else NimAction.Take(aMistake(state.piles)))
         }
         later.record().result shouldBe MatchResult.Lost
         later.record().metrics["Primeiro erro"] shouldBe 2

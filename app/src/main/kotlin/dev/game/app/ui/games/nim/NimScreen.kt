@@ -96,7 +96,7 @@ private fun PileRow(
     val color = if (enabled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant
     Column(verticalArrangement = Arrangement.spacedBy(STICK_GAP.dp)) {
         Text(text = stringResource(R.string.nim_pile, pile + 1, sticks), style = MaterialTheme.typography.labelLarge)
-        (1..sticks).chunked(STICKS_PER_LINE).forEach { line ->
+        List(sticks) { it + 1 }.chunked(STICKS_PER_LINE).forEach { line ->
             Row(horizontalArrangement = Arrangement.spacedBy(STICK_GAP.dp)) {
                 line.forEach { stick ->
                     val name = stringResource(R.string.nim_stick, pile + 1, stick)
