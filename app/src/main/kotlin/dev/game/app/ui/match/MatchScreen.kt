@@ -12,6 +12,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -26,8 +27,9 @@ import dev.game.core.game.MatchRecord
 import dev.game.core.game.MatchSession
 
 /**
- * A match of [playable] at [level] from [seed], timed by [clock]. Back asks
- * before abandoning; [onFinished] gets the record once it is won, lost or
+ * A match of [playable] at [level] from [seed], timed by [clock], which the
+ * game content reads as [LocalMatchClock] (ADR-T15-1). Back asks before
+ * abandoning; [onFinished] gets the record once it is won, lost or
  * abandoned.
  */
 @Composable
@@ -54,10 +56,12 @@ fun <P : GameParams<S>, S, A> MatchScreen(
         ) {
             Text(text = playable.game.info.name, style = MaterialTheme.typography.headlineSmall)
             Text(text = stringResource(R.string.level, level), style = MaterialTheme.typography.titleMedium)
-            playable.content(state) { action ->
-                if (!session.isOver) {
-                    state = session.play(action)
-                    if (session.isOver) onFinished(session.record())
+            CompositionLocalProvider(LocalMatchClock provides clock) {
+                playable.content(state) { action ->
+                    if (!session.isOver) {
+                        state = session.play(action)
+                        if (session.isOver) onFinished(session.record())
+                    }
                 }
             }
         }

@@ -1,6 +1,7 @@
 package dev.game.app.ui.match
 
 import androidx.activity.ComponentActivity
+import androidx.compose.material3.Text
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
@@ -88,5 +89,20 @@ class MatchScreenTest {
         assertEquals(1, records.size)
         assertEquals(MatchResult.Lost, records.single().result)
         assertEquals(1_200L, records.single().durationMillis)
+    }
+
+    @Test
+    fun `game content reads the match clock`() {
+        val matchClock = FakeClock(startMillis = 1_234L)
+        val playable =
+            PlayableGame(FakeGame()) { _, _ ->
+                Text("Relógio ${LocalMatchClock.current.nowMillis()}")
+            }
+
+        compose.setContent {
+            MatchScreen(playable = playable, level = 1, seed = seed, clock = matchClock, onFinished = {})
+        }
+
+        compose.onNodeWithText("Relógio 1234").assertIsDisplayed()
     }
 }
