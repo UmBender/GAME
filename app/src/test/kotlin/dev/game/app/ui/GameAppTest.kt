@@ -10,6 +10,9 @@ import dev.game.core.FakeClock
 import dev.game.core.game.FakeGame
 import dev.game.core.game.MatchRecord
 import dev.game.core.game.MatchResult
+import dev.game.core.progress.GameProgress
+import dev.game.core.progress.InMemoryProgressStorage
+import dev.game.core.progress.ProgressBook
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -23,12 +26,15 @@ class GameAppTest {
     private val seeds = ArrayDeque(listOf(11L, 22L))
     private val records = mutableListOf<MatchRecord>()
 
+    private val storage = InMemoryProgressStorage()
+
     private fun launch() {
         compose.setContent {
             GameApp(
                 games = listOf(fakePlayable()),
                 clock = FakeClock(),
                 nextSeed = { seeds.removeFirst() },
+                storage = storage,
                 onRecord = { records += it },
             )
         }
@@ -84,5 +90,72 @@ class GameAppTest {
         compose.onNodeWithText("Lógica").assertIsDisplayed()
         compose.onNodeWithText("Abandonar a partida?").assertDoesNotExist()
         assertEquals(listOf(MatchResult.Abandoned), records.map { it.result })
+    }
+
+    private fun pressBack() {
+        compose.waitForIdle()
+        compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
+    }
+
+    private fun saveProgress(progress: GameProgress) {
+        storage.save(ProgressBook(progress = mapOf("fake" to progress)))
+    }
+
+    @Test
+    fun `match starts at the saved level`() {
+        saveProgress(GameProgress(level = 3, best = 4))
+
+        launch()
+
+        val target = FakeGame().generate(level = 3, seed = 11L).target
+        compose.onNodeWithText("Nível 3").assertIsDisplayed()
+        compose.onNodeWithText("Total 0 de $target").assertIsDisplayed()
+    }
+
+    @Test
+    fun `saved level above max starts at max`() {
+        saveProgress(GameProgress(level = 9, best = 9))
+
+        launch()
+
+        compose.onNodeWithText("Nível 5").assertIsDisplayed()
+    }
+
+    @Test
+    fun `winning raises the level of the next match`() {
+        launch()
+        compose.onNodeWithText("Acertar").performClick()
+
+        compose.onNodeWithText("Nível 1 → 2").assertIsDisplayed()
+        compose.onNodeWithText("De novo").performClick()
+
+        val target = FakeGame().generate(level = 2, seed = 22L).target
+        compose.onNodeWithText("Nível 2").assertIsDisplayed()
+        compose.onNodeWithText("Total 0 de $target").assertIsDisplayed()
+    }
+
+    @Test
+    fun `finished match is saved to storage`() {
+        launch()
+
+        compose.onNodeWithText("Acertar").performClick()
+
+        val saved = storage.load()
+        assertEquals(records, saved.history)
+        assertEquals(GameProgress(level = 2, best = 2), saved.progressOf("fake"))
+    }
+
+    @Test
+    fun `abandoned match is saved without changing the level`() {
+        saveProgress(GameProgress(level = 3, best = 3, lossStreak = 1))
+        launch()
+
+        pressBack()
+        compose.onNodeWithText("Abandonar").performClick()
+
+        val saved = storage.load()
+        assertEquals(listOf(MatchResult.Abandoned), saved.history.map { it.result })
+        assertEquals(GameProgress(level = 3, best = 3, lossStreak = 1), saved.progressOf("fake"))
+        compose.onNodeWithText("Nível 3 · recorde 3").assertIsDisplayed()
     }
 }

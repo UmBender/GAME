@@ -25,6 +25,7 @@ import dev.game.core.game.MatchResult
 fun ResultScreen(
     record: MatchRecord,
     gameName: String,
+    levelChange: LevelChange? = null,
     onAgain: () -> Unit,
     onBack: () -> Unit,
 ) {
@@ -36,6 +37,17 @@ fun ResultScreen(
             Text(text = gameName, style = MaterialTheme.typography.titleMedium)
             Text(text = stringResource(record.result.label), style = MaterialTheme.typography.headlineLarge)
             Text(text = stringResource(R.string.level, record.level))
+            if (levelChange != null) {
+                Text(
+                    text =
+                        if (levelChange.from == levelChange.to) {
+                            stringResource(R.string.result_level_kept)
+                        } else {
+                            stringResource(R.string.result_level_change, levelChange.from, levelChange.to)
+                        },
+                    style = MaterialTheme.typography.titleMedium,
+                )
+            }
             Text(text = stringResource(R.string.result_duration, formatDuration(record.durationMillis)))
             record.metrics.forEach { (name, value) ->
                 Text(text = stringResource(R.string.result_metric, name, value))
@@ -81,7 +93,9 @@ private fun ResultScreenPreview() {
             result = MatchResult.Won,
             metrics = mapOf("Jogadas" to PREVIEW_MOVES),
         )
-    MaterialTheme { ResultScreen(record, "Jogo de teste", onAgain = {}, onBack = {}) }
+    MaterialTheme {
+        ResultScreen(record, "Jogo de teste", LevelChange(from = 3, to = 4), onAgain = {}, onBack = {})
+    }
 }
 
 private const val PREVIEW_MOVES = 4

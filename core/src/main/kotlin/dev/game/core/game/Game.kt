@@ -1,5 +1,8 @@
 package dev.game.core.game
 
+import dev.game.core.progress.LevelLadder
+import dev.game.core.progress.LevelRule
+
 /** The two groups of games shown on the home screen, in display order. */
 enum class Category { MEMORY, LOGIC }
 
@@ -53,4 +56,7 @@ interface Game<P : GameParams<S>, S, A> {
 
     /** Game-specific numbers for the match record, labelled in Portuguese. */
     fun metrics(state: S): Map<String, Int>
+
+    /** How the level changes after a match; the common ladder unless a game overrides it (ADR-T03-2). */
+    val levelRule: LevelRule get() = LevelLadder
 }

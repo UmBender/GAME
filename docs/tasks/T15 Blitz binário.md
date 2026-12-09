@@ -1,7 +1,7 @@
 ---
 id: T15
 title: Blitz binário
-status: todo
+status: ready
 wave: 3
 branch: task/T15-binary-blitz
 depends_on: ["[[T03 Progressão de nível e histórico]]"]
@@ -64,3 +64,4 @@ de acertos. Catálogo lógico-matemático, categoria A (L4 em
 ## Log
 
 - 2026-12-08 — Proposta em [[Primeira leva de jogos]].
+- 2026-12-09 — T03 `done`: dependências cumpridas, status `ready`.

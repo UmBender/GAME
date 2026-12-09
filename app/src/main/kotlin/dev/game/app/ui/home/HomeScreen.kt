@@ -1,6 +1,7 @@
 package dev.game.app.ui.home
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -21,12 +22,14 @@ import dev.game.core.game.Category
 import dev.game.core.game.FakeGame
 import dev.game.core.game.GameInfo
 import dev.game.core.game.GameRegistry
+import dev.game.core.progress.GameProgress
 
 /** Home screen: the app title and the games of [registry], grouped by category. */
 @Composable
 fun HomeScreen(
     registry: GameRegistry,
     modifier: Modifier = Modifier,
+    progressOf: (gameId: String) -> GameProgress = { GameProgress() },
     onGameClick: (GameInfo) -> Unit = {},
 ) {
     val groups = registry.byCategory()
@@ -59,15 +62,26 @@ fun HomeScreen(
                     )
                 }
                 items(games, key = { it.id }) { info ->
-                    Card(onClick = { onGameClick(info) }, modifier = Modifier.fillMaxWidth()) {
-                        Text(
-                            text = info.name,
-                            style = MaterialTheme.typography.bodyLarge,
-                            modifier = Modifier.padding(16.dp),
-                        )
-                    }
+                    GameCard(info, progressOf(info.id), onClick = { onGameClick(info) })
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun GameCard(
+    info: GameInfo,
+    progress: GameProgress,
+    onClick: () -> Unit,
+) {
+    Card(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(text = info.name, style = MaterialTheme.typography.bodyLarge)
+            Text(
+                text = stringResource(R.string.home_progress, progress.level, progress.best),
+                style = MaterialTheme.typography.bodySmall,
+            )
         }
     }
 }

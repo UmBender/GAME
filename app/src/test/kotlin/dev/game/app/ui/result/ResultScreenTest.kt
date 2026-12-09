@@ -69,4 +69,36 @@ class ResultScreenTest {
 
         assertEquals(listOf("again", "back"), clicks)
     }
+
+    @Test
+    fun `result shows level change`() {
+        compose.setContent {
+            ResultScreen(
+                record = won,
+                gameName = "Jogo de teste",
+                levelChange = LevelChange(from = 3, to = 4),
+                onAgain = {},
+                onBack = {},
+            )
+        }
+
+        compose.onNodeWithText("Nível 3 → 4").assertIsDisplayed()
+        compose.onNodeWithText("Nível mantido").assertDoesNotExist()
+    }
+
+    @Test
+    fun `result shows kept level`() {
+        compose.setContent {
+            ResultScreen(
+                record = won,
+                gameName = "Jogo de teste",
+                levelChange = LevelChange(from = 3, to = 3),
+                onAgain = {},
+                onBack = {},
+            )
+        }
+
+        compose.onNodeWithText("Nível mantido").assertIsDisplayed()
+        compose.onNodeWithText("Nível 3").assertIsDisplayed()
+    }
 }
