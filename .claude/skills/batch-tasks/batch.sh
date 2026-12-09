@@ -53,9 +53,13 @@
 #   BATCH_MIN_FREE_GB    free disk space required (Gradle caches and
 #                        build/ directories)                (default 10)
 #   BATCH_MEMORY_HIGH    memory where the kernel starts to throttle the
-#                        batch (systemd scope MemoryHigh)    (default 5G)
-#   BATCH_MEMORY_MAX     hard memory cap of the batch       (default 6G;
-#                        the machine has 7 GB, the Gradle daemon -Xmx4g)
+#                        batch (systemd scope MemoryHigh)    (default 3G)
+#   BATCH_MEMORY_MAX     hard memory cap of the batch       (default 3584M;
+#                        a cold ./gradlew check peaks at 2.3-2.5 GB and the
+#                        machine's 7 GB are shared, ADR-T17-1)
+#   BATCH_CPU_QUOTA      CPU cap of the batch scope         (default 200%,
+#                        two cores); the scope also runs at CPUWeight and
+#                        IOWeight 20, so interactive work wins
 #                        "off" disables both.
 #   BATCH_NOTIFY         desktop notifications: on or off   (default on)
 #   BATCH_NOTIFY_BIN     notification command               (default notify-send)
@@ -1104,8 +1108,8 @@ cmd_run() {
     if [[ -z ${BATCH_SCOPED:-} && ${BATCH_MEMORY_MAX:-} != off ]] && command -v systemd-run >/dev/null; then
         export BATCH_SCOPED=1
         exec systemd-run --user --scope --quiet --unit="game-batch-$$" \
-            -p MemoryHigh="${BATCH_MEMORY_HIGH:-5G}" -p MemoryMax="${BATCH_MEMORY_MAX:-6G}" \
-            -p MemorySwapMax=1G bash "$0" run
+            -p MemoryHigh="${BATCH_MEMORY_HIGH:-3G}" -p MemoryMax="${BATCH_MEMORY_MAX:-3584M}" \
+            -p MemorySwapMax=512M -p CPUQuota="${BATCH_CPU_QUOTA:-200%}" -p CPUWeight=20 -p IOWeight=20 bash "$0" run
     fi
     if [[ -z ${BATCH_INHIBITED:-} ]] && command -v systemd-inhibit >/dev/null; then
         export BATCH_INHIBITED=1
@@ -1337,5 +1341,5 @@ case ${1:-} in
     reset) cmd_reset "${2:-}" ;;
     unblock) cmd_unblock "${2:-}" ;;
     cost) cmd_cost ;;
-    *) sed -n '2,96p' "$0"; exit 2 ;;
+    *) sed -n '2,99p' "$0"; exit 2 ;;
 esac

@@ -33,6 +33,14 @@ subprojects {
         )
     }
 
+    // Lean test JVMs (T17, ADR-T17-1): small heap, one fork, one GC thread,
+    // only the quick JIT. Slower tests, much less memory and CPU.
+    tasks.withType<Test>().configureEach {
+        maxHeapSize = "512m"
+        maxParallelForks = 1
+        jvmArgs("-XX:+UseSerialGC", "-XX:ActiveProcessorCount=1", "-XX:TieredStopAtLevel=1")
+    }
+
     // detekt 1.23.x is compiled against Kotlin 2.0.21 (ADR-T01-1).
     configurations.matching { it.name == "detekt" }.configureEach {
         resolutionStrategy.eachDependency {
@@ -53,6 +61,11 @@ val batchToolTest by tasks.registering(Exec::class) {
     inputs
         .files(fileTree(batchSkill) { exclude("**/__pycache__/**") })
         .withPropertyName("skill")
+        .withPathSensitivity(PathSensitivity.RELATIVE)
+    // TestResources (T17) reads the build settings themselves.
+    inputs
+        .files("gradle.properties", "build.gradle.kts")
+        .withPropertyName("buildSettings")
         .withPathSensitivity(PathSensitivity.RELATIVE)
     outputs.file(batchToolTestMarker).withPropertyName("marker")
     workingDir = layout.projectDirectory.asFile

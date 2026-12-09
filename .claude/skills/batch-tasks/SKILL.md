@@ -191,7 +191,7 @@ the gates.
 | Network down | Runner checks `api.anthropic.com` before every attempt and after a failure, waits until it answers, resumes. |
 | PC crash, reboot, killed runner | State files are written atomically. Run `batch.sh run` again: the task marked `running` gets a fresh session that continues from the git state. |
 | Laptop going to sleep | The runner holds a `systemd-inhibit` lock (sleep, idle, lid switch) while it runs. |
-| A test eats the RAM | The batch runs in a `systemd-run --user --scope` with `MemoryHigh`/`MemoryMax`: only the test dies. |
+| A test eats the RAM, or the machine is busy | The batch runs in a `systemd-run --user --scope` with `MemoryHigh` 3G, `MemoryMax` 3584M, 512M of swap, `CPUQuota` 200% (`BATCH_CPU_QUOTA`) and `CPUWeight`/`IOWeight` 20 (ADR-T17-1): only the batch dies, and interactive work wins. Gradle itself is lean (`gradle.properties`: Kotlin in-process, one worker, 1280m heap, 10-minute idle daemon). |
 | A command | Allowed, in the sandbox, unless it is on the deny list; a denied one is refused, never a prompt, and the session does without it or blocks `blocked-env`. |
 | A question for the owner | `AskUserQuestion` is disabled. The session follows the plan's answers and its *Open choices* policy, or blocks `blocked-owner`. |
 | Session commits on `main`, deletes a branch, adds a tag | The ref guard puts it back, keeps the session's work under `refs/batch/rescue/`, marks `blocked-env`. |
