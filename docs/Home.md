@@ -38,7 +38,7 @@ lógica, escolhidos pelo menor custo de implementação).
 | T11 | [[T11 Apaga-luzes]] (lógica) | 3 | T03, T05 | ready |
 | T12 | [[T12 Deslizante]] (lógica) | 3 | T03, T05 | ready |
 | T13 | [[T13 Somas de linha e coluna]] (lógica) | 3 | T03, T05 | ready |
-| T14 | [[T14 Nim contra o app]] (lógica) | 3 | T03 | ready |
+| T14 | [[T14 Nim contra o app]] (lógica) | 3 | T03 | in-progress |
 | T15 | [[T15 Blitz binário]] (lógica) | 3 | T03 | review |
 
 Ordem de implementação, com a justificativa de cada posição:
@@ -63,6 +63,7 @@ na `main`.
 - [[ADR-T05-1 Grid coordinates and board sizing]]
 - [[ADR-T10-1 Games reveal text on the result screen]] (emenda o ADR-T02-1)
 - [[ADR-T15-1 Timed games read the match clock]] (emenda o ADR-T02-1; `proposed`, pendente do dono)
+- [[ADR-T14-1 Opponent replies are actions after a clock pause]] (`proposed`, pendente do dono)
 
 ## Convenções do vault
 
