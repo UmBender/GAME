@@ -154,3 +154,7 @@ Versões, pacotes e ligação dos testes: [[ADR-T01-1 Toolchain versions and tes
   `./gradlew connectedDebugAndroidTest` (`HomeFlowTest`, AC-6) e
   `./gradlew installDebug` (AC-7) não foram rodados. O dono precisa
   rodá-los com o celular no `adb` antes de marcar `done`.
+- 2026-12-08 — **Verificado no aparelho** (`24094RAD4G`, Android 16, via
+  `adb`): `./gradlew installDebug` instalou o APK (AC-7) e
+  `./gradlew connectedDebugAndroidTest` passou com
+  `HomeFlowTest > appLaunchesOnHome` (AC-6). Nada mais pendente.
