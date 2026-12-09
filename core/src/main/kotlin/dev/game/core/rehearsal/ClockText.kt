@@ -6,4 +6,21 @@ package dev.game.core.rehearsal
  *
  * @throws IllegalArgumentException if [millis] is negative.
  */
-fun formatClock(millis: Long): String = TODO("T18 behaviour: format $millis")
+fun formatClock(millis: Long): String {
+    require(millis >= 0) { "elapsed time must not be negative: $millis" }
+    val totalSeconds = millis / MILLIS_PER_SECOND
+    val seconds = totalSeconds % SECONDS_PER_MINUTE
+    val totalMinutes = totalSeconds / SECONDS_PER_MINUTE
+    val minutes = totalMinutes % MINUTES_PER_HOUR
+    val hours = totalMinutes / MINUTES_PER_HOUR
+    val secondsText = seconds.toString().padStart(2, '0')
+    return if (hours == 0L) {
+        "$minutes:$secondsText"
+    } else {
+        "$hours:${minutes.toString().padStart(2, '0')}:$secondsText"
+    }
+}
+
+private const val MILLIS_PER_SECOND = 1_000L
+private const val SECONDS_PER_MINUTE = 60L
+private const val MINUTES_PER_HOUR = 60L
