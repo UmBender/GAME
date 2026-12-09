@@ -1,7 +1,7 @@
 ---
 id: T17
 title: Memória do Gradle medida
-status: in-progress
+status: done
 wave: 0
 branch: task/T17-gradle-memory
 depends_on: ["[[T01 Fundação do projeto Android]]", "[[T16 Batch de tasks sem acompanhamento]]"]
@@ -91,12 +91,12 @@ Decisão: [[ADR-T17-1 Minimal Gradle memory and CPU]].
 
 ## Subtasks (one commit each)
 
-- [ ] spec — `docs(T17): specify minimal gradle memory and cpu`
-- [ ] tests — `test(T17): expect minimal memory and cpu settings`
-- [ ] models — pulado: não há tipos novos
-- [ ] behaviour — `feat(T17): minimize gradle and batch memory and cpu`
-- [ ] quality — pulado se o `check` passar sem ajuste
-- [ ] docs — `docs(T17): record gradle memory log`
+- [x] spec — `docs(T17): specify minimal gradle memory and cpu`
+- [x] tests — `test(T17): expect minimal memory and cpu settings`
+- [x] models — pulado: não há tipos novos
+- [x] behaviour — `feat(T17): minimize gradle and batch memory and cpu`
+- [x] quality — pulado se o `check` passar sem ajuste
+- [x] docs — `docs(T17): record gradle memory log`
 
 ## Log
 
@@ -110,3 +110,26 @@ Decisão: [[ADR-T17-1 Minimal Gradle memory and CPU]].
   mais lentos. Na hora, o Chromium usava ~3,5 GB e só ~2 GB estavam
   disponíveis; não havia daemon do Gradle rodando. O ADR-T17-1, ainda
   `proposed`, foi reescrito com essa decisão.
+- 2026-12-09 — Passos: spec (`9652810`), mudança de expectativa do teste
+  da T16 em commit próprio (`67d7539`: 5G/6G → 3G/3584M, mudança de spec
+  do ADR-T17-1, não enfraquecimento; o teste continua limitando os dois
+  valores), testes novos vermelhos (`c3d356a`: valores antigos e
+  configuração ausente), comportamento (`6c700fa`). Modelos pulados: não
+  há tipos novos. Qualidade pulada: o `check` passou sem ajuste.
+- 2026-12-09 — AC-4, com as configurações do repositório e nenhuma
+  sobreposição de memória (`--no-daemon` só para não deixar daemon
+  parado), num escopo de 3 GB, sem swap e com 3 núcleos:
+  - `./gradlew check --rerun-tasks`: verde, 138 tasks, pico do cgroup
+    2,3 GB (inclui o cache de arquivos do kernel), 5 min 8 s, 8 min de
+    CPU (média de 1,6 núcleo);
+  - `./gradlew :core:test -Pfuzz`: verde, pico 895 MB, 5 min 2 s.
+  A comparação com a configuração antiga (`-Xmx4g`, daemon do Kotlin
+  separado, workers padrão) não foi medida do zero: a tabela acima já
+  usava Kotlin em processo e um worker. O ganho de verdade está no que
+  deixa de existir: o segundo processo (daemon do Kotlin, que herdava
+  4g), os workers em paralelo e o daemon parado por 3 h.
+- 2026-12-09 — Integrada na `main` a pedido do dono ("apenas faça
+  alterações"), sem push. ADR-T17-1 aceito. Daemons que outras sessões
+  já tenham aberto com a configuração antiga continuam até expirar (3 h
+  ociosos) ou até um `./gradlew --stop`; não os encerrei para não
+  derrubar um build em andamento.

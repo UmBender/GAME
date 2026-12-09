@@ -1,7 +1,7 @@
 ---
 id: ADR-T17-1
 title: Minimal Gradle memory and CPU
-status: proposed
+status: accepted
 kind: decision
 date: 2026-12-09
 task: T17
