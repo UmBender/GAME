@@ -70,7 +70,8 @@ Versões, pacotes e ligação dos testes: [[ADR-T01-1 Toolchain versions and tes
 - **AC-6** — O app abre na tela inicial com o título do app ("GAME") e o
   texto "Nenhum jogo ainda".
   *Testes:* `HomeScreenTest > home shows empty game list` (Robolectric),
-  `HomeFlowTest > app launches on home` (instrumentado).
+  `HomeFlowTest > appLaunchesOnHome` (instrumentado; camelCase por causa
+  do DEX, ver [[ADR-T01-1 Toolchain versions and test wiring]]).
 - **AC-7** — `./gradlew installDebug` instala o APK num aparelho plugado
   (verificação manual registrada no *Log*).
 

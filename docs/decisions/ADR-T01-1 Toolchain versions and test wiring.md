@@ -61,6 +61,10 @@ registra no *Log*.
 - `:app` testa telas com **Robolectric sobre JUnit 4**
   (`@RunWith(AndroidJUnit4::class)`): o Robolectric não tem runner para
   JUnit 5. O mesmo vale para os testes instrumentados.
+- Testes instrumentados usam nomes em camelCase (`appLaunchesOnHome`), não
+  em crases com espaços: com `minSdk` abaixo de 30 o D8 gera DEX anterior à
+  versão 040, que não aceita espaço em nome de método. Testes na JVM
+  (`:core` e Robolectric) seguem a regra de crases do `AGENTS.md`.
 - Configuração das propriedades: o `check` usa seed fixa e 1 000
   iterações. `-Pfuzz` sobe para 100 000 iterações e sorteia uma seed (no
   script do Gradle, impressa no console); `-PpropSeed=<seed>` fixa a seed.

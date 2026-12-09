@@ -14,7 +14,7 @@ class HomeFlowTest {
     val compose = createAndroidComposeRule<MainActivity>()
 
     @Test
-    fun `app launches on home`() {
+    fun appLaunchesOnHome() {
         compose.onNodeWithText("GAME").assertIsDisplayed()
         compose.onNodeWithText("Nenhum jogo ainda").assertIsDisplayed()
     }
