@@ -26,6 +26,9 @@ class MainActivityTest {
 
     @Test
     fun `main activity lists binary blitz under logic`() {
+        // The memory group pushes the logic group below the default Robolectric screen.
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Blitz binário"))
+
         compose.onNodeWithText("Lógica").assertIsDisplayed()
         compose.onNodeWithText("Blitz binário").assertIsDisplayed()
     }

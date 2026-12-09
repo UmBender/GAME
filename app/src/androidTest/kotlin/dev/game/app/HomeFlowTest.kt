@@ -24,6 +24,7 @@ class HomeFlowTest {
         compose.onNodeWithText("Span de dígitos").assertIsDisplayed()
         compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Teste do chimpanzé"))
         compose.onNodeWithText("Teste do chimpanzé").assertIsDisplayed()
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Blitz binário"))
         compose.onNodeWithText("Lógica").assertIsDisplayed()
         compose.onNodeWithText("Blitz binário").assertIsDisplayed()
         compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Nim contra o app"))
