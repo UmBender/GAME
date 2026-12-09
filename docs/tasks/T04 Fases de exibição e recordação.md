@@ -1,7 +1,7 @@
 ---
 id: T04
 title: Fases de exibição e recordação
-status: in-progress
+status: review
 wave: 2
 branch: task/T04-flash-phases
 depends_on: ["[[T02 Catálogo de jogos e partida comum]]"]
@@ -71,11 +71,11 @@ cada vez. A recordação começa quando o último item apaga.
 ## Subtasks (one commit each)
 
 - [x] spec — `docs(T04): specify flash phases`
-- [ ] tests — `test(T04): add failing tests for flash phases`
-- [ ] models — `feat(T04): add flash phase types`
-- [ ] behaviour — `feat(T04): implement flash phases and host`
-- [ ] quality — `chore(T04): pass lint and coverage ratchet`
-- [ ] docs — `docs(T04): record flash phases log`
+- [x] tests — `test(T04): add failing tests for flash phases`
+- [x] models — `feat(T04): add flash phase types`
+- [x] behaviour — `feat(T04): implement flash phases and host`
+- [x] quality — `chore(T04): pass lint and coverage ratchet`
+- [x] docs — `docs(T04): record flash phases log`
 
 ## Log
 
@@ -87,3 +87,29 @@ cada vez. A recordação começa quando o último item apaga.
   opcional), a validação da configuração, `millisToNextChange` (o host só
   pede quadros quando o relógio muda a fase) e a entrada fora da
   memorização.
+- 2026-12-09 — **Teste corrigido em commit `test` próprio** (nenhum
+  afrouxado): em `FlashHostTest > host input ends memorize when configured`,
+  com o `mainClock` parado o toque só recompõe a tela no quadro seguinte. O
+  teste passou a avançar um quadro (`advanceTimeByFrame`) antes de conferir
+  a recordação; a asserção é a mesma.
+- 2026-12-09 — **Commit extra** entre os testes e o comportamento: o
+  `test(T04): advance a frame before checking the tapped phase` acima. Fora
+  isso, um commit por passo.
+- 2026-12-09 — **Implementação:** `Exposure.Whole` é tratado como um item
+  único aceso até o fim da memorização, então inteiro e sequência passam
+  pelo mesmo cálculo de item visível e de próxima mudança. A validação da
+  configuração (`init` de `Exposure` e `FlashConfig`) entrou com os
+  modelos, por isso `flash config rejects impossible timings` já passava
+  no passo 4.
+- 2026-12-09 — **Para a T06:** o `content` do `PlayableGame` não recebe o
+  `Clock`; a primeira task de jogo que usar o `FlashHost` decide como o
+  relógio chega até ela (ver *Consequences* do
+  [[ADR-T04-1 Flash phases driven by the injected clock]]). Nenhum teste
+  instrumentado novo: nenhuma tela do app usa o `FlashHost` ainda.
+- 2026-12-09 — **Gates:**
+  - `./gradlew check`: verde no último commit. 121 testes: core 87
+    (incluindo 11 de propriedade), app 34 (Robolectric).
+  - `./gradlew koverVerify`: verde. `:core` 100%; `:app` subiu de 90,42%
+    para 90,94%, abaixo de 91%: o limiar inteiro continua em 90%.
+  - `./gradlew :core:test -Pfuzz`: verde, 100 000 iterações, seed
+    `-5996557838962164751`.

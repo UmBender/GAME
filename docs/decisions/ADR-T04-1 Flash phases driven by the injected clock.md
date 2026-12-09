@@ -1,7 +1,7 @@
 ---
 id: ADR-T04-1
 title: Flash phases driven by the injected clock
-status: proposed
+status: accepted
 kind: decision
 date: 2026-12-09
 task: T04
