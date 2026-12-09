@@ -1,7 +1,7 @@
 ---
 id: T11
 title: Apaga-luzes
-status: in-progress
+status: review
 wave: 3
 branch: task/T11-lights-out
 depends_on: ["[[T03 Progressão de nível e histórico]]", "[[T05 Grade e tabuleiro comum]]"]
@@ -108,12 +108,12 @@ na Home: "Apaga-luzes", em Lógica.
 
 ## Subtasks (one commit each)
 
-- [ ] spec — `docs(T11): specify lights out acceptance criteria`
-- [ ] tests — `test(T11): add failing tests for lights out`
-- [ ] models — `feat(T11): add lights out types`
-- [ ] behaviour — `feat(T11): implement lights out`
-- [ ] quality — `chore(T11): pass lint and coverage ratchet`
-- [ ] docs — `docs(T11): record lights out log`
+- [x] spec — `docs(T11): specify lights out acceptance criteria`
+- [x] tests — `test(T11): add failing tests for lights out`
+- [x] models — `feat(T11): add lights out types`
+- [x] behaviour — `feat(T11): implement lights out`
+- [x] quality — `chore(T11): pass lint and coverage ratchet`
+- [x] docs — `docs(T11): record lights out log`
 
 ## Log
 
@@ -136,3 +136,42 @@ na Home: "Apaga-luzes", em Lógica.
   e 5×5, por exemplo), a solução mínima pode ter menos toques que o par.
   A nota original não pedia o AC-6 (Home), que entra como nas T10, T14 e
   T15; *Files owned* ganhou os arquivos do registro e dos textos.
+- 2026-12-09 — **Testes além dos nomeados no spec:**
+  `LightsOutGameTest > game is a logic game named lights out` (id,
+  nome, categoria e nível máximo) e
+  `LightsOutGameTest > initial board is the scramble applied to a dark board`.
+  O `record carries taps and par` também cobre a desistência (métricas
+  no momento em que o jogador desiste). O teste de propriedade "tocar de
+  novo o embaralhamento resolve" aplica os toques pelas regras, e não
+  pelo jogo: nas grades com combinações nulas, uma parte dos `K` toques
+  já pode apagar tudo, e o jogo acabaria antes do último toque. Pelo
+  mesmo motivo, `LightsOutScreenTest > all off wins` para de tocar quando
+  a partida acaba e não confere o número de toques.
+- 2026-12-09 — **Implementação:** o toque inverte `neighbors4(célula)`
+  mais a própria célula com `Grid.map`. O gerador faz um Fisher–Yates
+  parcial nas células em ordem de linha e fica com as `K` primeiras; se
+  o tabuleiro sair apagado, sorteia de novo com o mesmo `Rng`. O estado
+  inicial é calculado dos parâmetros (`scramble` sobre a grade apagada),
+  então a seed reproduz o tabuleiro. O `apply` recusa qualquer ação
+  depois do fim; `GiveUp` marca `gaveUp`, e `outcome` dá `Lost` antes de
+  olhar o tabuleiro. Na tela, o contador e o botão "Desistir" ficam numa
+  linha acima do tabuleiro, para não sumirem num 7×7 em tela pequena; a
+  tela não rola, e o `GridBoard` ocupa a largura. Cada luz é uma caixa
+  arredondada, na cor primária quando acesa, com `stateDescription`
+  "Acesa"/"Apagada", que o nó da célula (`mergeDescendants`) junta à
+  descrição "Linha L, coluna C". Todos os arquivos tocados estão em
+  *Files owned*. Nenhum bug achado.
+- 2026-12-09 — **Cobertura:** o `:app` foi de 95,71% para 95,92%. Fica
+  abaixo do próximo limiar inteiro, então o limiar continua em 95% e o
+  `app/build.gradle.kts` não mudou.
+- 2026-12-09 — **Gates:**
+  - `./gradlew check`: verde no último commit. 269 testes: core 196
+    (incluindo 40 de propriedade), app 73 (Robolectric).
+  - `./gradlew koverVerify`: verde. `:core` 100%; `:app` 95,92% (limiar
+    95%).
+  - `./gradlew :core:test -Pfuzz`: verde, seed `6823654906420902335`.
+  - `./gradlew connectedDebugAndroidTest`: **PENDENTE**. O aparelho
+    recusou de novo a instalação com `INSTALL_FAILED_USER_RESTRICTED`
+    (pede confirmação na tela, e não havia ninguém para tocar). Nenhum
+    teste instrumentado rodou; o `HomeFlowTest` mudado nesta task não foi
+    verificado no aparelho. Rodar de novo com o dono presente.
