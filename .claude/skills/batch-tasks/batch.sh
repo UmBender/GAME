@@ -216,8 +216,10 @@ front() { # front ID key — a frontmatter value
 
 task_branch() { front "$1" branch; }
 
-task_deps() { # space-separated ids from `depends_on: [T73, T74]`
-    front "$1" depends_on | tr -d '[]' | tr ',' ' ' | xargs -n1 2>/dev/null | grep -E '^T[0-9]+' | xargs
+task_deps() { # space-separated ids from `depends_on: [T73, T74]` or
+    # GAME's wikilinks `["[[T01 Fundação do projeto Android]]", …]` (T19):
+    # an id is a T-number at the start of an item, never a word of a title.
+    front "$1" depends_on | grep -oE '(^|[[,"])[[:space:]]*(\[\[)?T[0-9]+' | grep -oE 'T[0-9]+' | awk '!seen[$0]++' | xargs
 }
 
 queue_lines() { # .batch/queue without comments and blanks
