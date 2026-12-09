@@ -1,7 +1,7 @@
 ---
 id: T04
 title: Fases de exibição e recordação
-status: todo
+status: ready
 wave: 2
 branch: task/T04-flash-phases
 depends_on: ["[[T02 Catálogo de jogos e partida comum]]"]
@@ -58,3 +58,4 @@ estado por um tempo ou até um toque), **transformar** (opcional) e
 ## Log
 
 - 2026-12-08 — Proposta em [[Primeira leva de jogos]].
+- 2026-12-09 — T02 `done`: dependências cumpridas, status `ready`.

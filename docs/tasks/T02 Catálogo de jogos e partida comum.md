@@ -1,7 +1,7 @@
 ---
 id: T02
 title: Catálogo de jogos e partida comum
-status: review
+status: done
 wave: 1
 branch: task/T02-game-catalog
 depends_on: ["[[T01 Fundação do projeto Android]]"]
@@ -161,3 +161,4 @@ e `dev.game.app.ui.{home,match,result}`.
     (Android 15), `HomeFlowTest > appLaunchesOnHome`. Nenhum teste
     instrumentado novo: o fluxo da partida só tem o `FakeGame`, que não
     entra no app.
+- 2026-12-09 — Revisada pelo dono e integrada na `main` (`--no-ff`). Status `done`.

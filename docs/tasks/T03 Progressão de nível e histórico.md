@@ -1,7 +1,7 @@
 ---
 id: T03
 title: Progressão de nível e histórico
-status: todo
+status: ready
 wave: 2
 branch: task/T03-level-progress
 depends_on: ["[[T02 Catálogo de jogos e partida comum]]"]
@@ -62,3 +62,4 @@ resultado passa a mostrar a mudança de nível.
 ## Log
 
 - 2026-12-08 — Proposta em [[Primeira leva de jogos]].
+- 2026-12-09 — T02 `done`: dependências cumpridas, status `ready`.
