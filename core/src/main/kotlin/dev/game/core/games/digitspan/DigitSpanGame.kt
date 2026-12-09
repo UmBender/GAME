@@ -23,7 +23,8 @@ class DigitSpanGame : Game<DigitSpanParams, DigitSpanState, SpanAnswer> {
             digits += if (drawn >= digits.last()) drawn + 1 else drawn
         }
         val reverse = level >= REVERSE_FROM_LEVEL && rng.nextInt(0, 1) == 1
-        return DigitSpanParams(level, seed, digits, if (reverse) SpanMode.REVERSE else SpanMode.DIRECT, lit)
+        val mode = if (reverse) SpanMode.REVERSE else SpanMode.DIRECT
+        return DigitSpanParams(level, seed, digits, mode, lit)
     }
 
     override fun apply(
@@ -31,7 +32,9 @@ class DigitSpanGame : Game<DigitSpanParams, DigitSpanState, SpanAnswer> {
         action: SpanAnswer,
     ): DigitSpanState {
         require(state.answer == null) { "the match is over" }
-        require(action.digits.size == state.digits.size) { "an answer has ${state.digits.size} digits: ${action.digits}" }
+        require(action.digits.size == state.digits.size) {
+            "an answer has ${state.digits.size} digits: ${action.digits}"
+        }
         require(action.digits.all { it in 0..LAST_DIGIT }) { "digits are 0 to 9: ${action.digits}" }
         return state.copy(answer = action.digits)
     }

@@ -114,7 +114,9 @@ private fun Keypad(
     }
 }
 
-private val KEYS = (1..9).toList() + 0
+/** The phone keypad order: 1 to 9, then 0. */
+private val KEYS = (1..LAST_DIGIT).toList() + 0
+private const val LAST_DIGIT = 9
 private const val KEYS_PER_ROW = 5
 private const val KEY_SIZE = 52
 private const val KEY_GAP = 6
