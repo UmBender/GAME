@@ -1,7 +1,7 @@
 ---
 id: T14
 title: Nim contra o app
-status: review
+status: done
 wave: 3
 branch: task/T14-nim
 depends_on: ["[[T03 Progressão de nível e histórico]]"]
@@ -173,3 +173,5 @@ sempre começa. Nome na Home: "Nim contra o app", em Lógica.
     (pede confirmação na tela para instalar por USB, e não havia ninguém
     para tocar). Nenhum teste instrumentado rodou. Rodar de novo com o
     dono presente.
+- 2026-12-09 — Revisão aprovada pelo dono, que aceitou as decisões
+  marcadas como pendentes neste *Log* e o [[ADR-T14-1 Opponent replies are actions after a clock pause]] (agora `accepted`). Testes instrumentados rodados no aparelho depois da integração (ver o merge da T12). Status `done`, integrada na `main`.

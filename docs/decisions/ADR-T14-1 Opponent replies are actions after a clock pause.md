@@ -1,7 +1,7 @@
 ---
 id: ADR-T14-1
 title: Opponent replies are actions after a clock pause
-status: proposed
+status: accepted
 kind: decision
 date: 2026-12-09
 task: T14
