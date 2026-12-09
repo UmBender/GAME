@@ -38,7 +38,7 @@ lógica, escolhidos pelo menor custo de implementação).
 | T11 | [[T11 Apaga-luzes]] (lógica) | 3 | T03, T05 | ready |
 | T12 | [[T12 Deslizante]] (lógica) | 3 | T03, T05 | ready |
 | T13 | [[T13 Somas de linha e coluna]] (lógica) | 3 | T03, T05 | ready |
-| T14 | [[T14 Nim contra o app]] (lógica) | 3 | T03 | in-progress |
+| T14 | [[T14 Nim contra o app]] (lógica) | 3 | T03 | review |
 | T15 | [[T15 Blitz binário]] (lógica) | 3 | T03 | review |
 
 Ordem de implementação, com a justificativa de cada posição:

@@ -1,7 +1,7 @@
 ---
 id: T14
 title: Nim contra o app
-status: in-progress
+status: review
 wave: 3
 branch: task/T14-nim
 depends_on: ["[[T03 Progressão de nível e histórico]]"]
@@ -109,12 +109,12 @@ sempre começa. Nome na Home: "Nim contra o app", em Lógica.
 
 ## Subtasks (one commit each)
 
-- [ ] spec — `docs(T14): specify nim acceptance criteria`
-- [ ] tests — `test(T14): add failing tests for nim`
-- [ ] models — `feat(T14): add nim types`
-- [ ] behaviour — `feat(T14): implement nim`
-- [ ] quality — `chore(T14): pass lint and coverage ratchet`
-- [ ] docs — `docs(T14): record nim log`
+- [x] spec — `docs(T14): specify nim acceptance criteria`
+- [x] tests — `test(T14): add failing tests for nim`
+- [x] models — `feat(T14): add nim types`
+- [x] behaviour — `feat(T14): implement nim`
+- [x] quality — `chore(T14): pass lint and coverage ratchet`
+- [x] docs — `docs(T14): record nim log`
 
 ## Log
 
@@ -136,3 +136,40 @@ sempre começa. Nome na Home: "Nim contra o app", em Lógica.
     dizia qual, quando há mais de uma);
   - o nome na Home é o título da task, "Nim contra o app".
   As métricas usam rótulos em português, como as da T10.
+- 2026-12-09 — **Testes além dos nomeados no spec:**
+  `NimGameTest > game is a logic game named nim` (id, nome, categoria e
+  nível máximo). O `record carries first mistake` também cobre um
+  primeiro erro no segundo lance, depois de um primeiro lance certo.
+- 2026-12-09 — **Teste corrigido em commit `test` próprio** (nenhum
+  afrouxado): em `NimGameTest > player taking the last stick wins`, o
+  `shouldBeOneOf` do Kotest compara pela instância, não pela igualdade, e
+  uma lista igual criada em outro lugar nunca casava. Virou `shouldBeIn`,
+  que compara pela igualdade, com as mesmas duas posições esperadas.
+- 2026-12-09 — **Implementação:** o gerador sorteia `1..máximo` palitos
+  por pilha e sorteia tudo de novo enquanto o XOR for zero; a seed das
+  respostas do app é o valor seguinte do mesmo `Rng`. A estratégia, de
+  XOR ≠ 0, usa a primeira pilha em que `pilha xor XOR < pilha` (a que tem
+  o bit mais alto do XOR sempre serve). O `apply` recusa ação depois do
+  fim, `Take` na vez do app e `Reply` na vez do jogador. A partida acaba
+  quando as pilhas zeram, e quem fez o último lance vence. A tela desenha
+  cada palito como uma caixa tocável com descrição, 12 por linha (31
+  palitos ocupam três linhas), e rola em telas pequenas. Na vez do app,
+  os palitos ficam cinzas e desligados, e um `LaunchedEffect` conta
+  800 ms no `LocalMatchClock`, quadro a quadro, antes de mandar o `Reply`.
+  O `MainActivityTest` rola a Home até o jogo, porque a lista já passa da
+  tela padrão do Robolectric. O `HomeFlowTest` faz o mesmo. Todos os
+  arquivos tocados estão em *Files owned*.
+- 2026-12-09 — **Cobertura:** o `:app` foi de 95,32% para 95,71%. Isso
+  fica abaixo do próximo limiar inteiro, então o limiar continua em 95% e
+  o `app/build.gradle.kts` não mudou.
+- 2026-12-09 — **Gates:**
+  - `./gradlew check`: verde no último commit. 246 testes: core 177
+    (incluindo 35 de propriedade), app 69 (Robolectric).
+  - `./gradlew koverVerify`: verde. `:core` 100%; `:app` 95,71% (limiar
+    95%).
+  - `./gradlew :core:test -Pfuzz`: verde, seed `-4207244860400798053`.
+  - `./gradlew connectedDebugAndroidTest`: **PENDENTE**. O aparelho
+    conectado recusou a instalação com `INSTALL_FAILED_USER_RESTRICTED`
+    (pede confirmação na tela para instalar por USB, e não havia ninguém
+    para tocar). Nenhum teste instrumentado rodou. Rodar de novo com o
+    dono presente.
