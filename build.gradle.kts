@@ -2,6 +2,7 @@ import io.gitlab.arturbosch.detekt.extensions.DetektExtension
 import org.jlleitschuh.gradle.ktlint.KtlintExtension
 
 plugins {
+    base
     alias(libs.plugins.android.application) apply false
     alias(libs.plugins.kotlin.jvm) apply false
     alias(libs.plugins.kotlin.compose) apply false
@@ -41,3 +42,28 @@ subprojects {
         }
     }
 }
+
+// The batch runner's tests (T16, ADR-T16-1): python3 -m unittest on the
+// skill, in `check`. Up to date while the skill does not change.
+val batchSkill = layout.projectDirectory.dir(".claude/skills/batch-tasks")
+val batchToolTestMarker = layout.buildDirectory.file("batchToolTest/passed")
+val batchToolTest by tasks.registering(Exec::class) {
+    description = "Runs the tests of the batch-tasks runner (python3 -m unittest)."
+    group = LifecycleBasePlugin.VERIFICATION_GROUP
+    inputs
+        .files(fileTree(batchSkill) { exclude("**/__pycache__/**") })
+        .withPropertyName("skill")
+        .withPathSensitivity(PathSensitivity.RELATIVE)
+    outputs.file(batchToolTestMarker).withPropertyName("marker")
+    workingDir = layout.projectDirectory.asFile
+    commandLine("python3", "-B", "-m", "unittest", "discover", "-s", ".claude/skills/batch-tasks/tests")
+    val marker = batchToolTestMarker
+    doLast {
+        marker.get().asFile.apply {
+            parentFile.mkdirs()
+            writeText("passed\n")
+        }
+    }
+}
+
+tasks.named("check") { dependsOn(batchToolTest) }
