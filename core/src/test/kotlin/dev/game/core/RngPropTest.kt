@@ -15,15 +15,16 @@ class RngPropTest {
     private fun Rng.take(n: Int): List<Long> = List(n) { nextLong() }
 
     @Test
-    fun `same seed yields same sequence for any seed`() =
+    fun `same seed yields same sequence for any seed`() {
         runBlocking {
             checkAll(PropConfig.config(), Arb.long()) { seed ->
                 Rng(seed).take(8) shouldBe Rng(seed).take(8)
             }
         }
+    }
 
     @Test
-    fun `nextInt stays within inclusive bounds for any range`() =
+    fun `nextInt stays within inclusive bounds for any range`() {
         runBlocking {
             checkAll(PropConfig.config(), Arb.long(), Arb.int(), Arb.int()) { seed, x, y ->
                 val low = minOf(x, y)
@@ -37,9 +38,10 @@ class RngPropTest {
                 }
             }
         }
+    }
 
     @Test
-    fun `split is deterministic and independent of the parent`() =
+    fun `split is deterministic and independent of the parent`() {
         runBlocking {
             checkAll(PropConfig.config(), Arb.long()) { seed ->
                 val parentA = Rng(seed)
@@ -55,4 +57,5 @@ class RngPropTest {
                 childValues shouldNotBe parentValues
             }
         }
+    }
 }
