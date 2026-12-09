@@ -1,7 +1,7 @@
 ---
 id: T20
 title: Teste do runner herda BATCH_ROOT
-status: in-progress
+status: done
 wave: 0
 branch: fix/batch-test-root-env
 depends_on: ["[[T16 Batch de tasks sem acompanhamento]]"]
@@ -62,9 +62,9 @@ temporário e falha.
 
 ## Subtasks (one commit each)
 
-- [ ] test — `test(T20): add failing regression test for inherited BATCH_ROOT`
-- [ ] fix — `fix(T20): clear inherited BATCH_ROOT in the runner test env`
-- [ ] docs — `docs(T20): record batch root env log`
+- [x] test — `test(T20): add failing regression test for inherited BATCH_ROOT`
+- [x] fix — `fix(T20): clear inherited BATCH_ROOT in the runner test env`
+- [x] docs — `docs(T20): record batch root env log`
 
 ## Log
 
@@ -72,3 +72,13 @@ temporário e falha.
   está na base (`main`), por isso não foi corrigido na branch da T18.
   Esta nota foi criada conforme o AGENTS.md (*Bug achado durante uma
   task*).
+- 2026-12-09 — Causa confirmada: `Repo.env` partia de `dict(os.environ)`
+  e só removia `BATCH_AGENT`, `BATCH_MODEL`, `BATCH_STOP_AT` e `TMUX`.
+  Correção: `BATCH_ROOT` entra nessa lista. Testes:
+  `T20BatchRootEnvRegressionTest` (vermelho em commit próprio antes da
+  correção), em `tests/test_t20_batch_root_env_regression.py`, arquivo
+  somado a *Files owned* seguindo o formato da T19. Suíte do runner com
+  `BATCH_ROOT=/tmp/nowhere` definido: 83 testes OK. `./gradlew check`
+  verde. O `.batch/out/T1-approvals.jsonl` que o teste deixou no
+  repositório real foi apagado. Integrada na `main` antes de a T18
+  voltar, porque a T18 precisa do gate verde dentro do batch.
