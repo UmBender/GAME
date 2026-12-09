@@ -42,9 +42,11 @@ falha com 35. As duas partes do ADR-0001 não cabem juntas.
 ## Consequences
 
 - O SDK local precisa de `platforms;android-37.2` (`sdkmanager`).
-- O Android Lint pode avisar que o `targetSdk` está atrás do `compileSdk`;
-  subir o `targetSdk` é uma decisão própria (muda comportamento em tempo de
-  execução).
+- O Android Lint acusa `OldTargetApi` (o `targetSdk` está atrás do mais
+  novo). Como o `targetSdk 35` é decisão do dono, essa checagem fica
+  desligada no `lint { }` do `:app`, só ela. Subir o `targetSdk` é uma
+  decisão própria (muda comportamento em tempo de execução) e religa a
+  checagem.
 
 ## Rollback plan
 

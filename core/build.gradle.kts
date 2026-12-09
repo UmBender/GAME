@@ -51,3 +51,14 @@ tasks.test {
         exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
     }
 }
+
+// Coverage only goes up (AGENTS.md): raise when it rises, lowering needs an ADR.
+kover {
+    reports {
+        verify {
+            rule {
+                minBound(100)
+            }
+        }
+    }
+}

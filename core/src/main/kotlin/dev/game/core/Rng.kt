@@ -14,9 +14,9 @@ class Rng(
     fun nextLong(): Long {
         state += GOLDEN_GAMMA
         var z = state
-        z = (z xor (z ushr 30)) * MIX_1
-        z = (z xor (z ushr 27)) * MIX_2
-        return z xor (z ushr 31)
+        z = (z xor (z ushr SHIFT_1)) * MIX_1
+        z = (z xor (z ushr SHIFT_2)) * MIX_2
+        return z xor (z ushr SHIFT_3)
     }
 
     /** Uniform value in `[from, to]`, both inclusive. Throws if `from > to`. */
@@ -42,5 +42,8 @@ class Rng(
         const val GOLDEN_GAMMA = -0x61c8864680b583ebL
         const val MIX_1 = -0x40a7b892e31b1a47L
         const val MIX_2 = -0x6b2fb644ecceee15L
+        const val SHIFT_1 = 30
+        const val SHIFT_2 = 27
+        const val SHIFT_3 = 31
     }
 }

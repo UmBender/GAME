@@ -37,6 +37,8 @@ android {
         abortOnError = true
         warningsAsErrors = true
         checkDependencies = true
+        // targetSdk stays at 35 by the owner's decision (ADR-T01-2).
+        disable += "OldTargetApi"
     }
 
     testOptions {
@@ -78,4 +80,15 @@ dependencies {
 
 tasks.named("check") {
     dependsOn("lintDebug", "assembleDebug")
+}
+
+// Coverage only goes up (AGENTS.md): raise when it rises, lowering needs an ADR.
+kover {
+    reports {
+        verify {
+            rule {
+                minBound(80)
+            }
+        }
+    }
 }

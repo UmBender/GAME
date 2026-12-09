@@ -95,7 +95,9 @@ class SourceRulesTest {
         val pure = "plugins {\n    kotlin(\"jvm\")\n    alias(libs.plugins.kover)\n}\n// no android here\n"
         val androidPlugin = "plugins {\n    id(\"com.android.library\")\n}\n"
         val androidAlias = "plugins {\n    kotlin(\"jvm\")\n    alias(libs.plugins.android.application)\n}\n"
-        val androidDependency = "plugins {\n    kotlin(\"jvm\")\n}\ndependencies {\n    implementation(\"androidx.core:core:1.0\")\n}\n"
+        val androidDependency =
+            "plugins {\n    kotlin(\"jvm\")\n}\n" +
+                "dependencies {\n    implementation(\"androidx.core:core:1.0\")\n}\n"
 
         SourceRules.appliedPlugins(pure) shouldContainExactly listOf("kotlin(\"jvm\")", "alias(libs.plugins.kover)")
         SourceRules.androidBoundaryViolations(pure).shouldBeEmpty()

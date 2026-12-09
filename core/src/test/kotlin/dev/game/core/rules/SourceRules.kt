@@ -87,99 +87,141 @@ object SourceRules {
      * The lines of [text] with comments blanked out, and string contents too
      * unless [keepStrings]. Line numbers are preserved.
      */
-    @Suppress("CyclomaticComplexMethod", "LoopWithTooManyJumpStatements")
     internal fun codeLines(
         text: String,
         keepStrings: Boolean,
-    ): List<String> {
-        val out = StringBuilder(text.length)
-        var i = 0
-        var mode = Mode.CODE
-        var blockDepth = 0
-        fun blank(c: Char) = out.append(if (c == '\n') '\n' else ' ')
+    ): List<String> = CodeScanner(text, keepStrings).scan().split('\n')
+}
 
-        fun keep(c: Char) = if (keepStrings) out.append(c) else blank(c)
+/** Blanks comments (and string contents) of Kotlin source, keeping newlines. */
+private class CodeScanner(
+    private val text: String,
+    private val keepStrings: Boolean,
+) {
+    private enum class Mode { CODE, LINE_COMMENT, BLOCK_COMMENT, STRING, RAW_STRING, CHAR }
+
+    private val out = StringBuilder(text.length)
+    private var i = 0
+    private var mode = Mode.CODE
+    private var blockDepth = 0
+
+    fun scan(): String {
         while (i < text.length) {
-            val c = text[i]
-            val next = text.getOrNull(i + 1)
             when (mode) {
-                Mode.CODE ->
-                    when {
-                        c == '/' && next == '/' -> mode = Mode.LINE_COMMENT
-                        c == '/' && next == '*' -> {
-                            mode = Mode.BLOCK_COMMENT
-                            blockDepth = 1
-                            out.append("  ")
-                            i += 2
-                            continue
-                        }
-                        text.startsWith("\"\"\"", i) -> {
-                            mode = Mode.RAW_STRING
-                            out.append("\"\"\"")
-                            i += 3
-                            continue
-                        }
-                        c == '"' -> {
-                            mode = Mode.STRING
-                            out.append(c)
-                            i++
-                            continue
-                        }
-                        c == '\'' -> {
-                            mode = Mode.CHAR
-                            out.append(c)
-                            i++
-                            continue
-                        }
-                    }
-                Mode.STRING, Mode.CHAR -> {
-                    val quote = if (mode == Mode.STRING) '"' else '\''
-                    when (c) {
-                        '\\' -> {
-                            keep(c)
-                            if (next != null) keep(next)
-                            i += 2
-                            continue
-                        }
-                        quote -> {
-                            mode = Mode.CODE
-                            out.append(c)
-                            i++
-                            continue
-                        }
-                    }
-                }
-                Mode.RAW_STRING ->
-                    if (text.startsWith("\"\"\"", i)) {
-                        mode = Mode.CODE
-                        out.append("\"\"\"")
-                        i += 3
-                        continue
-                    }
-                Mode.LINE_COMMENT -> if (c == '\n') mode = Mode.CODE
-                Mode.BLOCK_COMMENT ->
-                    when {
-                        c == '/' && next == '*' -> blockDepth++
-                        c == '*' && next == '/' -> {
-                            blockDepth--
-                            if (blockDepth == 0) {
-                                mode = Mode.CODE
-                                out.append("  ")
-                                i += 2
-                                continue
-                            }
-                        }
-                    }
+                Mode.CODE -> code()
+                Mode.STRING -> quoted('"')
+                Mode.CHAR -> quoted('\'')
+                Mode.RAW_STRING -> rawString()
+                Mode.LINE_COMMENT -> lineComment()
+                Mode.BLOCK_COMMENT -> blockComment()
             }
-            when (mode) {
-                Mode.CODE -> out.append(c)
-                Mode.STRING, Mode.CHAR, Mode.RAW_STRING -> keep(c)
-                Mode.LINE_COMMENT, Mode.BLOCK_COMMENT -> blank(c)
-            }
-            i++
         }
-        return out.toString().split('\n')
+        return out.toString()
     }
 
-    private enum class Mode { CODE, LINE_COMMENT, BLOCK_COMMENT, STRING, RAW_STRING, CHAR }
+    private fun at(token: String) = text.startsWith(token, i)
+
+    private fun emit(
+        token: String,
+        next: Mode,
+    ) {
+        out.append(token)
+        i += token.length
+        mode = next
+    }
+
+    private fun blank(c: Char) {
+        out.append(if (c == '\n') '\n' else ' ')
+        i++
+    }
+
+    private fun keep(c: Char) {
+        if (keepStrings) {
+            out.append(c)
+            i++
+        } else {
+            blank(c)
+        }
+    }
+
+    private fun code() {
+        when {
+            at("//") -> {
+                mode = Mode.LINE_COMMENT
+            }
+
+            at("/*") -> {
+                blockDepth = 1
+                emit("  ", Mode.BLOCK_COMMENT)
+            }
+
+            at("\"\"\"") -> {
+                emit("\"\"\"", Mode.RAW_STRING)
+            }
+
+            at("\"") -> {
+                emit("\"", Mode.STRING)
+            }
+
+            at("'") -> {
+                emit("'", Mode.CHAR)
+            }
+
+            else -> {
+                out.append(text[i])
+                i++
+            }
+        }
+    }
+
+    private fun quoted(quote: Char) {
+        val c = text[i]
+        when (c) {
+            '\\' -> {
+                keep(c)
+                if (i < text.length) keep(text[i])
+            }
+
+            quote -> {
+                emit(c.toString(), Mode.CODE)
+            }
+
+            else -> {
+                keep(c)
+            }
+        }
+    }
+
+    private fun rawString() {
+        if (at("\"\"\"")) emit("\"\"\"", Mode.CODE) else keep(text[i])
+    }
+
+    private fun lineComment() {
+        if (text[i] == '\n') mode = Mode.CODE else blank(text[i])
+    }
+
+    private fun blockComment() {
+        when {
+            at("/*") -> {
+                blockDepth++
+                blank(text[i])
+            }
+
+            at("*/") && blockDepth == 1 -> {
+                blockDepth = 0
+                i += 2
+                out.append("  ")
+                mode = Mode.CODE
+            }
+
+            at("*/") -> {
+                blockDepth--
+                blank(text[i])
+            }
+
+            else -> {
+                blank(text[i])
+            }
+        }
+    }
 }
