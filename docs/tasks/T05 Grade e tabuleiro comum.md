@@ -1,7 +1,7 @@
 ---
 id: T05
 title: Grade e tabuleiro comum
-status: review
+status: done
 wave: 2
 branch: task/T05-grid-board
 depends_on: ["[[T02 Catálogo de jogos e partida comum]]"]
@@ -121,3 +121,4 @@ conta a partir de 0; listas de células saem em ordem de linha.
     91%).
   - `./gradlew :core:test -Pfuzz`: verde, 100 000 iterações, seed
     `228932428770467082`.
+- 2026-12-09 — Revisada pelo dono e integrada na `main` (`--no-ff`). Status `done`.

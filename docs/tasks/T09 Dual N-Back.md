@@ -1,7 +1,7 @@
 ---
 id: T09
 title: Dual N-Back
-status: todo
+status: ready
 wave: 3
 branch: task/T09-dual-n-back
 depends_on: ["[[T03 Progressão de nível e histórico]]", "[[T04 Fases de exibição e recordação]]", "[[T05 Grade e tabuleiro comum]]"]
@@ -63,3 +63,4 @@ categoria 1 (M2 em [[Primeira leva de jogos]]).
 ## Log
 
 - 2026-12-08 — Proposta em [[Primeira leva de jogos]].
+- 2026-12-09 — T03, T04 e T05 `done`: dependências cumpridas, status `ready`.

@@ -1,7 +1,7 @@
 ---
 id: T12
 title: Deslizante
-status: todo
+status: ready
 wave: 3
 branch: task/T12-sliding-puzzle
 depends_on: ["[[T03 Progressão de nível e histórico]]", "[[T05 Grade e tabuleiro comum]]"]
@@ -63,3 +63,4 @@ linha ou coluna da vazia desliza a fileira até ela. Objetivo: ordenar
 ## Log
 
 - 2026-12-08 — Proposta em [[Primeira leva de jogos]].
+- 2026-12-09 — T03 e T05 `done`: dependências cumpridas, status `ready`.
