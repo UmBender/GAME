@@ -1,7 +1,7 @@
 ---
 id: T16
 title: Batch de tasks sem acompanhamento
-status: review
+status: done
 wave: 0
 branch: task/T16-batch-runner
 depends_on: ["[[T01 Fundação do projeto Android]]"]
@@ -280,3 +280,4 @@ e o ignora em `.git/info/exclude`.
   `./gradlew test --tests '*installs*'` também seria negado (falso
   positivo, raro). Escolhi a regra larga porque o `adb` sem servidor do
   sandbox é a proteção de verdade e a lista é só a primeira barreira.
+- 2026-12-09 — Revisada pelo dono e integrada na `main` (`--no-ff`). Status `done`. AC-9 (ensaio na máquina) continua PENDENTE: roda agora que o runner está na `main`.
