@@ -65,7 +65,7 @@ na `main`.
 - [[ADR-T05-1 Grid coordinates and board sizing]]
 - [[ADR-T16-1 Unattended batch runner ported from popis]]
 - [[ADR-T16-2 Gradle and Android inside the batch sandbox]]
-- [[ADR-T17-1 Gradle memory sized from measured peaks]] (proposto; emenda o ADR-T16-1)
+- [[ADR-T17-1 Minimal Gradle memory and CPU]] (proposto; emenda o ADR-T16-1)
 
 ## Convenções do vault
 
