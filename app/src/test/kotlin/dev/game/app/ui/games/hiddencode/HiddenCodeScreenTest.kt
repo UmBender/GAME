@@ -23,7 +23,10 @@ import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.annotation.Config
 
+/** The smallest common phone: the Robolectric default (320 x 470 dp) is smaller than any target. */
+@Config(qualifiers = "w360dp-h640dp")
 @RunWith(AndroidJUnit4::class)
 class HiddenCodeScreenTest {
     @get:Rule
