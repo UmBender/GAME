@@ -1,0 +1,59 @@
+---
+tags: [moc]
+---
+
+# GAME — Home
+
+App Android de uso pessoal com jogos curtos de pensamento lógico-matemático
+e memória. Partidas geradas por código, com seed reproduzível, relógio
+injetável e dificuldade que acompanha o desempenho.
+
+## Mapa
+
+| Área | Entrada |
+|------|---------|
+| O que construir | `tasks/` |
+| Por que é assim | `decisions/` |
+| Como é construído | `architecture/` |
+| Ideias para decidir | `proposals/` |
+| Modelos de nota | `templates/` |
+
+## Tasks
+
+Primeira leva decidida em [[Primeira leva de jogos]] (5 de memória, 5 de
+lógica, escolhidos pelo menor custo de implementação).
+
+| Id | Título | Onda | Depende de | Status |
+|----|--------|------|------------|--------|
+| T01 | [[T01 Fundação do projeto Android]] | 0 | — | ready |
+| T02 | [[T02 Catálogo de jogos e partida comum]] | 1 | T01 | todo |
+| T03 | [[T03 Progressão de nível e histórico]] | 2 | T02 | todo |
+| T04 | [[T04 Fases de exibição e recordação]] | 2 | T02 | todo |
+| T05 | [[T05 Grade e tabuleiro comum]] | 2 | T02 | todo |
+| T06 | [[T06 Span de dígitos]] (memória) | 3 | T03, T04 | todo |
+| T07 | [[T07 Teste do chimpanzé]] (memória) | 3 | T03, T04, T05 | todo |
+| T08 | [[T08 Padrão visual]] (memória) | 3 | T03, T04, T05 | todo |
+| T09 | [[T09 Dual N-Back]] (memória) | 3 | T03, T04, T05 | todo |
+| T10 | [[T10 Senha oculta]] (memória) | 3 | T03 | todo |
+| T11 | [[T11 Apaga-luzes]] (lógica) | 3 | T03, T05 | todo |
+| T12 | [[T12 Deslizante]] (lógica) | 3 | T03, T05 | todo |
+| T13 | [[T13 Somas de linha e coluna]] (lógica) | 3 | T03, T05 | todo |
+| T14 | [[T14 Nim contra o app]] (lógica) | 3 | T03 | todo |
+| T15 | [[T15 Blitz binário]] (lógica) | 3 | T03 | todo |
+
+Ordem de implementação, com a justificativa de cada posição:
+[[Primeira leva de jogos#Ordem de implementação]]. Resumo da onda 3: T10,
+T15, T06, T14, T11, T07, T12, T13, T08, T09. Toda task de
+jogo mexe no registro de jogos (`GameRegistry`): integrar uma de cada vez
+na `main`.
+
+## Decisões de fundação
+
+- [[ADR-0001 Native Android app in Kotlin and Jetpack Compose]]
+- [[ADR-0002 Pure core module and Android app module]]
+
+## Convenções do vault
+
+- Links são wikilinks do Obsidian (`[[Nota]]`); toda nota tem frontmatter YAML.
+- Decisões são **append-only**: uma decisão revista ganha um ADR novo que a substitui.
+- A nota da task é a fonte da verdade do status dela.
