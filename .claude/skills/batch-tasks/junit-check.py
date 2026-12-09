@@ -1,33 +1,52 @@
 #!/usr/bin/env python3
-"""Spec gate on a JUnit report (skill batch-tasks, ADR-T81-2).
+"""Spec gate on JUnit reports (skill batch-tasks, ADR-T81-2, ADR-T16-1).
 
-Usage: junit-check.py REPORT.xml BAD_REGEX [CHANGED_TEST_FILE…]
+Usage: junit-check.py REPORTS BAD_REGEX [CHANGED_TEST_FILE…]
+
+REPORTS is one report, or a `:`-separated list of reports and directories
+(every *.xml under a directory is read; a missing path is skipped), such
+as Gradle's `core/build/test-results:app/build/test-results`.
 
 At the end of a split task's spec phase, new tests must fail only because
-the behaviour is missing (an assertion, the `todo` of the models, an
-element not on the screen), never because the test can never pass. So:
+the behaviour is missing (an assertion, the `NotImplementedError` of the
+models' `TODO()`), never because the test can never pass. So:
 
 - a test in a file the spec did not change (not in CHANGED_TEST_FILE) must
   pass: the tests that already existed stay green;
 - no failing test may match BAD_REGEX (checked against "<type>: <message>"
-  and the failure text): `document is not defined`, a missing module, a
-  syntax error, `is not a function`…
+  and the failure text): `ClassNotFoundException`, `NoSuchMethodError`, a
+  missing Android resource…
 
-Works with vitest (`--reporter=junit`: classname is the file path) and
-pytest (`--junitxml`: classname is the dotted module, or the file for a
-collection error). Prints one line per violation; exit 1 if any, 2 if the
+Works with Gradle (classname is the test class, `dev.game.core.FooTest`
+or `FooTest$Nested`, for `<module>/src/test/kotlin/dev/game/core/FooTest.kt`)
+and pytest (`--junitxml`: classname is the dotted module, or the file for
+a collection error). Prints one line per violation; exit 1 if any, 2 if a
 report cannot be read.
 """
 
+import os
 import re
 import sys
 import xml.etree.ElementTree as ET
 
 
 def norm(path):
-    """`src/a.test.ts` and `tests.test_a` → comparable dotted stems."""
-    path = re.sub(r"\.(test|spec|prop\.test)\.[cm]?[jt]sx?$|\.[cm]?[jt]sx?$|\.py$", "", path.strip())
+    """`core/src/test/kotlin/a/FooTest.kt`, `a.FooTest$Inner` and `tests.test_a`
+    → comparable dotted stems (`a.FooTest`, `tests.test_a`)."""
+    path = path.strip().split("$", 1)[0]
+    path = re.sub(r"^(.*/)?src/[^/]+/(kotlin|java)/", "", path)
+    path = re.sub(r"\.(kt|kts|java|py)$", "", path)
     return re.sub(r"[/\\]+", ".", path).strip(".")
+
+
+def report_files(reports):
+    """The XML files named by REPORTS (files, or directories read recursively)."""
+    for path in reports.split(os.pathsep):
+        if os.path.isdir(path):
+            for d, _, names in sorted(os.walk(path)):
+                yield from (os.path.join(d, n) for n in sorted(names) if n.endswith(".xml"))
+        elif os.path.exists(path):
+            yield path
 
 
 def in_changed(case, changed):
@@ -45,13 +64,15 @@ def main(argv):
         return 2
     report, bad = argv[1], re.compile(argv[2]) if argv[2] else None
     changed = [p for p in argv[3:] if p]
-    try:
-        root = ET.parse(report).getroot()
-    except (OSError, ET.ParseError) as e:
-        print(f"no readable JUnit report at {report}: {e}")
-        return 2
+    cases = []
+    for path in report_files(report):
+        try:
+            cases += ET.parse(path).getroot().iter("testcase")
+        except (OSError, ET.ParseError) as e:
+            print(f"no readable JUnit report at {path}: {e}")
+            return 2
     problems, total = [], 0
-    for case in root.iter("testcase"):
+    for case in cases:
         total += 1
         failure = case.find("failure")
         if failure is None:

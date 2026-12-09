@@ -1,6 +1,9 @@
 {
   "includeCoAuthoredBy": false,
-  "attribution": { "commit": "", "pr": "" },
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
   "permissions": {
     "deny": [
       "AskUserQuestion",
@@ -28,15 +31,14 @@
       "Bash(git stash clear)",
       "Bash(git clean)",
       "Bash(git clean *)",
-      "Bash(npm install)",
-      "Bash(npm install *)",
-      "Bash(npm i)",
-      "Bash(npm i *)",
-      "Bash(npm ci)",
-      "Bash(npm ci *)",
-      "Bash(npm uninstall *)",
-      "Bash(npm update)",
-      "Bash(npm update *)",
+      "Bash(adb)",
+      "Bash(adb *)",
+      "Bash(*/adb)",
+      "Bash(*/adb *)",
+      "Bash(*gradlew *install*)",
+      "Bash(gradle *install*)",
+      "Bash(*gradlew *connected*)",
+      "Bash(gradle *connected*)",
       "Bash(sudo)",
       "Bash(sudo *)",
       "Bash(claude)",

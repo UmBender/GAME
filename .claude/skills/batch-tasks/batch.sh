@@ -50,10 +50,12 @@
 #                                                           (default 900)
 #   BATCH_NET_WAIT       seconds between network checks     (default 120)
 #   BATCH_STOP_AT        epoch seconds: start nothing new after this
-#   BATCH_MIN_FREE_GB    free disk space required           (default 5)
+#   BATCH_MIN_FREE_GB    free disk space required (Gradle caches and
+#                        build/ directories)                (default 10)
 #   BATCH_MEMORY_HIGH    memory where the kernel starts to throttle the
-#                        batch (systemd scope MemoryHigh)    (default 3584M)
-#   BATCH_MEMORY_MAX     hard memory cap of the batch       (default 4608M)
+#                        batch (systemd scope MemoryHigh)    (default 5G)
+#   BATCH_MEMORY_MAX     hard memory cap of the batch       (default 6G;
+#                        the machine has 7 GB, the Gradle daemon -Xmx4g)
 #                        "off" disables both.
 #   BATCH_NOTIFY         desktop notifications: on or off   (default on)
 #   BATCH_NOTIFY_BIN     notification command               (default notify-send)
@@ -61,25 +63,35 @@
 #   AGY_BIN              agy executable                     (default agy)
 #   BWRAP_BIN            bwrap executable                   (default bwrap)
 #   BATCH_VERIFY         gates re-run (in the sandbox) on a branch in
-#                        review (default: npm run check)
+#                        review (default: ./gradlew check)
 #   BATCH_VERIFY_FULL    gates re-run for queue lines with `verify=full`
-#                        (default: npm run check:full && npm run test:e2e)
-#   Spec gate of a split task (ADR-T81-2, ADR-0003), run in the sandbox on
+#                        (default: ./gradlew check koverVerify &&
+#                        ./gradlew :core:test -Pfuzz)
+#   Spec gate of a split task (ADR-T81-2, ADR-T16-1), run in the sandbox on
 #   spec-done:
-#   BATCH_SPEC_TYPECHECK must pass                (default npx tsc --noEmit;
-#                        empty: skipped)
-#   BATCH_SPEC_TESTS     writes a JUnit report to {junit} (default: vitest
-#                        --changed {base} --reporter=junit; empty: skipped).
+#   BATCH_SPEC_TYPECHECK must pass  (default: ./gradlew :core:compileTestKotlin
+#                        :app:compileDebugUnitTestKotlin; empty: skipped)
+#   BATCH_SPEC_TESTS     runs the tests (default: ./gradlew test --continue;
+#                        empty: skipped); red by design, judged from
+#   BATCH_SPEC_JUNIT     the JUnit reports it writes: files or directories,
+#                        space-separated, deleted before the run (default:
+#                        core/build/test-results app/build/test-results).
+#                        A command with {junit} writes one report there instead.
 #                        Tests in files the spec did not change must pass; none
 #                        may fail by
-#   BATCH_SPEC_BAD_FAILURES (regex: document is not defined, missing module,
-#                        syntax error, is not a function, …)
+#   BATCH_SPEC_BAD_FAILURES (regex: ClassNotFoundException, NoClassDefFoundError,
+#                        NoSuchMethodError, a missing resource, …)
 #   BATCH_SPEC_RETRIES   new spec sessions after a failed gate (default 2)
 #   Audit of test changes after the spec (impl and repair phases):
-#   BATCH_TEST_FILES     regex of test file paths
-#   BATCH_TEST_COUNT     regex whose count may not fall  (expect( it( test()
-#   BATCH_TEST_SKIP      regex no added line may match   (.skip .only .todo …)
-#   BATCH_TEST_FROZEN    path prefix never changed       (tests/regressions/)
+#   BATCH_TEST_FILES     regex of test file paths  (src/test, src/androidTest)
+#   BATCH_TEST_COUNT     regex whose count may not fall
+#                        (@Test checkAll( forAll( should… assert…()
+#   BATCH_TEST_SKIP      regex no added line may match
+#                        (@Disabled @Ignore enabled = false xtest( fcontext( …)
+#   BATCH_TEST_ITERATIONS regex of property iteration literals whose sum
+#                        may not fall           (iterations = N, ITERATIONS = N)
+#   BATCH_TEST_FROZEN    regex of paths never changed once on the base
+#                        (src/test|androidTest/…/regressions/)
 #   BATCH_TEST_EXPECT    regex of lines listed for review when changed
 #   BATCH_REPAIR_RETRIES `repair` rounds before blocked-owner (default 2)
 set -uo pipefail
@@ -105,21 +117,22 @@ NET_WAIT=${BATCH_NET_WAIT:-120}
 NOTIFY=${BATCH_NOTIFY:-on}
 NOTIFY_BIN=${BATCH_NOTIFY_BIN:-notify-send}
 STOP_AT=${BATCH_STOP_AT:-}
-MIN_FREE_GB=${BATCH_MIN_FREE_GB:-5}
+MIN_FREE_GB=${BATCH_MIN_FREE_GB:-10}
 if [[ $AGENT == agy ]]; then NET_URL=${BATCH_NET_URL:-https://www.googleapis.com}; else NET_URL=${BATCH_NET_URL:-https://api.anthropic.com}; fi
-VERIFY=${BATCH_VERIFY:-npm run check}
-VERIFY_FULL=${BATCH_VERIFY_FULL:-npm run check:full && npm run test:e2e}
+VERIFY=${BATCH_VERIFY:-./gradlew check}
+VERIFY_FULL=${BATCH_VERIFY_FULL:-./gradlew check koverVerify && ./gradlew :core:test -Pfuzz}
 # `-` (not `:-`): an empty value switches that part of the gate off.
-DEFAULT_SPEC_TESTS='npx vitest run --changed {base} --reporter=junit --outputFile={junit}'
-SPEC_TYPECHECK=${BATCH_SPEC_TYPECHECK-npx tsc --noEmit}
-SPEC_TESTS=${BATCH_SPEC_TESTS-$DEFAULT_SPEC_TESTS}
-SPEC_BAD=${BATCH_SPEC_BAD_FAILURES-'(document|window|navigator|localStorage) is not defined|ReferenceError|Cannot find (module|package)|Failed to (resolve|load)|ERR_MODULE_NOT_FOUND|SyntaxError|is not a function|is not a constructor|Transform failed|ModuleNotFoundError|ImportError|NameError|collection failure'}
+SPEC_TYPECHECK=${BATCH_SPEC_TYPECHECK-./gradlew :core:compileTestKotlin :app:compileDebugUnitTestKotlin}
+SPEC_TESTS=${BATCH_SPEC_TESTS-./gradlew test --continue}
+SPEC_JUNIT=${BATCH_SPEC_JUNIT:-core/build/test-results app/build/test-results}
+SPEC_BAD=${BATCH_SPEC_BAD_FAILURES-'ClassNotFoundException|NoClassDefFoundError|NoSuchMethodError|NoSuchFieldError|AbstractMethodError|IncompatibleClassChangeError|Resources\$NotFoundException|UnsatisfiedLinkError|ExceptionInInitializerError|ModuleNotFoundError|ImportError|NameError|SyntaxError|collection failure'}
 SPEC_RETRIES=${BATCH_SPEC_RETRIES:-2}
-TEST_FILES=${BATCH_TEST_FILES-'(^|/)tests?/|\.(test|spec)\.[cm]?[jt]sx?$|(^|/)test_[^/]*\.py$|_test\.py$'}
-TEST_COUNT=${BATCH_TEST_COUNT-'\b(expect|it|test)\('}
-TEST_SKIP=${BATCH_TEST_SKIP-'\.(skip|only|todo|skipIf|runIf|fails)\b|\b(xit|xdescribe|xtest|fit|fdescribe)\('}
-TEST_FROZEN=${BATCH_TEST_FROZEN-tests/regressions/}
-TEST_EXPECT=${BATCH_TEST_EXPECT-'expect\(|assert'}
+TEST_FILES=${BATCH_TEST_FILES-'(^|/)src/(test|androidTest)/|(^|/)test_[^/]*\.py$'}
+TEST_COUNT=${BATCH_TEST_COUNT-'@Test\b|\b(checkAll|forAll)\(|\bshould[A-Z][A-Za-z]*\b|\bassert[A-Za-z]*\(|\bdef test_'}
+TEST_SKIP=${BATCH_TEST_SKIP-'@([A-Za-z_.]+\.)?(Disabled|Ignore)\b|\benabled *= *false\b|\b(xtest|xcontext|xdescribe|xit|xshould|xgiven|xwhen|xthen|xexpect|ftest|fcontext|fdescribe|fit|fshould|fgiven|fwhen|fthen|fexpect)\(|\bcheckAll\( *(iterations *= *)?[0-9]|@unittest\.skip|\.skipTest\('}
+TEST_ITERATIONS=${BATCH_TEST_ITERATIONS-'[Ii][Tt][Ee][Rr][Aa][Tt][Ii][Oo][Nn][Ss] *= *[0-9][0-9_]*'}
+TEST_FROZEN=${BATCH_TEST_FROZEN-'(^|/)src/(test|androidTest)/(.*/)?regressions/'}
+TEST_EXPECT=${BATCH_TEST_EXPECT-'should[A-Z]|assert'}
 REPAIR_RETRIES=${BATCH_REPAIR_RETRIES:-2}
 
 log() {
@@ -130,7 +143,7 @@ log() {
 notify() { # notify URGENCY TITLE [BODY]: desktop notification via notify-send (best-effort)
     [[ ${NOTIFY:-on} == off ]] && return 0
     command -v "$NOTIFY_BIN" >/dev/null 2>&1 || return 0
-    "$NOTIFY_BIN" --app-name=popis-batch --urgency="$1" -- "$2" "${3:-}" >/dev/null 2>&1 || true
+    "$NOTIFY_BIN" --app-name=game-batch --urgency="$1" -- "$2" "${3:-}" >/dev/null 2>&1 || true
 }
 
 die() {
@@ -318,7 +331,7 @@ running_on_branch() { # the running task whose branch is checked out, if any
 # --- check ---------------------------------------------------------------------
 
 cmd_check() {
-    local ok=0 id base dep tool
+    local ok=0 id base dep tool why
     say() { printf '%-6s %s\n' "$1" "$2"; [[ $1 == FAIL ]] && ok=1; return 0; }
     [[ -f $B/plan.md ]] && say ok "plan: $B/plan.md" || say FAIL "no $B/plan.md (run the plan phase first)"
     [[ -f $B/queue ]] && say ok "queue: $(queue | wc -l) task(s)" || { say FAIL "no $B/queue"; return 1; }
@@ -361,7 +374,7 @@ cmd_check() {
         say FAIL "working tree not clean on $(current_branch)"
     fi
     network_ok && say ok "network: $NET_URL reachable" || say FAIL "network: $NET_URL unreachable"
-    (($(free_gb) >= MIN_FREE_GB)) && say ok "disk: $(free_gb) GB free" || say FAIL "disk: only $(free_gb) GB free (< $MIN_FREE_GB)"
+    (($(free_gb) >= MIN_FREE_GB)) && say ok "disk: $(free_gb) GB free (min $MIN_FREE_GB)" || say FAIL "disk: $(free_gb) GB free (min $MIN_FREE_GB)"
     command -v systemd-inhibit >/dev/null && say ok "systemd-inhibit: sleep will be blocked" || say WARN "no systemd-inhibit: disable suspend yourself"
     if [[ $NOTIFY == off ]]; then
         say ok "notifications: disabled (BATCH_NOTIFY=off)"
@@ -370,7 +383,13 @@ cmd_check() {
     else
         say WARN "notifications: $NOTIFY_BIN not found (desktop notifications disabled)"
     fi
-    [[ -d node_modules ]] && say ok "node_modules installed" || say FAIL "node_modules missing (run npm ci)"
+    if [[ ! -x gradlew ]]; then
+        say FAIL "gradle: no executable ./gradlew in $ROOT"
+    elif why=$(in_sandbox "./gradlew --offline -q help" 2>&1); then
+        say ok "gradle: ./gradlew --offline help runs in the sandbox"
+    else
+        say FAIL "gradle: ./gradlew --offline help fails in the sandbox: $(tail -3 <<<"$why" | tr '\n' ' ' | cut -c1-300)"
+    fi
     if [[ -f $B/requires ]]; then
         while read -r tool; do
             [[ -z $tool || $tool == \#* ]] && continue
@@ -479,9 +498,9 @@ step_note() { # one phase per session (default) or one step per session (BATCH_S
 
 verify_note() { # verify_note ID: what quality gates apply to this task (ADR-0003)
     if [[ $(task_verify_mode "$1") == full ]]; then
-        printf '\n\nVerification scope (verify=full): in step 6 (quality), run `npm run check:full` (single vitest pass with full coverage) and `npm run test:e2e`. The runner re-runs `%s` on `review`.\n' "$VERIFY_FULL"
+        printf '\n\nVerification scope (verify=full): in step 6 (quality), run `./gradlew check koverVerify` and `./gradlew :core:test -Pfuzz`. The runner re-runs `%s` on `review`.\n' "$VERIFY_FULL"
     else
-        printf '\n\nVerification scope (standard): in step 6 (quality), run targeted coverage on changed files, targeted E2E only for specs of changed screens (if any), and `npm run check` once. Leave full global coverage and the full Playwright suite for full-verification tasks or integration on `main`. The runner re-runs `%s` on `review`.\n' "$VERIFY"
+        printf '\n\nVerification scope (standard): in step 6 (quality), run `./gradlew check` once (it includes the tests, lint, the build and the runner tests) and `./gradlew koverVerify` (raise a threshold when coverage rose, never lower one). Never run `connectedDebugAndroidTest`: record it as PENDENTE in the task Log. The runner re-runs `%s` on `review`.\n' "$VERIFY"
     fi
 }
 
@@ -490,13 +509,13 @@ phase_note() { # phase_note ID: what a session may do in its phase
     verify_note "$1"
     case $(task_phase "$1") in
         spec)
-            printf '\n\nSplit run, phase 1 of 2 (spec): do only steps 1-4 of the workflow (branch, spec, failing tests, models: types and signatures whose bodies throw `new Error("todo")`), one commit each, and stop. A second session on a cheaper model does steps 5-7 against your tests and the task note, so leave it nothing to decide. When you write `spec-done`, the runner checks the branch in the sandbox: the typecheck must pass, the tests that existed must pass, and the new tests may fail only by an assertion or the `todo` error, never because they cannot run (`document is not defined`, a missing module, a syntax error, `is not a function`). See "Split runs" in your rules.\n'
+            printf '\n\nSplit run, phase 1 of 2 (spec): do only steps 1-4 of the workflow (branch, spec, failing tests, models: types and signatures whose bodies are `TODO()`), one commit each, and stop. A second session on a cheaper model does steps 5-7 against your tests and the task note, so leave it nothing to decide. When you write `spec-done`, the runner checks the branch in the sandbox: the tests must compile (`%s`), the tests that existed must pass, and the new tests may fail only by an assertion or the `NotImplementedError` of `TODO()`, never because they cannot run (a missing class, method, field or resource: `ClassNotFoundException`, `NoSuchMethodError`, …). See "Split runs" in your rules.\n' "$SPEC_TYPECHECK"
             ;;
         impl)
             printf '\n\nSplit run, phase 2 of 2 (impl): an earlier session committed the spec on %s. Switch to that branch and do steps 5-7 (a spec written before the spec gate existed ends at step 3: then step 4, the models, comes first). The committed spec and tests are the contract. A test that is plainly wrong (a typo, a wrong import, a wrong environment) may be repaired in its own `test(%s): repair …` commit with a `TEST REPAIR:` line in the task Log; the runner audits it. If you disagree with a test about the behaviour itself, write the status `repair` with the reason instead. See "Split runs" in your rules.\n' "$(task_branch "$1")" "$1"
             ;;
         repair)
-            printf '\n\nSplit run, repair decision: you are on the spec model. The implementation session (on %s) stopped with status `repair`: %s\nOn %s, decide against the task note and .batch/plan.md who is right. Either repair the test in a `test(%s): repair …` commit with a `TEST REPAIR:` line in the task Log, or keep it and commit a `TEST UPHELD:` Log line saying what the implementation must do. Never add `.skip`/`.only`, remove an assertion or change a tests/regressions/ file that the base branch already has (the runner audits and reverts). Then write `step-done`; the implementation continues. If only the owner can decide, write `blocked-owner`. See "Split runs" in your rules.\n' "$(phase_model "$1" impl)" "$(get "$1" repair_reason)" "$(task_branch "$1")" "$1"
+            printf '\n\nSplit run, repair decision: you are on the spec model. The implementation session (on %s) stopped with status `repair`: %s\nOn %s, decide against the task note and .batch/plan.md who is right. Either repair the test in a `test(%s): repair …` commit with a `TEST REPAIR:` line in the task Log, or keep it and commit a `TEST UPHELD:` Log line saying what the implementation must do. Never add `@Disabled`/`@Ignore`/`enabled = false`, lower property iterations, remove an assertion or change a `regressions` test that the base branch already has (the runner audits and reverts). Then write `step-done`; the implementation continues. If only the owner can decide, write `blocked-owner`. See "Split runs" in your rules.\n' "$(phase_model "$1" impl)" "$(get "$1" repair_reason)" "$(task_branch "$1")" "$1"
             ;;
     esac
 }
@@ -517,9 +536,9 @@ prompt_resume() { # prompt_resume ID BASE REASON
 }
 
 verify_spec() { # verify_spec ID BASE: the spec gate (ADR-T81-2); reasons on stdout
-    local id=$1 base=$2 branch from n fail=0 cmd result
+    local id=$1 base=$2 branch from n fail=0 cmd result reports r
     local glog="$B/logs/$id-spec-gate.log" junit="$B/out/$id-junit.xml"
-    local -a changed
+    local -a changed report_paths
     branch=$(task_branch "$id")
     from=$(base_branch "$base")
     git rev-parse --verify -q "$branch" >/dev/null || { echo "branch $branch does not exist"; return 1; }
@@ -537,14 +556,24 @@ verify_spec() { # verify_spec ID BASE: the spec gate (ADR-T81-2); reasons on std
         fi
     fi
     if [[ -n $SPEC_TESTS ]]; then
-        rm -f "$junit"
+        # Reports of an older build must not be read: delete them first.
+        if [[ $SPEC_TESTS == *"{junit}"* ]]; then
+            report_paths=("$junit")
+        else
+            read -ra report_paths <<<"$SPEC_JUNIT"
+        fi
+        for r in "${report_paths[@]}"; do
+            [[ $r == /* ]] || r=$ROOT/$r
+            rm -rf -- "$r"
+        done
+        reports=$(IFS=:; echo "${report_paths[*]}")
         cmd=${SPEC_TESTS//\{junit\}/$junit}
         cmd=${cmd//\{base\}/$from}
         echo "\$ $cmd" >>"$glog"
         in_sandbox "$cmd" >>"$glog" 2>&1 # red by design: judged from the report
         mapfile -t changed < <(git diff --name-only "$from...$branch" | grep -E "$TEST_FILES")
         echo "# test files the spec changed: ${changed[*]:-none}" >>"$glog"
-        if ! result=$(python3 "$JUNIT_CHECK" "$junit" "$SPEC_BAD" "${changed[@]}" 2>&1); then
+        if ! result=$(python3 "$JUNIT_CHECK" "$reports" "$SPEC_BAD" "${changed[@]}" 2>&1); then
             printf '# junit-check:\n%s\n' "$result" >>"$glog"
             echo "tests: $(head -3 <<<"$result" | tr '\n' ' ' | cut -c1-300)"
             fail=1
@@ -754,13 +783,20 @@ test_count() { # test_count REV FILE…: matches of TEST_COUNT in those files at
     echo "$total"
 }
 
+iterations_sum() { # iterations_sum -|+ COMMIT FILE…: sum of the TEST_ITERATIONS numbers on the removed (-) or added (+) lines
+    local sign=$1 c=$2
+    shift 2
+    git diff -U0 "$c^" "$c" -- "$@" | grep -E "^[$sign][^-+]" | grep -oE "$TEST_ITERATIONS" |
+        grep -oE '[0-9][0-9_]*$' | tr -d _ | awk '{ s += $1 } END { print s + 0 }'
+}
+
 audit_commit() { # audit_commit FORK COMMIT FILE…: problems on stdout
     local fork=$1 c=$2 f before after
     shift 2
     # Frozen files are those the task started with; its own may be repaired.
     for f in "$@"; do
-        [[ -n $TEST_FROZEN && $f == "$TEST_FROZEN"* ]] && git cat-file -e "$fork:$f" 2>/dev/null &&
-            echo "changes $f (under $TEST_FROZEN, never changed)"
+        [[ -n $TEST_FROZEN ]] && grep -qE "$TEST_FROZEN" <<<"$f" && git cat-file -e "$fork:$f" 2>/dev/null &&
+            echo "changes $f (a regression test, never changed)"
     done
     if [[ -n $TEST_SKIP ]]; then
         git diff -U0 "$c^" "$c" -- "$@" | grep -E '^\+[^+]' | grep -E "$TEST_SKIP" | head -3 | sed 's/^/adds a skip: /'
@@ -769,6 +805,11 @@ audit_commit() { # audit_commit FORK COMMIT FILE…: problems on stdout
         before=$(test_count "$c^" "$@")
         after=$(test_count "$c" "$@")
         ((after < before)) && echo "the count of tests and assertions falls from $before to $after"
+    fi
+    if [[ -n $TEST_ITERATIONS ]]; then
+        before=$(iterations_sum - "$c" "$@")
+        after=$(iterations_sum + "$c" "$@")
+        ((after < before)) && echo "the property iterations fall from $before to $after"
     fi
 }
 
@@ -1062,8 +1103,8 @@ cmd_run() {
     mkdir -p "$B"
     if [[ -z ${BATCH_SCOPED:-} && ${BATCH_MEMORY_MAX:-} != off ]] && command -v systemd-run >/dev/null; then
         export BATCH_SCOPED=1
-        exec systemd-run --user --scope --quiet --unit="popis-batch-$$" \
-            -p MemoryHigh="${BATCH_MEMORY_HIGH:-3584M}" -p MemoryMax="${BATCH_MEMORY_MAX:-4608M}" \
+        exec systemd-run --user --scope --quiet --unit="game-batch-$$" \
+            -p MemoryHigh="${BATCH_MEMORY_HIGH:-5G}" -p MemoryMax="${BATCH_MEMORY_MAX:-6G}" \
             -p MemorySwapMax=1G bash "$0" run
     fi
     if [[ -z ${BATCH_INHIBITED:-} ]] && command -v systemd-inhibit >/dev/null; then
@@ -1296,5 +1337,5 @@ case ${1:-} in
     reset) cmd_reset "${2:-}" ;;
     unblock) cmd_unblock "${2:-}" ;;
     cost) cmd_cost ;;
-    *) sed -n '2,75p' "$0"; exit 2 ;;
+    *) sed -n '2,96p' "$0"; exit 2 ;;
 esac

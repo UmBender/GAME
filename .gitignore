@@ -8,3 +8,8 @@ local.properties
 .kotlin/
 captures/
 .obsidian/workspace*.json
+
+# Batch runner (T16)
+/.batch/
+/.batch-*/
+__pycache__/

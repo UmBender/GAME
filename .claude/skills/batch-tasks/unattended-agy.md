@@ -21,7 +21,7 @@
 - Commit with `git commit -m "<message>"` (one `-m` per paragraph); the
   message ends with the `Refs:` line, nothing after it.
 - Your turn ends the session. Never end it while a command still runs in
-  the background (a long `npm run test:e2e` or `coverage` that came back
+  the background (a long `./gradlew check` or `:core:test -Pfuzz` that came back
   as a background task): wait for it to finish, read its result, and
   keep going until the step is committed and the status file is
   written. Ending early counts as a failed attempt, and two of them fail
@@ -34,12 +34,12 @@
   `manage_task(status)` directly: the gate paces status checks
   automatically (~25 s per call) so you do not burn turns or context
   re-reads.
-- Iterate with targeted commands (`npx vitest run <file>`,
-  `npx tsc --noEmit`, `npx eslint <files>`) during steps 1–5; never run
-  the full test suite before step 6. In step 6 (quality), follow the
-  prompt's verification scope: run `npm run check` once (plus targeted
-  coverage/E2E on changed files) for standard tasks, or
-  `npm run check:full` and `npm run test:e2e` for `verify=full` tasks.
-  In step 7 (docs), if step 6 already passed and step 7 only edits
-  markdown files, run `npx prettier --check` on the edited docs and let
-  the runner's verify gate re-check on `review`.
+- Iterate with targeted Gradle tasks (`./gradlew :core:test --tests
+  '*FooTest'`, `./gradlew :core:compileTestKotlin`, `./gradlew
+  ktlintFormat`) during steps 1–5; never run the full `./gradlew check`
+  before step 6. In step 6 (quality), follow the prompt's verification
+  scope: `./gradlew check` once plus `./gradlew koverVerify` for standard
+  tasks, or `./gradlew check koverVerify` and `./gradlew :core:test
+  -Pfuzz` for `verify=full` tasks. In step 7 (docs), if step 6 already
+  passed and step 7 only edits markdown files, do not re-run Gradle: the
+  runner's verify gate re-checks on `review`.

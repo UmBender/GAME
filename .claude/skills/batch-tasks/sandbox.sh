@@ -16,11 +16,21 @@
 #     leave a hook or config the runner would run outside the sandbox;
 #   - with --claude, ~/.claude and ~/.claude.json writable (the agent's own
 #     state), with the user's settings, CLAUDE.md, skills, agents, commands,
-#     hooks and plugins read-only.
+#     hooks and plugins read-only;
+#   - Gradle and Android (ADR-T16-2): the work folders of $GRADLE_USER_HOME
+#     (~/.gradle: caches, wrapper, native, jdks, .tmp…) writable, its root
+#     and init.d/ read-only, so no init script or gradle.properties can be
+#     left for later builds; the Gradle and Kotlin daemon registries empty
+#     and private, so a build never runs in a daemon outside the sandbox;
+#     ANDROID_USER_HOME in the private /tmp, ~/.android (adbkey,
+#     debug.keystore) hidden, and adb pointed at a port with no server
+#     ($BATCH_ADB_PORT) with no /dev/bus/usb: the owner's adb server and
+#     phone are out of reach.
 # Inside, BATCH_SANDBOX=1.
 #
 # Environment: BATCH_ROOT, BATCH_SANDBOX_HIDE (space-separated extra paths
-# to hide), BWRAP_BIN (default bwrap).
+# to hide), BATCH_ADB_PORT (default 15037), GRADLE_USER_HOME, BWRAP_BIN
+# (default bwrap).
 set -uo pipefail
 
 BWRAP_BIN=${BWRAP_BIN:-bwrap}
@@ -63,7 +73,7 @@ hide() { # a directory becomes an empty tmpfs, a file /dev/null
 for h in "$HOME/.ssh" "$HOME/.gnupg" "$HOME/.config/gh" "$HOME/.git-credentials" \
     "$HOME/.config/git/credentials" "$HOME/.netrc" "$HOME/.npmrc" "$HOME/.local/share/keyrings" \
     "$HOME/.gemini" "$HOME/.config/antigravity" "$HOME/.antigravity" \
-    "$HOME/.aws" "$HOME/.docker" ${BATCH_SANDBOX_HIDE:-}; do
+    "$HOME/.aws" "$HOME/.docker" "$HOME/.android" ${BATCH_SANDBOX_HIDE:-}; do
     hide "$h"
 done
 
@@ -76,6 +86,22 @@ if ((claude)); then
         [[ -e $HOME/.claude/$f ]] && args+=(--ro-bind "$HOME/.claude/$f" "$HOME/.claude/$f")
     done
 fi
+
+# Gradle (ADR-T16-2): the root of the Gradle home stays read-only (no
+# init.gradle*, no gradle.properties), its work folders are writable, init.d
+# stays read-only, and the daemon registries are private and empty.
+gradle_home=${GRADLE_USER_HOME:-$HOME/.gradle}
+mkdir -p "$gradle_home"/{caches,wrapper,native,jdks,.tmp,workers,notifications,kotlin-profile,android,daemon} \
+    "$HOME/.local/share/kotlin" 2>/dev/null
+for d in "$gradle_home"/* "$gradle_home"/.[!.]*; do
+    [[ -d $d && ! -L $d ]] || continue
+    case ${d##*/} in
+        init.d) ;;
+        daemon) args+=(--tmpfs "$d") ;;
+        *) args+=(--bind "$d" "$d") ;;
+    esac
+done
+[[ -d $HOME/.local/share/kotlin ]] && args+=(--tmpfs "$HOME/.local/share/kotlin")
 
 # The repository last, so it wins over $HOME and /tmp; then its read-only parts.
 args+=(--bind "$ROOT" "$ROOT")
@@ -95,7 +121,9 @@ for v in SSH_AUTH_SOCK SSH_AGENT_PID GPG_AGENT_INFO DBUS_SESSION_BUS_ADDRESS \
     args+=(--unsetenv "$v")
 done
 args+=(--setenv BATCH_SANDBOX 1 --setenv GIT_TERMINAL_PROMPT 0
-    --setenv npm_config_cache /tmp/.npm --setenv npm_config_update_notifier false)
+    --setenv ANDROID_USER_HOME /tmp/android-user
+    --setenv ANDROID_ADB_SERVER_PORT "${BATCH_ADB_PORT:-15037}"
+    --setenv ADB_SERVER_SOCKET "tcp:localhost:${BATCH_ADB_PORT:-15037}")
 
 cwd=$(pwd -P)
 case $cwd in "$ROOT" | "$ROOT"/*) ;; *) cwd=$ROOT ;; esac

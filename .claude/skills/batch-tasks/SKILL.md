@@ -23,7 +23,11 @@ runs in), `approve.py` (answers the permission prompts that remain),
 session's system prompt), `settings.template.json` (the deny list),
 `plan.template.md`, `tests/` (`python3 -m unittest discover -s
 .claude/skills/batch-tasks/tests`). State lives in `.batch/` (git-ignored).
-Decisions: ADR-0003, ADR-T73-1, ADR-T81-1, ADR-T81-2, ADR-T81-3.
+Ported from popis in T16: ADR-T16-1 (the runner, with the popis
+decisions ADR-0003, ADR-T73-1, ADR-T81-1, ADR-T81-2, ADR-T81-3 and
+ADR-T108-1 it carries) and ADR-T16-2 (Gradle and Android in the sandbox).
+The tests run in `./gradlew check` (task `batchToolTest`); in them
+`tests/fake_gradlew.py` stands in for Gradle.
 
 ## Sandbox instead of an allow list (ADR-T81-1, ADR-T81-3)
 
@@ -32,8 +36,15 @@ Every Claude Code session runs in `sandbox.sh`, a `bwrap`:
 - the repository writable; the rest of the system read-only; `/tmp` and
   `/run/user/<uid>` private (no D-Bus, keyring or SSH agent); the network
   open (the API needs it);
-- `~/.ssh`, `~/.gnupg`, `~/.config/gh`, git, npm and agy credentials
-  hidden, `SSH_AUTH_SOCK` unset: a push cannot authenticate;
+- `~/.ssh`, `~/.gnupg`, `~/.config/gh`, git and agy credentials hidden,
+  `SSH_AUTH_SOCK` unset: a push cannot authenticate;
+- Gradle and Android (ADR-T16-2): the work folders of `~/.gradle`
+  writable, its root and `init.d/` read-only (no init script or
+  `gradle.properties` left behind); the Gradle and Kotlin daemon
+  registries private and empty (a build never runs in a daemon outside
+  the sandbox); `ANDROID_USER_HOME` in the private `/tmp`, `~/.android`
+  hidden, `adb` pointed at a port with no server and no `/dev/bus/usb`
+  (the owner's phone is out of reach); the SDK and JDK read-only;
 - `~/.claude` and `~/.claude.json` writable, the user's settings, skills,
   agents, commands, hooks and plugins read-only;
 - `.git/config`, `.git/hooks` and `.batch/` read-only except
@@ -43,17 +54,18 @@ Every Claude Code session runs in `sandbox.sh`, a `bwrap`:
 Inside, the session runs in `bypassPermissions` with the deny list of
 `.batch/settings.json` (`git push`, `reset --hard`, `rebase`,
 `branch -D/-d`, `commit --amend`, `filter-branch`, `tag`,
-`stash drop/clear`, `clean`, `npm install`, `sudo`, `claude`, `agy`); the
+`stash drop/clear`, `clean`, `adb`, the Gradle tasks with `install` or
+`connected` in them, `sudo`, `claude`, `agy`); the
 template also turns commit and PR attribution off. Measured with
 `claude` 2.1.335: deny rules hold in this mode, but they match text
 (`git -C . push` needs its own rule), and Claude Code still asks before
-`sed -i`, `node -e`, `env X=1 …` and `bash -c …`. Those prompts go to
+`sed -i`, `python3 -c`, `env X=1 …` and `bash -c …`. Those prompts go to
 `approve.py` (`--permission-prompt-tool mcp__batch__approve`), which
 allows them unless a deny rule matches, also inside quotes, and logs each
 answer to `.batch/out/<ID>-approvals.jsonl`. Sessions use
 `--strict-mcp-config`: none of the user's MCP servers. The runner's own
 gates (`BATCH_VERIFY`, the spec gate) run in the same sandbox, since a
-session can change `package.json`.
+session can change `build.gradle.kts`.
 
 **Ref guard.** Before each session the runner records `refs/heads`,
 `refs/tags`, the stash and a hash of `.batch/{queue,settings.json,plan.md,
@@ -124,16 +136,20 @@ with its turns *and* its context (ADR-T73-1). So:
 A queue line with `impl=<model>[/<effort>]` runs the task in phases:
 
 1. **spec**, on `model=`/`effort=`: steps 1–4 (branch, spec, failing tests,
-   models with `throw new Error("todo")`), then `spec-done`. The runner
+   models with `TODO()` bodies), then `spec-done`. The runner
    runs the **spec gate** on the branch, in the sandbox:
    - at least two commits over the base and a clean tree;
-   - `BATCH_SPEC_TYPECHECK` (default `npx tsc --noEmit`) green;
-   - `BATCH_SPEC_TESTS` (default `npx vitest run --changed {base}
-     --reporter=junit --outputFile={junit}`) writes a JUnit report that
-     `junit-check.py` reads: tests in files the spec did not change pass,
-     and no test fails by `BATCH_SPEC_BAD_FAILURES` (`document is not
-     defined`, a missing module, a syntax error, `is not a function`, …).
-     Assertion, `todo` and missing-element failures pass.
+   - `BATCH_SPEC_TYPECHECK` (default `./gradlew :core:compileTestKotlin
+     :app:compileDebugUnitTestKotlin`) green;
+   - `BATCH_SPEC_TESTS` (default `./gradlew test --continue`) writes the
+     JUnit reports of `BATCH_SPEC_JUNIT` (`core/build/test-results
+     app/build/test-results`, deleted before the run) that
+     `junit-check.py` reads: tests in files the spec did not change pass
+     (`dev.game.core.FooTest` is the file `…/dev/game/core/FooTest.kt`),
+     and no test fails by `BATCH_SPEC_BAD_FAILURES`
+     (`ClassNotFoundException`, `NoClassDefFoundError`,
+     `NoSuchMethodError`, a missing resource, …). Assertion and
+     `NotImplementedError` (`TODO()`) failures pass.
    A failed gate starts a new spec session (spec model) pointing at
    `.batch/logs/<ID>-spec-gate.log`, at most `BATCH_SPEC_RETRIES` (2)
    times; then `blocked-owner`. Green: `phase=impl`, `spec_tip` recorded.
@@ -141,10 +157,14 @@ A queue line with `impl=<model>[/<effort>]` runs the task in phases:
    may repair a wrong test in a `test(<ID>): repair …` commit with a
    `TEST REPAIR:` *Log* line. After every impl session the runner
    **audits** each commit since `spec_tip` that touches test files
-   (`BATCH_TEST_FILES`): the count of `BATCH_TEST_COUNT` (`expect(`,
-   `it(`, `test(`) may not fall, no added line may match `BATCH_TEST_SKIP`
-   (`.skip`, `.only`, `.todo`, …), no file under `BATCH_TEST_FROZEN`
-   (`tests/regressions/`) that the base branch has may change, be removed or
+   (`BATCH_TEST_FILES`: `src/test`, `src/androidTest`, the runner's
+   `test_*.py`): the count of `BATCH_TEST_COUNT` (`@Test`, `checkAll(`,
+   `should…`, `assert…(`) may not fall, no added line may match
+   `BATCH_TEST_SKIP` (`@Disabled`, `@Ignore`, `enabled = false`,
+   `xtest(`, `fcontext(`, `checkAll(<number>`, …), the property
+   iterations (`BATCH_TEST_ITERATIONS`: `iterations = N`) may not fall,
+   and no file matching `BATCH_TEST_FROZEN` (a `regressions` package of
+   `core` or `app`) that the base branch has may change, be removed or
    renamed (the task's own may, ADR-T108-1). A failing commit is reverted
    (`revert(<ID>): …`) and costs an attempt; changed expectations
    (`BATCH_TEST_EXPECT`) go to *Test changes to review* in the report.
@@ -155,7 +175,8 @@ A queue line with `impl=<model>[/<effort>]` runs the task in phases:
    rounds: `blocked-owner`.
 
 For another stack, set the commands and patterns per project (e.g.
-`BATCH_SPEC_TESTS='uv run pytest --junitxml={junit}'`). Usage limits,
+`BATCH_SPEC_TESTS='uv run pytest --junitxml={junit}'`: a command with
+`{junit}` writes one report there instead of `BATCH_SPEC_JUNIT`). Usage limits,
 crashes and `unblock` continue the current phase from git; `reset` starts
 over from the spec phase. Worth it when the hard part is deciding what to
 build; for a task whose code is the hard part (an interpreter, a tricky
@@ -176,7 +197,7 @@ the gates.
 | Session commits on `main`, deletes a branch, adds a tag | The ref guard puts it back, keeps the session's work under `refs/batch/rescue/`, marks `blocked-env`. |
 | Spec with tests that can never pass | The spec gate rejects it; a new spec session fixes it (2 times), then `blocked-owner`. |
 | A wrong test found while implementing | Repaired in an audited `test(<ID>): repair` commit, or `repair` → the spec model decides. |
-| Session claims success wrongly | Runner re-runs `npm run check` (`BATCH_VERIFY`) — or `npm run check:full && npm run test:e2e` (`BATCH_VERIFY_FULL`) when the queue line sets `verify=full` — on the task branch in the sandbox; red or a dirty tree → a fresh session with the log, as a failed attempt. |
+| Session claims success wrongly | Runner re-runs `./gradlew check` (`BATCH_VERIFY`) — or `./gradlew check koverVerify && ./gradlew :core:test -Pfuzz` (`BATCH_VERIFY_FULL`) when the queue line sets `verify=full` — on the task branch in the sandbox; red or a dirty tree → a fresh session with the log, as a failed attempt. |
 | Session hangs or loops | Each attempt is killed after `BATCH_TASK_TIMEOUT` (4 h) and replaced by a fresh session; after 2 failed attempts the task is `failed`. |
 | Blocked or failed task | Recorded with the reason; the batch moves on. Queued tasks that depend on it become `skipped`. |
 | Two runners | `flock` on `.batch/lock`: the second one exits. |
@@ -211,12 +232,12 @@ Do this with the owner present; it is the only time questions are allowed.
    merge (default no), push (default no, and impossible from the
    sandbox), open choices (`decide-and-record` or `block`), stop time.
 5. **Tools.** Commands no longer need approving; tools do need to exist.
-   For each task, list the tools, browsers and packages its steps will
+   For each task, list the tools and SDK components its steps will
    need; check each with `command -v`; anything missing becomes a
-   prerequisite the owner installs now (`npm install` and `sudo` are
-   denied in the batch, and the sandbox cannot write outside the
-   repository). A task that needs a new npm dependency needs its ADR and
-   the install done in the plan phase. Put tool names in `.batch/requires`.
+   prerequisite the owner installs now (`sudo` is denied in the batch,
+   and the SDK and JDK are read-only in the sandbox). A task that needs a
+   new dependency needs its ADR, decided in the plan phase; a new SDK
+   component is installed by the owner before the run. Put tool names in `.batch/requires`.
 6. **Risks.** Mark per task what is likely to need the owner (a big design
    choice) or the machine (hardware, an account), and decide with the
    owner: prepare it now, accept the risk, or drop the task. A visual
@@ -235,11 +256,12 @@ Do this with the owner present; it is the only time questions are allowed.
      work → sonnet medium; tricky logic → sonnet high; broad design
      judgment → opus). `impl=<model>[/<effort>]` **splits** the task (see
      *Split tasks*), e.g. `T32 main model=opus effort=high impl=haiku`.
-     Add `verify=full` on large or cross-cutting tasks to require full
-     global coverage (`npm run check:full`) and the full Playwright suite
-     (`npm run test:e2e`) in step 6 and on `review` (default `verify=check`
-     leaves global coverage and full E2E for large tasks and `main`
-     integration);
+     Add `verify=full` on large or cross-cutting tasks to require
+     `./gradlew check koverVerify` and the fuzz run
+     (`./gradlew :core:test -Pfuzz`) in step 6 and on `review` (default
+     `verify=check`: `./gradlew check`). Instrumented tests
+     (`connectedDebugAndroidTest`) never run in the batch: they stay
+     `PENDENTE` in the task *Log* for the owner;
    - `.batch/settings.json`: a copy of `settings.template.json`. Add deny
      rules for anything the plan forbids; never add allow rules (they do
      nothing in `bypassPermissions`). Removing a deny rule (say, to let a
@@ -254,7 +276,7 @@ Do this with the owner present; it is the only time questions are allowed.
 
 ```sh
 .claude/skills/batch-tasks/batch.sh check       # all ok?
-tmux new -d -s popis-batch '.claude/skills/batch-tasks/batch.sh run'
+tmux new -d -s game-batch '.claude/skills/batch-tasks/batch.sh run'
 # or: nohup .claude/skills/batch-tasks/batch.sh run >/dev/null 2>&1 &
 ```
 
@@ -283,22 +305,22 @@ automatically after a reboot, a user service can start it at boot
 (needs `loginctl enable-linger $USER`):
 
 ```ini
-# ~/.config/systemd/user/popis-batch.service
+# ~/.config/systemd/user/game-batch.service
 [Unit]
-Description=popis task batch
+Description=GAME task batch
 After=network-online.target
 
 [Service]
 Type=simple
-WorkingDirectory=%h/popis
-ExecStart=%h/popis/.claude/skills/batch-tasks/batch.sh run
+WorkingDirectory=%h/GAME
+ExecStart=%h/GAME/.claude/skills/batch-tasks/batch.sh run
 
 [Install]
 WantedBy=default.target
 ```
 
 Enable it only for the night (`systemctl --user enable --now
-popis-batch`), disable it in the morning; a finished batch exits at once.
+game-batch`), disable it in the morning; a finished batch exits at once.
 
 ## Morning (`status`, `report`, `triage`)
 
