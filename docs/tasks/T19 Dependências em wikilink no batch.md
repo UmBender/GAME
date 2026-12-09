@@ -1,7 +1,7 @@
 ---
 id: T19
 title: Dependências em wikilink no batch
-status: in-progress
+status: done
 wave: 0
 branch: fix/wikilink-depends-on
 depends_on: ["[[T16 Batch de tasks sem acompanhamento]]"]
@@ -53,12 +53,20 @@ palavra igual a um id da fila.
 
 ## Subtasks (one commit each)
 
-- [ ] regression test — `test(T19): add regression test for wikilink depends_on`
-- [ ] fix — `fix(T19): read task ids from wikilink depends_on`
-- [ ] docs — `docs(T19): record wikilink depends_on fix`
+- [x] regression test — `test(T19): add regression test for wikilink depends_on`
+- [x] fix — `fix(T19): read task ids from wikilink depends_on`
+- [x] docs — `docs(T19): record wikilink depends_on fix`
 
 ## Log
 
 - 2026-12-09 — Achado no `batch.sh check` da fase de plano do ensaio
   (T18). O bug veio da T16 (porte do popis), que já está na `main`: por
   isso task própria e branch `fix/`, e não correção na branch da T18.
+- 2026-12-09 — Causa: `task_deps` (porte do popis) tirava `[`/`]`, trocava
+  vírgulas por espaços e passava pelo `xargs`, que tratava cada título
+  entre aspas como uma palavra só; o último `xargs` quebrava o título de
+  novo em palavras. Correção: só um `T<n>` no começo de um item da lista
+  (depois de `[`, `[[`, `"` ou `,`), sem repetir. Teste:
+  `T19WikilinkDepsRegressionTest` (vermelho em commit próprio antes da
+  correção). Suíte do runner: 81 testes OK. Integrada na `main` antes do
+  ensaio da T18, porque o runner roda de uma cópia da `main`.
