@@ -345,7 +345,7 @@ class TestKotlinAudit(unittest.TestCase):
         self.assert_reverted(repo, r, PROP_CONFIG, PROP_CONFIG_TEXT, why="iterations")
 
     def test_freezes_regression_tests_of_core_and_app(self):
-        repo = self.repo(f"sed -i 's/1 shouldBe 1/1 shouldBe 1 // same/' {APP_REGRESSION}\ngit commit -qam 'test(T1): repair r2'\n")
+        repo = self.repo(f"sed -i 's|1 shouldBe 1|1 shouldBe 1 // same|' {APP_REGRESSION}\ngit commit -qam 'test(T1): repair r2'\n")
 
         r = repo.run()
 
