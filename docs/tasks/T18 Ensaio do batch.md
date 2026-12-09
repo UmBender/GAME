@@ -80,7 +80,7 @@ propriedade.
 
 - [x] spec — `docs(T18): specify clock text acceptance criteria`
 - [x] tests — `test(T18): add failing tests for clock text`
-- [ ] models — `feat(T18): add clock text signature`
+- [x] models — `feat(T18): add clock text signature`
 - [ ] behaviour — `feat(T18): implement clock text`
 - [ ] quality — `chore(T18): pass check`
 - [ ] docs — `docs(T18): record clock text log`
