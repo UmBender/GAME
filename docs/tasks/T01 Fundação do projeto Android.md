@@ -1,7 +1,7 @@
 ---
 id: T01
 title: Fundação do projeto Android
-status: review
+status: done
 wave: 0
 branch: task/T01-android-foundation
 depends_on: []
@@ -158,3 +158,4 @@ Versões, pacotes e ligação dos testes: [[ADR-T01-1 Toolchain versions and tes
   `adb`): `./gradlew installDebug` instalou o APK (AC-7) e
   `./gradlew connectedDebugAndroidTest` passou com
   `HomeFlowTest > appLaunchesOnHome` (AC-6). Nada mais pendente.
+- 2026-12-08 — Revisada pelo dono e integrada na `main` (`--no-ff`). Status `done`.

@@ -1,7 +1,7 @@
 ---
 id: T02
 title: Catálogo de jogos e partida comum
-status: todo
+status: ready
 wave: 1
 branch: task/T02-game-catalog
 depends_on: ["[[T01 Fundação do projeto Android]]"]
@@ -69,3 +69,4 @@ teste (`FakeGame`) prova o caminho inteiro; nenhum jogo real entra aqui.
 ## Log
 
 - 2026-12-08 — Proposta em [[Primeira leva de jogos]].
+- 2026-12-08 — T01 `done`: dependências cumpridas, status `ready`.
