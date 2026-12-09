@@ -52,7 +52,10 @@ class LightsOutGeneratorPropTest {
                 val params = game.generate(level, seed)
 
                 // By the rules, not by the game: on some sides a part of the scramble already clears the board.
-                val end = params.scramble.fold(params.initialState.board) { board, cell: Cell -> LightsOutRules.tap(board, cell) }
+                val end =
+                    params.scramble.fold(params.initialState.board) { board, cell: Cell ->
+                        LightsOutRules.tap(board, cell)
+                    }
 
                 LightsOutRules.allOff(end).shouldBeTrue()
             }

@@ -35,8 +35,13 @@ class LightsOutGame : Game<LightsOutParams, LightsOutState, LightsOutAction> {
     ): LightsOutState {
         require(outcome(state) == Outcome.Playing) { "the match is over" }
         return when (action) {
-            is LightsOutAction.Tap -> state.copy(board = LightsOutRules.tap(state.board, action.cell), taps = state.taps + 1)
-            LightsOutAction.GiveUp -> state.copy(gaveUp = true)
+            is LightsOutAction.Tap -> {
+                state.copy(board = LightsOutRules.tap(state.board, action.cell), taps = state.taps + 1)
+            }
+
+            LightsOutAction.GiveUp -> {
+                state.copy(gaveUp = true)
+            }
         }
     }
 
