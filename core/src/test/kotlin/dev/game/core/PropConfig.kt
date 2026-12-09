@@ -1,5 +1,6 @@
 package dev.game.core
 
+import io.kotest.common.ExperimentalKotest
 import io.kotest.property.PropTestConfig
 
 /**
@@ -26,5 +27,6 @@ object PropConfig {
 
     val iterations: Int = if (fuzz) FUZZ_ITERATIONS else CHECK_ITERATIONS
 
+    @OptIn(ExperimentalKotest::class)
     fun config(): PropTestConfig = PropTestConfig(seed = seed, iterations = iterations)
 }
