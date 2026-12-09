@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lint>
+    <!-- Moving the adaptive icon to mipmap-anydpi (as this check suggests)
+         makes AGP 9.5 drop it from the merged resources, and the manifest
+         then fails to link @mipmap/ic_launcher. Keep the v26 qualifier. -->
+    <issue id="ObsoleteSdkInt">
+        <ignore path="src/main/res/mipmap-anydpi-v26" />
+    </issue>
+</lint>
