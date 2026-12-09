@@ -33,12 +33,12 @@ class GridBoardTest {
 
     private val taps = mutableListOf<Cell>()
 
-    /** Shows [grid] of `10 * row + col` in a [width] × [height] space. */
+    /** Shows [grid] in a [width] × [height] space; a [locked] board is not enabled. */
     private fun show(
         grid: Grid<Int>,
         width: Dp = 300.dp,
         height: Dp = 1_000.dp,
-        enabled: Boolean = true,
+        locked: Boolean = false,
     ) {
         compose.setContent {
             Box(Modifier.size(width, height)) {
@@ -46,7 +46,7 @@ class GridBoardTest {
                     grid = grid,
                     onTap = { taps += it },
                     modifier = Modifier.testTag("board"),
-                    enabled = enabled,
+                    enabled = !locked,
                 ) { _, value -> Text("$value") }
             }
         }
@@ -91,7 +91,7 @@ class GridBoardTest {
 
     @Test
     fun `disabled board ignores taps`() {
-        show(grid(rows = 2, cols = 2), enabled = false)
+        show(grid(rows = 2, cols = 2), locked = true)
 
         compose.onNodeWithContentDescription("Linha 1, coluna 2").performClick()
 
