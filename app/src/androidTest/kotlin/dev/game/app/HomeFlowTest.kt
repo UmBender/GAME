@@ -26,6 +26,8 @@ class HomeFlowTest {
         compose.onNodeWithText("Blitz binário").assertIsDisplayed()
         compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Nim contra o app"))
         compose.onNodeWithText("Nim contra o app").assertIsDisplayed()
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Apaga-luzes"))
+        compose.onNodeWithText("Apaga-luzes").assertIsDisplayed()
         compose.onNodeWithText("Nenhum jogo ainda").assertDoesNotExist()
     }
 }
