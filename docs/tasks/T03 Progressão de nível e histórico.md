@@ -158,3 +158,6 @@ y`
   estava com a tela bloqueada por PIN (`isKeyguardShowing=true`, sem crash
   no logcat). O dono precisa desbloquear o aparelho e rodar de novo antes
   de marcar `done`.
+- 2026-12-09 — **Verificado no aparelho** (`TB330FU`, Android 15,
+  desbloqueado pelo dono): `./gradlew connectedDebugAndroidTest` passou com
+  `HomeFlowTest > appLaunchesOnHome`. Nada mais pendente.
