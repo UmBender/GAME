@@ -26,4 +26,10 @@ class MainActivityTest {
         compose.onNodeWithText("Lógica").assertIsDisplayed()
         compose.onNodeWithText("Blitz binário").assertIsDisplayed()
     }
+
+    @Test
+    fun `main activity lists digit span under memory`() {
+        compose.onNodeWithText("Memória").assertIsDisplayed()
+        compose.onNodeWithText("Span de dígitos").assertIsDisplayed()
+    }
 }
