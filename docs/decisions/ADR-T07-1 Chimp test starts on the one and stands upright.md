@@ -1,7 +1,7 @@
 ---
 id: ADR-T07-1
 title: Chimp test starts on the one and stands upright
-status: proposed
+status: accepted
 kind: decision
 date: 2026-12-09
 task: T07
