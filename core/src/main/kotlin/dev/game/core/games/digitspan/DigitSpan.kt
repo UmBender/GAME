@@ -1,5 +1,6 @@
 package dev.game.core.games.digitspan
 
+import dev.game.core.flash.Exposure
 import dev.game.core.flash.FlashConfig
 import dev.game.core.game.GameParams
 
@@ -10,7 +11,7 @@ enum class SpanMode {
     ;
 
     /** What the player must type after seeing [shown]. */
-    fun expected(shown: List<Int>): List<Int> = TODO()
+    fun expected(shown: List<Int>): List<Int> = if (this == REVERSE) shown.reversed() else shown
 }
 
 /** The digits the player typed, sent when the last one is typed. */
@@ -25,7 +26,7 @@ data class DigitSpanState(
     val flash: FlashConfig,
     val answer: List<Int>? = null,
 ) {
-    val expected: List<Int> get() = TODO()
+    val expected: List<Int> get() = mode.expected(digits)
 }
 
 data class DigitSpanParams(
@@ -36,7 +37,7 @@ data class DigitSpanParams(
     val litMillis: Long,
 ) : GameParams<DigitSpanState> {
     /** One digit at a time, lit [litMillis], dark between digits (ADR-T04-1). */
-    val flash: FlashConfig get() = TODO()
+    val flash: FlashConfig get() = FlashConfig(Exposure.Sequence(digits.size, litMillis, DigitSpanGame.GAP_MILLIS))
 
-    override val initialState: DigitSpanState get() = TODO()
+    override val initialState: DigitSpanState get() = DigitSpanState(digits, mode, flash)
 }

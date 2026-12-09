@@ -10,5 +10,12 @@ object DigitSpanChecker {
     fun firstError(
         expected: List<Int>,
         typed: List<Int>,
-    ): Int? = TODO()
+    ): Int? {
+        val wrong = expected.indices.firstOrNull { it >= typed.size || typed[it] != expected[it] }
+        return when {
+            wrong != null -> wrong + 1
+            typed.size > expected.size -> expected.size + 1
+            else -> null
+        }
+    }
 }
