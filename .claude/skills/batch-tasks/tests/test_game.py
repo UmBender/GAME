@@ -593,11 +593,13 @@ class TestRunner(unittest.TestCase):
 
         args = log.read_text().splitlines()
         props = dict(a.split("=", 1) for a in args if re.match(r"Memory\w+=", a))
-        self.assertEqual(props["MemoryHigh"], "5G")
-        self.assertEqual(props["MemoryMax"], "6G")
-        # The Gradle daemon alone takes -Xmx4g; the machine has 7 GB.
-        self.assertGreaterEqual(size(props["MemoryHigh"]), size("4G") + size("1G"))
-        self.assertLess(size(props["MemoryMax"]), size("7G"))
+        # ADR-T17-1: a cold check peaks at 2.3-2.5 GB; the machine has 7 GB
+        # shared with other sessions, so the batch is killed before it is.
+        self.assertEqual(props["MemoryHigh"], "3G")
+        self.assertEqual(props["MemoryMax"], "3584M")
+        self.assertEqual(props["MemorySwapMax"], "512M")
+        self.assertGreaterEqual(size(props["MemoryHigh"]), size("2560M"))
+        self.assertLessEqual(size(props["MemoryMax"]), size("3584M"))
         self.assertTrue(any(a.startswith("--unit=game-batch-") for a in args), args)
 
     def test_min_free_disk_counts_gradle_caches(self):
