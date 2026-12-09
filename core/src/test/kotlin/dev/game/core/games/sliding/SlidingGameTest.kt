@@ -19,7 +19,8 @@ class SlidingGameTest {
     private fun board(vararg rows: List<Int>): Grid<Int> = Grid.fromRows(rows.toList())
 
     /** A match on 3 × 3 whose empty cell walked [path] from the corner, with a literal seed. */
-    private fun paramsOf(vararg path: Cell): SlidingParams = SlidingParams(level = 1, seed = 0L, side = 3, path = path.toList())
+    private fun paramsOf(vararg path: Cell): SlidingParams =
+        SlidingParams(level = 1, seed = 0L, side = 3, path = path.toList())
 
     /** Empty cell at row 1, col 0: `1 2 3 / 0 4 5 / 7 8 6`. */
     private val rowApart = paramsOf(Cell(1, 2), Cell(1, 1), Cell(1, 0))

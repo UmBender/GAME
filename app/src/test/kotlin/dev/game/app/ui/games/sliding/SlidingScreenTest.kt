@@ -53,7 +53,8 @@ class SlidingScreenTest {
     }
 
     /** The cell node, found by its "Linha L, coluna C" description (from 1). */
-    private fun cellNode(cell: Cell) = compose.onNodeWithContentDescription("Linha ${cell.row + 1}, coluna ${cell.col + 1}")
+    private fun cellNode(cell: Cell) =
+        compose.onNodeWithContentDescription("Linha ${cell.row + 1}, coluna ${cell.col + 1}")
 
     private fun tap(cell: Cell) {
         cellNode(cell).performClick()

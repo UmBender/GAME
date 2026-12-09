@@ -54,7 +54,9 @@ class SlidingGeneratorPropTest {
                 params.seed shouldBe seed
                 start.board.rows shouldBe rules.side
                 start.board.cols shouldBe rules.side
-                start.board.cells.map { start.board[it] }.sorted() shouldBe (0 until rules.side * rules.side).toList()
+                start.board.cells
+                    .map { start.board[it] }
+                    .sorted() shouldBe (0 until rules.side * rules.side).toList()
                 SlidingRules.empty(start.board) shouldBe params.path.last()
                 SlidingRules.isSolvable(start.board).shouldBeTrue()
                 SlidingRules.isSolved(start.board).shouldBeFalse()
