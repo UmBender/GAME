@@ -1,7 +1,7 @@
 ---
 id: T20
 title: Teste do runner herda BATCH_ROOT
-status: todo
+status: in-progress
 wave: 0
 branch: fix/batch-test-root-env
 depends_on: ["[[T16 Batch de tasks sem acompanhamento]]"]
@@ -42,10 +42,13 @@ temporário e falha.
   quiser o valor passa `BATCH_ROOT=` explicitamente (como já faz
   `test_batch.py:189`). Teste: a suíte inteira passa com `BATCH_ROOT`
   definido no ambiente de quem chama (`BATCH_ROOT=/algum/lugar ./gradlew batchToolTest`).
+  Teste: `T20BatchRootEnvRegressionTest.test_repo_env_drops_inherited_batch_root`.
 - **AC-2** — Regressão: um teste novo em `test_batch.py` (ou módulo de
   regressão do runner) que define `BATCH_ROOT` no ambiente, chama o
   helper e confirma que o `approve.py` não escreve fora do repositório
-  temporário. Commitado vermelho antes da correção.
+  temporário. Commitado vermelho antes da correção. Teste:
+  `T20BatchRootEnvRegressionTest.test_approve_tool_logs_into_the_test_repo_with_batch_root_set`
+  em `tests/test_t20_batch_root_env_regression.py`.
 
 ## Out of scope
 
@@ -54,6 +57,7 @@ temporário e falha.
 ## Files owned
 
 - `.claude/skills/batch-tasks/tests/test_batch.py`
+- `.claude/skills/batch-tasks/tests/test_t20_batch_root_env_regression.py`
 - esta nota
 
 ## Subtasks (one commit each)
