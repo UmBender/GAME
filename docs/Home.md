@@ -42,6 +42,7 @@ lógica, escolhidos pelo menor custo de implementação).
 | T15 | [[T15 Blitz binário]] (lógica) | 3 | T03 | ready |
 | T16 | [[T16 Batch de tasks sem acompanhamento]] (ferramenta) | 0 | T01 | done |
 | T17 | [[T17 Memória do Gradle medida]] (ferramenta) | 0 | T01, T16 | done |
+| T18 | [[T18 Ensaio do batch]] (ensaio, não integra) | 0 | T01, T16 | ready |
 
 Ordem de implementação, com a justificativa de cada posição:
 [[Primeira leva de jogos#Ordem de implementação]]. Resumo da onda 3: T10,
