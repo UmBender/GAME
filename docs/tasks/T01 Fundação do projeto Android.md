@@ -5,7 +5,7 @@ status: in-progress
 wave: 0
 branch: task/T01-android-foundation
 depends_on: []
-adrs: ["[[ADR-0001 Native Android app in Kotlin and Jetpack Compose]]", "[[ADR-0002 Pure core module and Android app module]]", "[[ADR-T01-1 Toolchain versions and test wiring]]"]
+adrs: ["[[ADR-0001 Native Android app in Kotlin and Jetpack Compose]]", "[[ADR-0002 Pure core module and Android app module]]", "[[ADR-T01-1 Toolchain versions and test wiring]]", "[[ADR-T01-2 Compile against SDK 37]]"]
 feature:
 tutorial:
 tags: [task]
@@ -86,7 +86,8 @@ Versões, pacotes e ligação dos testes: [[ADR-T01-1 Toolchain versions and tes
   `gradle/libs.versions.toml`, `gradle/wrapper/**`, `gradlew`, `gradlew.bat`
 - `config/detekt/**`, `.editorconfig`, `.gitignore`
 - `core/**`, `app/**`
-- `docs/decisions/ADR-T01-1 Toolchain versions and test wiring.md`
+- `docs/decisions/ADR-T01-1 Toolchain versions and test wiring.md`,
+  `docs/decisions/ADR-T01-2 Compile against SDK 37.md`
 
 ## Subtasks (one commit each)
 

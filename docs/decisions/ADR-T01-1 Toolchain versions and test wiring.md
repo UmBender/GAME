@@ -51,7 +51,8 @@ registra no *Log*.
 **Ligações:**
 
 - Pacotes `dev.game.core` e `dev.game.app`; `applicationId` `dev.game`.
-  `minSdk 26`, `targetSdk`/`compileSdk 35`.
+  `minSdk 26`, `targetSdk 35`; `compileSdk` em
+  [[ADR-T01-2 Compile against SDK 37]].
 - O AGP 9 compila Kotlin sozinho (*built-in Kotlin*): o `:app` não aplica
   `org.jetbrains.kotlin.android`, só o plugin do compilador Compose.
 - `:core` testa com **JUnit Jupiter 5** e Kotest. As propriedades são
