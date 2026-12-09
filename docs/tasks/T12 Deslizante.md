@@ -1,7 +1,7 @@
 ---
 id: T12
 title: Deslizante
-status: review
+status: done
 wave: 3
 branch: task/T12-sliding-puzzle
 depends_on: ["[[T03 Progressão de nível e histórico]]", "[[T05 Grade e tabuleiro comum]]"]
@@ -197,3 +197,5 @@ Nome na Home: "Deslizante", em Lógica.
   - `./gradlew connectedDebugAndroidTest`: **PENDENTE**. Nenhum aparelho
     conectado (`adb devices` vazio), então o `HomeFlowTest` mudado nesta
     task não rodou. Rodar de novo com o dono presente.
+- 2026-12-09 — Revisão aprovada pelo dono, que aceitou as decisões
+  marcadas como pendentes neste *Log*. Testes instrumentados rodados no aparelho depois da integração (ver o merge da T12). Status `done`, integrada na `main`.
