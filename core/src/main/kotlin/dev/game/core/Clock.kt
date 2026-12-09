@@ -9,8 +9,13 @@ fun interface Clock {
 class FakeClock(
     startMillis: Long = 0L,
 ) : Clock {
-    override fun nowMillis(): Long = TODO()
+    private var now: Long = startMillis
+
+    override fun nowMillis(): Long = now
 
     /** Moves the clock forward by [millis]; negative values are rejected. */
-    fun advance(millis: Long): Unit = TODO()
+    fun advance(millis: Long) {
+        require(millis >= 0) { "a clock cannot go back: $millis ms" }
+        now += millis
+    }
 }
