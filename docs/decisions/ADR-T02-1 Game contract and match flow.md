@@ -1,7 +1,7 @@
 ---
 id: ADR-T02-1
 title: Game contract and match flow
-status: proposed
+status: accepted
 kind: decision
 date: 2026-12-08
 task: T02

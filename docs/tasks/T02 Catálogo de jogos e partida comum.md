@@ -1,7 +1,7 @@
 ---
 id: T02
 title: Catálogo de jogos e partida comum
-status: in-progress
+status: review
 wave: 1
 branch: task/T02-game-catalog
 depends_on: ["[[T01 Fundação do projeto Android]]"]
@@ -112,11 +112,11 @@ e `dev.game.app.ui.{home,match,result}`.
 ## Subtasks (one commit each)
 
 - [x] spec — `docs(T02): specify game contract and shared screens`
-- [ ] tests — `test(T02): add failing tests for game contract and screens`
-- [ ] models — `feat(T02): add game contract, registry and match record`
-- [ ] behaviour — `feat(T02): implement home, match and result screens`
-- [ ] quality — `chore(T02): pass lint and coverage ratchet`
-- [ ] docs — `docs(T02): record game catalog log`
+- [x] tests — `test(T02): add failing tests for game contract and screens`
+- [x] models — `feat(T02): add game contract, registry and match record`
+- [x] behaviour — `feat(T02): implement home, match and result screens`
+- [x] quality — `chore(T02): pass lint and coverage ratchet`
+- [x] docs — `docs(T02): record game catalog log`
 
 ## Log
 
@@ -126,3 +126,38 @@ e `dev.game.app.ui.{home,match,result}`.
   `FakeGame` e [[ADR-T02-1 Game contract and match flow]]. *Files owned*
   ganhou `ui/GameApp.kt`, a remoção do `HomeScreen.kt` antigo,
   `strings.xml` e o limiar do Kover (motivo em cada item).
+- 2026-12-08 — **Testes além do spec:**
+  `GameContractTest > fake action rejects amounts below one`,
+  `GameContractTest > metrics report the number of moves`,
+  `GameRegistryTest > registry leaves out categories without games`.
+- 2026-12-08 — **`HomeScreenTest` movido** para `ui/home/` junto com a
+  tela. O caso `home shows empty game list` mantém as asserções da T01;
+  só passa a chamar `HomeScreen(GameRegistry(emptyList()))`, porque a
+  tela agora recebe o registro.
+- 2026-12-08 — **Teste corrigido em commit `test` próprio** (nenhum
+  afrouxado): `GameAppTest > abandoning a match returns home` apertava
+  "voltar" logo depois do toque que abre a partida, antes de o Compose
+  recompor para ela; o `BackHandler` da partida ainda não existia e o
+  "voltar" ia para a activity. O teste espera ficar ocioso antes
+  (`waitForIdle`), como uma pessoa que só aperta "voltar" numa tela já
+  desenhada. Nenhuma asserção mudou.
+- 2026-12-08 — **Decisões de implementação** (todas no
+  [[ADR-T02-1 Game contract and match flow]]): o `FakeGame` mora em
+  `core/src/main`, como o `FakeClock`; a lista de jogos do app
+  (`installedGames` em `MainActivity.kt`) é vazia, então no aparelho a Home
+  segue com "Nenhum jogo ainda"; a navegação é um estado simples em
+  `ui/GameApp.kt`; a seed vem de um `Rng` criado na abertura do app a
+  partir do `RealClock`; o nível de toda partida é 1 até a T03. Girar a
+  tela no meio da partida a perde (o estado não é salvo): a persistência é
+  da T03.
+- 2026-12-09 — **Gates:**
+  - `./gradlew check`: verde no último commit. 68 testes: core 54
+    (incluindo 7 de propriedade), app 14 (Robolectric).
+  - `./gradlew koverVerify`: verde. `:core` 100%; `:app` subiu de 80,77%
+    para 88,20%, limiar de 80% para 88%.
+  - `./gradlew :core:test -Pfuzz`: verde, 100 000 iterações, seed
+    `-7252804804240986171`.
+  - `./gradlew connectedDebugAndroidTest`: verde no aparelho `TB330FU`
+    (Android 15), `HomeFlowTest > appLaunchesOnHome`. Nenhum teste
+    instrumentado novo: o fluxo da partida só tem o `FakeGame`, que não
+    entra no app.
