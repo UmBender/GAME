@@ -39,4 +39,13 @@
     <string name="hidden_code_erase">Apagar</string>
     <string name="hidden_code_send">Enviar</string>
     <string name="hidden_code_reveal">Senha: %1$s</string>
+    <string name="binary_base_binary">binário</string>
+    <string name="binary_base_decimal">decimal</string>
+    <string name="binary_base_hex">hexadecimal</string>
+    <string name="binary_convert">%1$s → %2$s</string>
+    <string name="binary_answer_in">resposta em %1$s</string>
+    <string name="binary_time">Tempo: %1$s</string>
+    <string name="binary_score">Acertos: %1$d de %2$d</string>
+    <string name="binary_typed">Resposta: %1$s</string>
+    <string name="binary_erase">Apagar</string>
 </resources>

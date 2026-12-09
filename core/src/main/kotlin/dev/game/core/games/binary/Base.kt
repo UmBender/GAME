@@ -13,5 +13,8 @@ enum class Base(
     fun format(
         value: Int,
         digits: Int = 1,
-    ): String = TODO()
+    ): String {
+        require(value >= 0) { "negative numbers are out of the game: $value" }
+        return value.toString(radix).uppercase().padStart(digits, '0')
+    }
 }

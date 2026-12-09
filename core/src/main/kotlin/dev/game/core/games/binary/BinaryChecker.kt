@@ -11,5 +11,12 @@ object BinaryChecker {
         answer: Int,
         base: Base,
         text: String,
-    ): Boolean = TODO()
+    ): Boolean {
+        val digits = text.lowercase()
+        val allowed = DIGITS.take(base.radix)
+        if (digits.isEmpty() || !digits.all { it in allowed }) return false
+        return digits.trimStart('0').ifEmpty { "0" } == answer.toString(base.radix)
+    }
+
+    private const val DIGITS = "0123456789abcdef"
 }
