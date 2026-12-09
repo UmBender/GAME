@@ -1,11 +1,11 @@
 package dev.game.app.ui.games.hiddencode
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
@@ -19,14 +19,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import dev.game.app.R
 import dev.game.app.ui.match.PlayableGame
@@ -55,8 +50,10 @@ fun HiddenCodeScreen(
     onGuess: (HiddenCodeGuess) -> Unit,
 ) {
     val rules = state.rules
+    val palette = symbolPalette()
     var entry by remember { mutableStateOf(emptyList<Int>()) }
 
+    // Scrolls only on screens shorter than a small phone.
     Column(
         modifier = Modifier.verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -66,9 +63,9 @@ fun HiddenCodeScreen(
             text = stringResource(R.string.hidden_code_left, state.guessesLeft),
             style = MaterialTheme.typography.bodyLarge,
         )
-        LastGuessPanel(state.last)
-        Text(text = entryText(entry, rules.length), style = codeStyle())
-        Keypad(alphabet = rules.alphabet, enabled = entry.size < rules.length) { entry = entry + it }
+        LastGuessPanel(state.last, palette)
+        Text(text = entryText(entry, rules.length, palette), style = codeStyle())
+        Keypad(palette.take(rules.alphabet), enabled = entry.size < rules.length) { entry = entry + it }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             OutlinedButton(onClick = { entry = entry.dropLast(1) }, enabled = entry.isNotEmpty()) {
                 Text(stringResource(R.string.hidden_code_erase))
@@ -90,14 +87,17 @@ fun HiddenCodeScreen(
 private fun rulesText(rules: CodeRules): String =
     stringResource(
         R.string.hidden_code_rules,
-        rules.length,
-        rules.alphabet,
+        pluralStringResource(R.plurals.hidden_code_places, rules.length, rules.length),
+        pluralStringResource(R.plurals.hidden_code_symbols, rules.alphabet, rules.alphabet),
         stringResource(if (rules.repeats) R.string.hidden_code_repeats else R.string.hidden_code_no_repeats),
     )
 
 /** The last guess and its feedback, or a note that there is none yet; never older guesses. */
 @Composable
-private fun LastGuessPanel(last: LastGuess?) {
+private fun LastGuessPanel(
+    last: LastGuess?,
+    palette: List<Color>,
+) {
     if (last == null) {
         Text(stringResource(R.string.hidden_code_none))
         return
@@ -108,29 +108,32 @@ private fun LastGuessPanel(last: LastGuess?) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(text = stringResource(R.string.hidden_code_last), style = MaterialTheme.typography.labelLarge)
-            Text(text = coloredCode(last.symbols), style = codeStyle())
+            Text(text = coloredCode(last.symbols, palette), style = codeStyle())
         }
         Text(stringResource(R.string.hidden_code_feedback, last.feedback.exact, last.feedback.misplaced))
     }
 }
 
-/** One colored key per symbol, five per row. */
+/** One key per color of [keys] (symbol `i` has `keys[i]`), five per row. */
 @Composable
 private fun Keypad(
-    alphabet: Int,
+    keys: List<Color>,
     enabled: Boolean,
     onSymbol: (Int) -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(KEY_GAP.dp)) {
-        (0 until alphabet).chunked(KEYS_PER_ROW).forEach { row ->
+        keys.indices.chunked(KEYS_PER_ROW).forEach { row ->
             Row(horizontalArrangement = Arrangement.spacedBy(KEY_GAP.dp)) {
                 row.forEach { symbol ->
-                    val color = symbolColor(symbol)
                     Button(
                         onClick = { onSymbol(symbol) },
                         enabled = enabled,
                         modifier = Modifier.size(KEY_SIZE.dp),
-                        colors = ButtonDefaults.buttonColors(containerColor = color, contentColor = onColor(color)),
+                        colors =
+                            ButtonDefaults.buttonColors(
+                                containerColor = keys[symbol],
+                                contentColor = onColor(keys[symbol]),
+                            ),
                         contentPadding = ButtonDefaults.TextButtonContentPadding,
                     ) {
                         Text(text = symbolLabel(symbol), fontWeight = FontWeight.Bold)
@@ -141,63 +144,6 @@ private fun Keypad(
     }
 }
 
-@Composable
-private fun codeStyle() = MaterialTheme.typography.titleLarge.copy(fontFamily = FontFamily.Monospace)
-
-/** The code being typed: its symbols, then `_` for each empty place, as in "1 2 _". */
-private fun entryText(
-    entry: List<Int>,
-    length: Int,
-): AnnotatedString =
-    buildAnnotatedString {
-        (0 until length).forEach { index ->
-            if (index > 0) append(' ')
-            val symbol = entry.getOrNull(index)
-            if (symbol == null) append('_') else appendSymbol(symbol)
-        }
-    }
-
-/** A code as colored digits separated by spaces, as in "3 1 4". */
-private fun coloredCode(symbols: List<Int>): AnnotatedString =
-    buildAnnotatedString {
-        symbols.forEachIndexed { index, symbol ->
-            if (index > 0) append(' ')
-            appendSymbol(symbol)
-        }
-    }
-
-private fun AnnotatedString.Builder.appendSymbol(symbol: Int) {
-    val color = symbolColor(symbol)
-    withStyle(SpanStyle(color = onColor(color), background = color)) { append(symbolLabel(symbol)) }
-}
-
-/** A code as plain digits separated by spaces, as in "3 1 4". */
-internal fun codeText(symbols: List<Int>): String = symbols.joinToString(" ", transform = ::symbolLabel)
-
-/** Symbol `s` shows as the digit `(s + 1) % 10`: 1 to 9, then 0, as on a phone keypad. */
-internal fun symbolLabel(symbol: Int): String = "${(symbol + 1) % DIGITS}"
-
-private fun symbolColor(symbol: Int): Color = SYMBOL_COLORS[symbol]
-
-private fun onColor(background: Color): Color = if (background.luminance() > LIGHT) Color.Black else Color.White
-
-private const val DIGITS = 10
 private const val KEYS_PER_ROW = 5
 private const val KEY_SIZE = 48
 private const val KEY_GAP = 6
-private const val LIGHT = 0.4f
-
-/** One color per symbol, so the keys and the codes read at a glance. */
-private val SYMBOL_COLORS =
-    listOf(
-        Color(0xFFE53935),
-        Color(0xFFFB8C00),
-        Color(0xFFFDD835),
-        Color(0xFF43A047),
-        Color(0xFF00ACC1),
-        Color(0xFF1E88E5),
-        Color(0xFF8E24AA),
-        Color(0xFFD81B60),
-        Color(0xFF6D4C41),
-        Color(0xFF546E7A),
-    )

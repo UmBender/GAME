@@ -22,8 +22,11 @@ import dev.game.core.game.MatchResult
 
 /**
  * The outcome of a finished match, with buttons to play again or go back
- * home. [reveal] is what the game shows about the match (ADR-T10-1).
+ * home. [reveal] is what the game shows about the match (ADR-T10-1). The
+ * parameter list is long on purpose: a screen takes its content and
+ * callbacks as parameters, the Compose way.
  */
+@Suppress("LongParameterList")
 @Composable
 fun ResultScreen(
     record: MatchRecord,
