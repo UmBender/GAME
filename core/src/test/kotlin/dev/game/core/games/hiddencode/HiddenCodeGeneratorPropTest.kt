@@ -25,7 +25,7 @@ class HiddenCodeGeneratorPropTest {
 
                 params.rules shouldBe rules
                 params.secret shouldHaveSize rules.length
-                params.secret.forEach { it shouldBeInRange 0 until rules.alphabet }
+                params.secret.forEach { it shouldBeInRange (0 until rules.alphabet) }
                 params.initialState shouldBe HiddenCodeState(params.secret, rules)
                 params.initialState.guessesLeft shouldBe HiddenCodeGame.MAX_GUESSES
                 game.outcome(params.initialState) shouldBe Outcome.Playing
