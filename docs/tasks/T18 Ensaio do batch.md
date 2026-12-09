@@ -1,7 +1,7 @@
 ---
 id: T18
 title: Ensaio do batch
-status: in-progress
+status: review
 wave: 0
 branch: task/T18-batch-rehearsal
 depends_on: ["[[T01 Fundação do projeto Android]]", "[[T16 Batch de tasks sem acompanhamento]]"]
@@ -85,7 +85,7 @@ propriedade.
 - [ ] quality — `chore(T18): pass check` — sem commit: `check` e
   `koverVerify` verdes sem nenhuma mudança a fazer (o `TODO()` saiu no
   passo de comportamento).
-- [ ] docs — `docs(T18): record clock text log`
+- [x] docs — `docs(T18): record clock text log`
 
 ## Log
 
@@ -120,3 +120,9 @@ propriedade.
 - 2026-12-09 — Manual checks: nenhum (sem tela). Instrumentado:
   `connectedDebugAndroidTest` **PENDENTE** (esta task não tem testes
   instrumentados; não foi rodado no batch, por regra).
+- 2026-12-09 — Decisão do dono: opção (a). A T20 foi corrigida na
+  branch `fix/batch-test-root-env` e integrada na `main` (e6d5f36); a
+  `main` entrou nesta branch por merge. Gates com `BATCH_ROOT` definido
+  (como dentro do batch): `./gradlew check koverVerify` BUILD SUCCESSFUL;
+  `batchToolTest --rerun` com 83 testes OK, sem escrita no `.batch/` real.
+  Status `review`. Passo de qualidade sem commit (nada a mudar).
