@@ -97,7 +97,7 @@ class MatchScreenTest {
     fun `game content reads the match clock`() {
         val matchClock = FakeClock(startMillis = 1_234L)
         val playable =
-            PlayableGame(FakeGame()) { _, _ ->
+            PlayableGame(FakeGame(), icon = FAKE_ICON) { _, _ ->
                 Text("Relógio ${LocalMatchClock.current.nowMillis()}")
             }
 

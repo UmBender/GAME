@@ -24,12 +24,16 @@ import dev.game.core.game.GameInfo
 import dev.game.core.game.GameRegistry
 import dev.game.core.progress.GameProgress
 
-/** Home screen: the app title and the games of [registry], grouped by category. */
+/**
+ * Home screen: the app title and the games of [registry], grouped by
+ * category, each with the icon [iconOf] gives for its id (ADR-T21-1).
+ */
 @Composable
 fun HomeScreen(
     registry: GameRegistry,
     modifier: Modifier = Modifier,
     progressOf: (gameId: String) -> GameProgress = { GameProgress() },
+    iconOf: (gameId: String) -> Int? = { null },
     onGameClick: (GameInfo) -> Unit = {},
 ) {
     val groups = registry.byCategory()

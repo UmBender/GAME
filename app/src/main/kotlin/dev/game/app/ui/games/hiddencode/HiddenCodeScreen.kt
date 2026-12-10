@@ -36,6 +36,7 @@ import dev.game.core.games.hiddencode.LastGuess
 val hiddenCodePlayable: PlayableGame<HiddenCodeParams, HiddenCodeState, HiddenCodeGuess> =
     PlayableGame(
         HiddenCodeGame(),
+        icon = R.drawable.ic_game_hidden_code,
         reveal = { params -> stringResource(R.string.hidden_code_reveal, codeText(params.secret)) },
     ) { state, onAction -> HiddenCodeScreen(state, onAction) }
 

@@ -1,5 +1,6 @@
 package dev.game.app.ui.result
 
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -22,7 +23,8 @@ import dev.game.core.game.MatchResult
 
 /**
  * The outcome of a finished match, with buttons to play again or go back
- * home. [reveal] is what the game shows about the match (ADR-T10-1). The
+ * home. [reveal] is what the game shows about the match (ADR-T10-1);
+ * [gameIcon] sits beside [gameName] (ADR-T21-1). The
  * parameter list is long on purpose: a screen takes its content and
  * callbacks as parameters, the Compose way.
  */
@@ -33,6 +35,7 @@ fun ResultScreen(
     gameName: String,
     levelChange: LevelChange? = null,
     reveal: String? = null,
+    @DrawableRes gameIcon: Int? = null,
     onAgain: () -> Unit,
     onBack: () -> Unit,
 ) {

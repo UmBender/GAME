@@ -30,7 +30,7 @@ import dev.game.core.games.chimp.ChimpTap
 
 /** The chimp test and its screen. */
 val chimpPlayable: PlayableGame<ChimpParams, ChimpState, ChimpTap> =
-    PlayableGame(ChimpGame()) { state, onAction -> ChimpScreen(state, onAction) }
+    PlayableGame(ChimpGame(), icon = R.drawable.ic_game_chimp_test) { state, onAction -> ChimpScreen(state, onAction) }
 
 /**
  * The board of numbers while memorizing; after the 1, the numbers not yet

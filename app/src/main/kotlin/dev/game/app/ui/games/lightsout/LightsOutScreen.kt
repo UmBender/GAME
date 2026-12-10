@@ -29,7 +29,7 @@ import dev.game.core.games.lightsout.LightsOutState
 
 /** Lights out and its screen. */
 val lightsOutPlayable: PlayableGame<LightsOutParams, LightsOutState, LightsOutAction> =
-    PlayableGame(LightsOutGame()) { state, onAction -> LightsOutScreen(state, onAction) }
+    PlayableGame(LightsOutGame(), icon = R.drawable.ic_game_lights_out) { state, onAction -> LightsOutScreen(state, onAction) }
 
 /**
  * The tap counter against the par and the give-up button above the board
