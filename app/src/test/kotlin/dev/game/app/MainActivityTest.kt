@@ -110,4 +110,11 @@ class MainActivityTest {
     fun `legacy options of an unknown game are empty`() {
         assertEquals(emptyMap<String, Int>(), legacyOptionsOf("gone", level = 1))
     }
+
+    @Test
+    fun `main activity lists bridges under logic`() {
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Pontes"))
+
+        compose.onNodeWithText("Pontes").assertIsDisplayed()
+    }
 }
