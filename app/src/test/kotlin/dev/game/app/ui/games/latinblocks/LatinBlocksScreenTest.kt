@@ -1,6 +1,7 @@
 package dev.game.app.ui.games.latinblocks
 
 import androidx.activity.ComponentActivity
+import androidx.compose.material3.Text
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
@@ -90,6 +91,14 @@ class LatinBlocksScreenTest {
 
         hasState(empty, "Valor $digit, repetido")
         hasState(given, "Valor $digit, dada, repetido")
+    }
+
+    @Test
+    fun `reveal shows the solution`() {
+        compose.setContent { Text(latinBlocksPlayable.reveal(params).orEmpty()) }
+
+        val rows = params.solution.toRows().joinToString("\n") { it.joinToString(" ") }
+        compose.onNodeWithText("Gabarito:\n$rows").assertIsDisplayed()
     }
 
     private companion object {
