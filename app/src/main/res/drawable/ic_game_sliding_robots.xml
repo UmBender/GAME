@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Game icon (ADR-T21-1): a simple robot, an arrow showing it slides, and the wall that stops it. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:fillColor="#FF556B2F"
+        android:pathData="M10,0h28a10,10 0,0 1,10 10v28a10,10 0,0 1,-10 10h-28a10,10 0,0 1,-10 -10v-28a10,10 0,0 1,10 -10z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M6,19h16v15h-16zM9,23h3v3h-3zM16,23h3v3h-3zM10,29h8v2h-8zM9,35h3v4h-3zM16,35h3v4h-3zM13,13h2v6h-2z" />
+    <path
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M26,27h9M31,22l5,5l-5,5" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M39,9h4v30h-4z" />
+</vector>

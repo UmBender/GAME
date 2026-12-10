@@ -15,6 +15,7 @@ import dev.game.app.ui.games.lightsout.lightsOutPlayable
 import dev.game.app.ui.games.nback.nBackPlayable
 import dev.game.app.ui.games.nim.nimPlayable
 import dev.game.app.ui.games.pattern.visualPatternPlayable
+import dev.game.app.ui.games.robots.robotsPlayable
 import dev.game.app.ui.games.sliding.slidingPlayable
 import dev.game.app.ui.games.sums.sumsPlayable
 import dev.game.app.ui.match.PlayableGame
@@ -35,6 +36,7 @@ val installedGames: List<PlayableGame<*, *, *>> =
         sumsPlayable,
         visualPatternPlayable,
         nBackPlayable,
+        robotsPlayable,
     )
 
 /**
