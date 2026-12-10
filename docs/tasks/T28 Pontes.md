@@ -1,11 +1,11 @@
 ---
 id: T28
 title: Pontes
-status: todo
+status: in-progress
 wave: 4
 branch: task/T28-bridges
 depends_on: ["[[T22 Opções de partida]]"]
-adrs: []
+adrs: ["[[ADR-T22-1 Match options beside the level]]", "[[ADR-T21-1 Every game has its own icon]]", "[[ADR-T11-1 Giving up is a game action that loses]]"]
 feature:
 tutorial:
 tags: [task, game, logic]
@@ -59,6 +59,50 @@ duplas). Uma ponte que cruzaria outra é recusada. Ilha com o grau certo
 fica esmaecida, e ilha com grau a mais fica destacada. Vence quando tudo
 está válido. "Desistir" é `Lost` e mostra o gabarito.
 
+### Escolhas fechadas no spec (UNATTENDED CHOICE)
+
+- **Alvo de ilhas** = `side² × % / 100` (arredonda para baixo); o gerador
+  entrega entre `ceil(80 % do alvo)` e o alvo.
+- **Encostada** = vizinha na horizontal ou vertical; diagonal é permitida.
+- **Arestas extras** = `%` das arestas da árvore (`ilhas − 1`), arredondado
+  ao mais próximo (meio para cima), limitado aos pares disponíveis.
+- **Dupla** por sorteio de 1 em 2, quando o nível permite.
+- **Jogada recusada** (par não alinhado, ilha no meio ou cruzamento):
+  `apply` devolve o mesmo estado, sem contar toque.
+- **Seleção** é estado da tela: tocar a ilha selecionada desfaz a seleção;
+  tocar uma ilha que não pode ser ligada a ela passa a seleção para a nova.
+- **Gabarito** é texto (o `reveal` só dá texto): `linha.coluna` das duas
+  pontas, `-` simples e `=` dupla, separados por `, `, ordenados pela
+  primeira ponta e depois pela segunda (por linha, depois coluna).
+
+### Contrato
+
+`core/.../games/bridges`:
+
+- `Bridges.kt`: `Link(a: Cell, b: Cell)` (`a` antes de `b` por linha e
+  coluna; `Link.of(x, y)` ordena); `BridgesAction.Connect(first, second)` e
+  `.GiveUp`; `BridgesLevel(side, islandPercent, doubles, extraPercent)`;
+  `BridgesState(side, islands: Map<Cell, Int>, doubles, bridges:
+  Map<Link, Int> = emptyMap(), taps = 0, gaveUp = false)` (par sem ponte não
+  tem entrada); `BridgesParams(level, seed, side, islands, solution:
+  Map<Link, Int>)`.
+- `BridgesRules.kt` (`object`): `canConnect(islands: Set<Cell>, a, b)`,
+  `crosses(x: Link, y: Link)`, `canBridge(islands: Set<Cell>, bridges:
+  Map<Link, Int>, link)` (alinhado e sem cruzar; par que já tem ponte
+  sempre pode), `cycle(bridges, link, doubles): Map<Link, Int>`,
+  `degree(bridges, island): Int`, `solves(islands: Map<Cell, Int>,
+  bridges): Boolean`.
+- `BridgesGame.kt`: `BridgesGame : Game<BridgesParams, BridgesState,
+  BridgesAction>`; `levelFor(level)` e `islandTarget(level, side)` no
+  companion.
+
+`app/.../ui/games/bridges/BridgesScreen.kt`: `bridgesPlayable` e
+`BridgesScreen(state, onAction)` sobre o `GridBoard` (`side × side`).
+`stateDescription` das casas: ilha `Ilha N, M pontes`, `Ilha N, completa`
+ou `Ilha N, M pontes, a mais`; casa atravessada `Ponte simples` ou
+`Ponte dupla`. A ilha selecionada tem `selected = true`. Contador
+`Toques: N` e botão `Desistir`.
+
 - **AC-1** — Gerador: lado da opção; ilhas dentro da faixa do nível, sem
   ilhas encostadas; o gabarito é planar, conexo e bate todos os números;
   sem duplas no nível 1; mesma seed e opções → mesmo tabuleiro. Nível fora
@@ -67,12 +111,14 @@ está válido. "Desistir" é `Lost` e mostra o gabarito.
   `BridgesGeneratorPropTest > answer is connected planar and meets every island for any seed level and side`,
   `BridgesGeneratorPropTest > islands fit the level for any seed level and side`,
   `BridgesGeneratorPropTest > same seed yields same puzzle for any seed level and side`,
-  `BridgesGameTest > generate rejects a level outside the game`.
+  `BridgesGameTest > generate rejects a level outside the game`,
+  `BridgesGameTest > side is a visible option following the level`.
 - **AC-2** — Regras de ponte: tabela (par alinhado aceito; par com ilha no
   meio recusado; ponte que cruza outra recusada; ciclo 0 → 1 → 2 → 0).
   *Testes:* `BridgesRulesTest > aligned pair without island between can be bridged`,
   `BridgesRulesTest > crossing bridge is refused`,
-  `BridgesRulesTest > tapping a pair cycles the bridge count`.
+  `BridgesRulesTest > tapping a pair cycles the bridge count`,
+  `BridgesGameTest > refused connection changes nothing`.
 - **AC-3** — Verificador: aceita o gabarito e outra solução válida
   (construída à mão com um ciclo); rejeita grau errado, desconexo (duas
   ilhas "2" ligadas por ponte dupla, isoladas do resto) e mais de 2 pontes.
@@ -88,7 +134,10 @@ está válido. "Desistir" é `Lost` e mostra o gabarito.
 - **AC-6** — Tela: ilhas como círculos numerados, pontes como uma ou duas
   linhas, ilha selecionada destacada, estados de grau certo e a mais.
   *Testes:* `BridgesScreenTest > tapping two islands draws a bridge`,
-  `BridgesScreenTest > completing the puzzle wins`.
+  `BridgesScreenTest > completing the puzzle wins`,
+  `BridgesScreenTest > island states follow its degree`,
+  `BridgesScreenTest > selection is highlighted and can be undone`,
+  `BridgesScreenTest > giving up loses and the reveal lists a solution`.
 - **AC-7** — Ícone `ic_game_bridges.xml`
   ([[ADR-T21-1 Every game has its own icon]]): verde-petróleo `#004D40`,
   três círculos ligados por uma ponte simples e uma dupla. Cor e desenho
