@@ -1,7 +1,7 @@
 ---
 id: T27
 title: Trincas
-status: in-progress
+status: review
 wave: 4
 branch: task/T27-trios
 depends_on: ["[[T22 Opções de partida]]"]
@@ -127,7 +127,9 @@ onAction)`, `cardDescription(card)` (ex.: "2 quadrados azuis listrados",
   (sem imagens), seleção visível, contador de tempo e "Trincas: 3 / 4";
   cada carta descreve seus atributos ao leitor de tela.
   *Testes:* `TriosScreenTest > picking a trio replaces it`,
-  `TriosScreenTest > card describes its attributes`.
+  `TriosScreenTest > card describes its attributes`,
+  `TriosCardDrawingTest > card draws its color and filling`,
+  `TriosCardDrawingTest > giving up button sends give up`.
 - **AC-7** — Ícone `ic_game_trios.xml`
   ([[ADR-T21-1 Every game has its own icon]]): mostarda-escuro `#7A5C00`,
   três cartas lado a lado com um, dois e três losangos. Cor e desenho
@@ -156,10 +158,25 @@ onAction)`, `cardDescription(card)` (ex.: "2 quadrados azuis listrados",
 - [x] spec — `docs(T27): specify trios acceptance criteria`
 - [x] tests — `test(T27): add failing tests for trios`
 - [x] models — `feat(T27): add trios types`
-- [ ] behaviour — `feat(T27): implement trios`
-- [ ] quality — `chore(T27): pass check`
-- [ ] docs — `docs(T27): record trios log`
+- [x] behaviour — `feat(T27): implement trios`
+- [x] quality — `chore(T27): pass check`
+- [x] docs — `docs(T27): record trios log`
 
 ## Log
 
 - 2026-12-10 — Aceita pelo dono em [[Segunda leva de jogos]] (N14).
+- 2026-12-10 — Implementada. `./gradlew check` e `koverVerify` verdes
+  (app 97,5%, limiar 97 mantido; core 100%).
+- 2026-12-10 — Passo 6: `TriosCardDrawingTest` foi adicionado porque o
+  desenho das cartas não rodava nos testes (a cobertura do app cairia para
+  94,8%). Ele mostrou que listras com metade da espessura do contorno
+  sumiam em tela de baixa densidade; ficaram com a mesma espessura (ajuste
+  da própria task, coberto por esse teste). O auxiliar `positions` de
+  `TriosGameTest` foi reescrito sem laços aninhados (detekt), com as
+  mesmas asserções.
+- 2026-12-10 — PENDENTE: testes instrumentados, sem aparelho no batch.
+  Rodar com o celular plugado: `./gradlew connectedDebugAndroidTest`.
+- 2026-12-10 — *Manual checks* (no celular, com o app instalado): as
+  cartas e a diferença entre listrado, contorno e cheio são legíveis;
+  azul, laranja e preto se distinguem; a seleção é visível; o ícone
+  aparece na Home.
