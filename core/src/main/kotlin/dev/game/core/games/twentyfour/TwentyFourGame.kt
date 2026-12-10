@@ -98,7 +98,7 @@ class TwentyFourGame : Game<TwentyFourParams, TwentyFourState, TwentyFourAction>
                     GameOption(
                         id = ROUNDS,
                         label = "Rodadas",
-                        values = listOf(DEFAULT_ROUNDS, 10, 15),
+                        values = listOf(DEFAULT_ROUNDS, MEDIUM_ROUNDS, LONG_ROUNDS),
                         exposed = true,
                         fromLevel = { DEFAULT_ROUNDS },
                     ),
@@ -173,9 +173,15 @@ class TwentyFourGame : Game<TwentyFourParams, TwentyFourState, TwentyFourAction>
     ): TwentyFourState {
         val cards = combine(state.cards, action.combination) ?: return state
         val next = state.copy(cards = cards, history = state.history + listOf(state.cards))
-        if (cards != listOf(TwentyFourSolver.TARGET)) return next
-        val solvedMillis = state.solvedMillis + action.atMillis - state.shownAtMillis
-        return nextRound(next.copy(solved = state.solved + 1, solvedMillis = solvedMillis), action.atMillis)
+        return if (cards == listOf(TwentyFourSolver.TARGET)) solvedRound(next, action.atMillis) else next
+    }
+
+    private fun solvedRound(
+        state: TwentyFourState,
+        atMillis: Long,
+    ): TwentyFourState {
+        val solvedMillis = state.solvedMillis + atMillis - state.shownAtMillis
+        return nextRound(state.copy(solved = state.solved + 1, solvedMillis = solvedMillis), atMillis)
     }
 
     /** Deals the round [state] now counts; after the last one the cards stay. */
@@ -193,6 +199,8 @@ class TwentyFourGame : Game<TwentyFourParams, TwentyFourState, TwentyFourAction>
         const val ROUNDS = "rounds"
 
         private const val DEFAULT_ROUNDS = 5
+        private const val MEDIUM_ROUNDS = 10
+        private const val LONG_ROUNDS = 15
         private const val CARDS = 4
         private const val MAX_DRAWS = 10_000
 
@@ -223,12 +231,10 @@ class TwentyFourGame : Game<TwentyFourParams, TwentyFourState, TwentyFourAction>
         ): List<Int> {
             val rules = levelFor(level)
             val rng = Rng(roundSeed(seed, round))
-            repeat(MAX_DRAWS) {
-                val numbers = List(CARDS) { rng.nextInt(1, rules.maxNumber) }
-                // The order of the cards does not change what can be made of them.
-                if (verdicts.getOrPut(numbers.sorted() to rules.rule) { obeys(numbers, rules.rule) }) return numbers
-            }
-            error("no round in $MAX_DRAWS draws for level $level, seed $seed, round $round")
+            val draws = generateSequence { List(CARDS) { rng.nextInt(1, rules.maxNumber) } }.take(MAX_DRAWS)
+            // The order of the cards does not change what can be made of them.
+            val numbers = draws.firstOrNull { verdicts.getOrPut(it.sorted() to rules.rule) { obeys(it, rules.rule) } }
+            return checkNotNull(numbers) { "no round for level $level, seed $seed, round $round" }
         }
 
         /** The value number [round] (from 0) of the stream of [seed]. */

@@ -2,8 +2,10 @@ package dev.game.core.games.twentyfour
 
 /** Brute force over every order and operation of a round. */
 object TwentyFourSolver {
+    private const val TARGET_VALUE = 24L
+
     /** What the last card must be. */
-    val TARGET = Fraction(24, 1)
+    val TARGET = Fraction.of(TARGET_VALUE)
 
     /**
      * Moves that leave a single 24 from [numbers] using only [operators],
