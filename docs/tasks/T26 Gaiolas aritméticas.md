@@ -1,7 +1,7 @@
 ---
 id: T26
 title: Gaiolas aritméticas
-status: in-progress
+status: review
 wave: 4
 branch: task/T26-cages
 depends_on: ["[[T22 Opções de partida]]", "[[T25 Quadrado latino com blocos]]"]
@@ -140,12 +140,12 @@ gaiola de uma casa, só o número. O resultado mostra o gabarito.
 
 ## Subtasks (one commit each)
 
-- [ ] spec — `docs(T26): specify cages acceptance criteria`
-- [ ] tests — `test(T26): add failing tests for cages`
-- [ ] models — `feat(T26): add cages types`
-- [ ] behaviour — `feat(T26): implement cages`
-- [ ] quality — `chore(T26): pass check`
-- [ ] docs — `docs(T26): record cages log`
+- [x] spec — `docs(T26): specify cages acceptance criteria`
+- [x] tests — `test(T26): add failing tests for cages`
+- [x] models — `feat(T26): add cages types`
+- [x] behaviour — `feat(T26): implement cages`
+- [x] quality — `chore(T26): pass check`
+- [x] docs — `docs(T26): record cages log`
 
 ## Log
 
@@ -156,3 +156,26 @@ gaiola de uma casa, só o número. O resultado mostra o gabarito.
   resultado, como o quadrado latino (T25).
 - 2026-12-10 — Branch `task/T26-cages` parte de `task/T25-latin-blocks`
   (T25 em revisão), não de `main`.
+- 2026-12-10 — Comportamento: o corte em gaiolas (`CagePartition`) começa
+  sempre pela casa livre com menos vizinhas livres, junta casas isoladas a
+  uma gaiola vizinha com espaço e sorteia de novo enquanto sobrar mais de
+  10 % de casas em gaiolas de uma casa. Medido em 300 seeds por nível e
+  tamanho: poucos milissegundos no pior caso.
+- 2026-12-10 — Na tela, casa repetida e casa de gaiola errada usam fundos
+  diferentes (`errorContainer` e `tertiaryContainer`); a repetição tem
+  prioridade.
+- 2026-12-10 — Desvio: não há arquivo `GameRegistry`; o registro é só
+  `installedGames` em `MainActivity.kt`.
+- 2026-12-10 — Testes novos no passo de qualidade, para manter a cobertura:
+  `CageCheckerTest > cage anchor is its first cell in reading order`,
+  `CagesScreenTest > noted cell lists its pencil marks` e
+  `CagesScreenTest > notes toggle and erase act on the selected cell`.
+- 2026-12-10 — `./gradlew check koverVerify` verde; `app` em 97,2 % (limiar
+  97 mantido), `core` em 100 %. `:core:test -Pfuzz` verde nos testes de
+  `cages`.
+- 2026-12-10 — PENDENTE: testes instrumentados
+  (`./gradlew connectedDebugAndroidTest`, com o aparelho plugado).
+- 2026-12-10 — Verificações manuais (*Manual checks*): no celular, num
+  tabuleiro 7 × 7, conferir se o rótulo não cobre o dígito nem as notas, se
+  as bordas grossas separam bem as gaiolas, se os destaques de erro se
+  distinguem e como ficou o ícone.
