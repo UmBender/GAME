@@ -89,6 +89,14 @@ class MainActivityTest {
     }
 
     @Test
+    fun `main activity lists hidden pairs under memory`() {
+        compose.onNodeWithText("Memória").assertIsDisplayed()
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Pares ocultos"))
+
+        compose.onNodeWithText("Pares ocultos").assertIsDisplayed()
+    }
+
+    @Test
     fun `main activity lists chimp test under memory`() {
         compose.onNodeWithText("Memória").assertIsDisplayed()
         compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Teste do chimpanzé"))
