@@ -42,6 +42,13 @@ em duas direções). Catálogo lógico-matemático, categoria A (L2 em
   nas bordas e soma atual ao lado de cada alvo.
   *Testes:* `SumsScreenTest > toggling updates row and column sums`.
 
+- **AC-6** — Ícone `ic_game_sums.xml`
+  ([[ADR-T21-1 Every game has its own icon]]): vermelho `#C62828`, grade 3
+  × 3 de números com um alvo na ponta de uma linha e de uma coluna (sinal
+  de soma). Cor e desenho podem mudar no spec, desde que não repitam os de
+  outro jogo e o branco tenha contraste de 4,5 : 1.
+  *Testes:* `GameIconsTest` (o jogo entra em `installedGames`).
+
 ## Out of scope
 
 - Modo contra o relógio; travar células (marca de "certeza").
@@ -50,6 +57,7 @@ em duas direções). Catálogo lógico-matemático, categoria A (L2 em
 
 - `core/src/main/kotlin/**/games/sums/**` e testes
 - `app/src/main/kotlin/**/ui/games/sums/**` e testes
+- `app/src/main/res/drawable/ic_game_sums.xml`
 - registro do jogo em `GameRegistry` e no mapa de telas
 
 ## Subtasks (one commit each)
@@ -65,3 +73,5 @@ em duas direções). Catálogo lógico-matemático, categoria A (L2 em
 
 - 2026-12-08 — Proposta em [[Primeira leva de jogos]].
 - 2026-12-09 — T03 e T05 `done`: dependências cumpridas, status `ready`.
+- 2026-12-09 — T21: o ícone do jogo entrou no spec como AC-6 (regra do
+  [[ADR-T21-1 Every game has its own icon]]).

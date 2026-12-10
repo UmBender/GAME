@@ -40,6 +40,13 @@ categoria 2 (M5 em [[Primeira leva de jogos]]).
   *Testes:* `VisualPatternScreenTest > toggled cells are confirmed`,
   `VisualPatternScreenTest > board locked while pattern shows`.
 
+- **AC-5** — Ícone `ic_game_pattern.xml`
+  ([[ADR-T21-1 Every game has its own icon]]): rosa `#AD1457`, grade 4 × 4
+  com algumas células pintadas e um olho. Cor e desenho podem mudar no
+  spec, desde que não repitam os de outro jogo e o branco tenha contraste
+  de 4,5 : 1.
+  *Testes:* `GameIconsTest` (o jogo entra em `installedGames`).
+
 ## Out of scope
 
 - Grades não quadradas.
@@ -48,6 +55,7 @@ categoria 2 (M5 em [[Primeira leva de jogos]]).
 
 - `core/src/main/kotlin/**/games/pattern/**` e testes
 - `app/src/main/kotlin/**/ui/games/pattern/**` e testes
+- `app/src/main/res/drawable/ic_game_pattern.xml`
 - registro do jogo em `GameRegistry` e no mapa de telas
 
 ## Subtasks (one commit each)
@@ -63,3 +71,5 @@ categoria 2 (M5 em [[Primeira leva de jogos]]).
 
 - 2026-12-08 — Proposta em [[Primeira leva de jogos]].
 - 2026-12-09 — T03, T04 e T05 `done`: dependências cumpridas, status `ready`.
+- 2026-12-09 — T21: o ícone do jogo entrou no spec como AC-5 (regra do
+  [[ADR-T21-1 Every game has its own icon]]).
