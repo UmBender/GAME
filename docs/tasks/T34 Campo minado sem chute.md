@@ -1,11 +1,11 @@
 ---
 id: T34
 title: Campo minado sem chute
-status: todo
+status: in-progress
 wave: 4
 branch: task/T34-minesweeper
 depends_on: ["[[T22 Opções de partida]]"]
-adrs: []
+adrs: ["[[ADR-T34-1 Generators prove a win needs no luck]]"]
 feature:
 tutorial:
 tags: [task, game, logic]
@@ -161,3 +161,6 @@ o campo. Vence quando todas as casas seguras estão abertas. "Desistir" é
 - 2026-12-10 — Aceita pelo dono em [[Segunda leva de jogos]] (N9, com a
   I2). Dono: sem chute, nunca; o tamanho só alonga a sessão, então é
   opção e não nível.
+- 2026-12-10 — Spec (batch): ADR-T34-1 escrito como `accepted` conforme o
+  plano do dono (decisão já tomada na nota). Branch a partir de
+  `task/T22-match-options`.
