@@ -1,5 +1,6 @@
 package dev.game.core.games.bridges
 
+import dev.game.core.Rng
 import dev.game.core.game.Category
 import dev.game.core.game.Game
 import dev.game.core.game.GameInfo
@@ -32,22 +33,64 @@ class BridgesGame : Game<BridgesParams, BridgesState, BridgesAction> {
     override fun generate(
         level: Int,
         seed: Long,
-    ): BridgesParams = TODO()
+    ): BridgesParams = generate(level, seed, emptyMap())
 
+    /** Grows a board of the option's side (or the level's) with [seed]. */
     override fun generate(
         level: Int,
         seed: Long,
         options: Map<String, Int>,
-    ): BridgesParams = TODO()
+    ): BridgesParams {
+        val rules = levelFor(level)
+        val side = options["side"] ?: rules.side
+        val solution = BridgesGenerator(Rng(seed), rules, side).solution(islandTarget(level, side))
+        val islands =
+            solution.keys
+                .flatMap { listOf(it.a, it.b) }
+                .distinct()
+                .associateWith { BridgesRules.degree(solution, it) }
+        return BridgesParams(level, seed, side, islands, solution)
+    }
 
+    /** A connection the rules refuse leaves the state as it was, without a tap. */
     override fun apply(
         state: BridgesState,
         action: BridgesAction,
-    ): BridgesState = TODO()
+    ): BridgesState {
+        require(outcome(state) == Outcome.Playing) { "the match is over" }
+        return when (action) {
+            is BridgesAction.Connect -> connect(state, Link.of(action.first, action.second))
+            BridgesAction.GiveUp -> state.copy(gaveUp = true)
+        }
+    }
 
-    override fun outcome(state: BridgesState): Outcome = TODO()
+    private fun connect(
+        state: BridgesState,
+        link: Link,
+    ): BridgesState =
+        if (BridgesRules.canBridge(state.islands.keys, state.bridges, link)) {
+            state.copy(
+                bridges = BridgesRules.cycle(state.bridges, link, state.doubles),
+                taps = state.taps + 1,
+            )
+        } else {
+            state
+        }
 
-    override fun metrics(state: BridgesState): Map<String, Int> = TODO()
+    /** Lost once the player gave up (ADR-T11-1), won once the bridges solve the board. */
+    override fun outcome(state: BridgesState): Outcome =
+        when {
+            state.gaveUp -> Outcome.Lost
+            BridgesRules.solves(state.islands, state.bridges) -> Outcome.Won
+            else -> Outcome.Playing
+        }
+
+    override fun metrics(state: BridgesState): Map<String, Int> =
+        mapOf(
+            "Lado" to state.side,
+            "Ilhas" to state.islands.size,
+            "Toques" to state.taps,
+        )
 
     companion object {
         /** Level `n` is `LEVELS[n - 1]` (table in the T28 note). */
@@ -70,6 +113,8 @@ class BridgesGame : Game<BridgesParams, BridgesState, BridgesAction> {
         fun islandTarget(
             level: Int,
             side: Int,
-        ): Int = TODO()
+        ): Int = side * side * levelFor(level).islandPercent / PERCENT
+
+        private const val PERCENT = 100
     }
 }
