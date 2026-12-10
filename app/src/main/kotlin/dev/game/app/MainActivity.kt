@@ -8,6 +8,7 @@ import androidx.compose.material3.MaterialTheme
 import dev.game.app.storage.ProgressStore
 import dev.game.app.ui.GameApp
 import dev.game.app.ui.games.binary.binaryBlitzPlayable
+import dev.game.app.ui.games.cages.cagesPlayable
 import dev.game.app.ui.games.chimp.chimpPlayable
 import dev.game.app.ui.games.digitspan.digitSpanPlayable
 import dev.game.app.ui.games.hiddencode.hiddenCodePlayable
@@ -37,6 +38,7 @@ val installedGames: List<PlayableGame<*, *, *>> =
         visualPatternPlayable,
         nBackPlayable,
         latinBlocksPlayable,
+        cagesPlayable,
     )
 
 /**

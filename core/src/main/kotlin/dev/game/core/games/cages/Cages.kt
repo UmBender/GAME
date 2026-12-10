@@ -21,7 +21,7 @@ data class Cage(
     val target: Int,
 ) {
     /** The first cell in reading order (top row, then leftmost), which carries the label. */
-    val anchor: Cell get() = TODO()
+    val anchor: Cell get() = cells.minWith(compareBy<Cell> { it.row }.thenBy { it.col })
 }
 
 /** What the player does: write, note or erase in a cell, or give up (ADR-T11-1). */
