@@ -140,6 +140,28 @@ class CagesScreenTest {
     }
 
     @Test
+    fun `noted cell lists its pencil marks`() {
+        show(start.copy(notes = start.notes.set(Cell(1, 2), setOf(4, 1, 3, 2))))
+
+        hasState(Cell(1, 2), "Notas 1, 2, 3, 4")
+        cellNode(Cell(1, 2)).assert(hasText("1 2 3\n4"))
+    }
+
+    @Test
+    fun `notes toggle and erase act on the selected cell`() {
+        val actions = mutableListOf<CagesAction>()
+        show(start) { actions += it }
+
+        cellNode(Cell(1, 2)).performClick()
+        compose.onNodeWithText("Notas").performClick()
+        compose.onNodeWithContentDescription("Dígito 3").performClick()
+        compose.onNodeWithText("Apagar").performClick()
+        compose.waitForIdle()
+
+        assertEquals(listOf(CagesAction.Note(Cell(1, 2), 3), CagesAction.Erase(Cell(1, 2))), actions)
+    }
+
+    @Test
     fun `reveal shows the solution`() {
         val params = CagesGame().generate(level = 1, seed = 7L)
         compose.setContent { Text(cagesPlayable.reveal(params).orEmpty()) }

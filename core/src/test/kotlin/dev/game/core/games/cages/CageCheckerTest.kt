@@ -18,6 +18,13 @@ class CageCheckerTest {
     }
 
     @Test
+    fun `cage anchor is its first cell in reading order`() {
+        val cage = Cage(setOf(Cell(2, 0), Cell(1, 2), Cell(1, 1), Cell(2, 1)), CageOp.ADD, 10)
+
+        cage.anchor shouldBe Cell(1, 1)
+    }
+
+    @Test
     fun `cage accepts values reaching its target`() {
         val cases =
             listOf(
