@@ -7,7 +7,11 @@ data class ChannelScore(
     val misses: Int,
 ) {
     /** Hits over hits, false alarms and misses, in whole percent; 100 when all three are zero. */
-    val accuracy: Int get() = TODO()
+    val accuracy: Int
+        get() {
+            val total = hits + falseAlarms + misses
+            return if (total == 0) FULL_ACCURACY else hits * FULL_ACCURACY / total
+        }
 }
 
 /**
@@ -19,4 +23,11 @@ fun scoreChannel(
     values: List<Int>,
     n: Int,
     presses: Collection<Int>,
-): ChannelScore = TODO()
+): ChannelScore {
+    val targets = (n until values.size).filter { values[it] == values[it - n] }.toSet()
+    val pressed = presses.toSet()
+    val hits = pressed.count { it in targets }
+    return ChannelScore(hits = hits, falseAlarms = pressed.size - hits, misses = targets.size - hits)
+}
+
+private const val FULL_ACCURACY = 100

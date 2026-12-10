@@ -1,5 +1,6 @@
 package dev.game.core.games.nback
 
+import dev.game.core.Rng
 import dev.game.core.game.Category
 import dev.game.core.game.Game
 import dev.game.core.game.GameInfo
@@ -15,19 +16,91 @@ class NBackGame : Game<NBackParams, NBackState, NBackAction> {
     override fun generate(
         level: Int,
         seed: Long,
-    ): NBackParams = TODO()
+    ): NBackParams {
+        val rng = Rng(seed)
+        val positions = sequence(level, 0..LAST_POSITION, rng.split())
+        val digits = sequence(level, FIRST_DIGIT..LAST_DIGIT, rng.split())
+        return NBackParams(level, seed, positions.zip(digits, ::Stimulus))
+    }
 
     override fun apply(
         state: NBackState,
         action: NBackAction,
-    ): NBackState = TODO()
+    ): NBackState {
+        if (state.isOver) return state
+        val timed = state.copy(elapsedMillis = maxOf(state.elapsedMillis, action.atMillis))
+        if (action !is NBackAction.Press || timed.isOver) return timed
+        val step = stepAt(action.atMillis, state.stimuli.size)
+        return when (action.channel) {
+            NBackChannel.POSITION -> timed.copy(positionPresses = timed.positionPresses + step)
+            NBackChannel.DIGIT -> timed.copy(digitPresses = timed.digitPresses + step)
+        }
+    }
 
-    override fun outcome(state: NBackState): Outcome = TODO()
+    override fun outcome(state: NBackState): Outcome =
+        when {
+            !state.isOver -> Outcome.Playing
+            positionAccuracy(state) + digitAccuracy(state) >= 2 * NBackLadder.UP_FROM -> Outcome.Won
+            else -> Outcome.Lost
+        }
 
-    override fun metrics(state: NBackState): Map<String, Int> = TODO()
+    override fun metrics(state: NBackState): Map<String, Int> =
+        mapOf(
+            N_METRIC to state.n,
+            POSITION_METRIC to positionAccuracy(state),
+            DIGIT_METRIC to digitAccuracy(state),
+        )
+
+    private fun positionAccuracy(state: NBackState): Int =
+        scoreChannel(state.stimuli.map { it.position }, state.n, state.positionPresses).accuracy
+
+    private fun digitAccuracy(state: NBackState): Int =
+        scoreChannel(state.stimuli.map { it.digit }, state.n, state.digitPresses).accuracy
+
+    /**
+     * The values of one channel: `20 + n` of them, of which 5 to 7 of the
+     * last 20 repeat the one [n] steps back and the others differ from it.
+     */
+    private fun sequence(
+        n: Int,
+        range: IntRange,
+        rng: Rng,
+    ): List<Int> {
+        val open = MutableList(ELIGIBLE_STEPS) { n + it }
+        val count = rng.nextInt(MIN_TARGETS, MAX_TARGETS)
+        val targets = List(count) { open.removeAt(rng.nextInt(0, open.lastIndex)) }.toSet()
+        val values = mutableListOf<Int>()
+        repeat(ELIGIBLE_STEPS + n) { step ->
+            values +=
+                when {
+                    step < n -> rng.nextInt(range.first, range.last)
+                    step in targets -> values[step - n]
+                    else -> other(values[step - n], range, rng)
+                }
+        }
+        return values
+    }
+
+    /** A value of [range] other than [value]. */
+    private fun other(
+        value: Int,
+        range: IntRange,
+        rng: Rng,
+    ): Int {
+        val pick = rng.nextInt(range.first, range.last - 1)
+        return if (pick >= value) pick + 1 else pick
+    }
 
     companion object {
         private const val MAX_LEVEL = 9
+
+        /** Steps that have something N steps back to repeat. */
+        private const val ELIGIBLE_STEPS = 20
+        private const val MIN_TARGETS = 5
+        private const val MAX_TARGETS = 7
+        private const val LAST_POSITION = 8
+        private const val FIRST_DIGIT = 1
+        private const val LAST_DIGIT = 9
 
         /** How long a step lasts. */
         const val STEP_MILLIS = 2500L

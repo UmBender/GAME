@@ -24,8 +24,17 @@ data class NBackState(
     val digitPresses: Set<Int> = emptySet(),
 ) {
     /** The index of the step running at [elapsedMillis]; the last one once time is up. */
-    val step: Int get() = TODO()
+    val step: Int get() = stepAt(elapsedMillis, stimuli.size)
+
+    /** Whether the last of the steps is over. */
+    val isOver: Boolean get() = elapsedMillis >= stimuli.size * NBackGame.STEP_MILLIS
 }
+
+/** The index of the step running at [elapsedMillis] in a sequence of [steps] steps. */
+fun stepAt(
+    elapsedMillis: Long,
+    steps: Int,
+): Int = (elapsedMillis / NBackGame.STEP_MILLIS).toInt().coerceAtMost(steps - 1)
 
 data class NBackParams(
     override val level: Int,
