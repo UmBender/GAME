@@ -1,11 +1,11 @@
 ---
 id: T30
 title: Lâmpadas
-status: todo
+status: in-progress
 wave: 4
 branch: task/T30-lamps
 depends_on: ["[[T22 Opções de partida]]"]
-adrs: []
+adrs: ["[[ADR-T10-1 Result screen reveals the match secret]]"]
 feature:
 tutorial:
 tags: [task, game, logic]
@@ -48,6 +48,36 @@ Toque numa casa branca: vazia → lâmpada → ponto (marca de "sem lâmpada")
 vermelhas, e parede com lâmpadas a mais também. Vence quando tudo está
 válido. "Desistir" é `Lost` e mostra o gabarito.
 
+### Detalhes do contrato
+
+- Paredes: `round(side² / 5)` casas (10, 20 e 39 para os lados 7, 10 e
+  14), posições sorteadas. Paredes numeradas:
+  `round(paredes × percentual / 100)` pelo percentual do nível (meio
+  arredonda para cima).
+- Core (`dev.game.core.games.lamps`):
+  - `LampsSquare`: `White(mark: LampsMark)` ou `Wall(number: Int?)`;
+    `LampsMark`: `EMPTY`, `LAMP`, `DOT`.
+  - `LampsState(board: Grid<LampsSquare>, taps, gaveUp)`.
+  - `LampsParams(level, seed, answer: Set<Cell>, initialState)`: o
+    gabarito são as casas das lâmpadas.
+  - `LampsAction`: `Tap(cell)`, `GiveUp`.
+  - `LampsRules`: `lamps(board)`, `sight(board, cell)` (casas brancas que
+    uma lâmpada em `cell` ilumina, com a própria), `lit(board)`,
+    `conflicts(board)` (lâmpadas que veem outra),
+    `adjacentLamps(board, cell)`, `overfilled(board)` (paredes com
+    lâmpadas a mais), `solved(board)`.
+  - `LampsGame`: `levelFor(level): LampsLevel(side, numberedPercent)`,
+    `SIDE = "side"`. Tocar numa parede é erro.
+- Métricas: `Lâmpadas` é o número de lâmpadas no tabuleiro no fim.
+- Tela: descrição de estado de cada casa. Branca: "Vazia", "Vazia,
+  iluminada", "Lâmpada", "Lâmpada em conflito", "Ponto", "Ponto,
+  iluminado". Parede: "Parede", "Parede 2", "Parede 0, com lâmpadas
+  demais". Acima do tabuleiro, "Toques: N" e o botão "Desistir".
+- Gabarito: a tela de resultado o mostra pelo `reveal`
+  ([[ADR-T10-1 Result screen reveals the match secret]]), como "Uma
+  solução (linha: colunas) 1: 2, 5; 3: 1" (linhas e colunas a partir de
+  1; linhas sem lâmpada ficam de fora).
+
 - **AC-1** — Gerador: lado da opção; o gabarito ilumina tudo sem
   conflito e bate os números; fração de números do nível; mesma seed e
   opções → mesmo tabuleiro. Nível fora de `1..5` é erro.
@@ -78,7 +108,9 @@ válido. "Desistir" é `Lost` e mostra o gabarito.
   casas iluminadas claras, conflitos em vermelho; o leitor de tela diz o
   estado de cada casa.
   *Testes:* `LampsScreenTest > placing a lamp lights its lines`,
-  `LampsScreenTest > solving the grid wins`.
+  `LampsScreenTest > solving the grid wins`,
+  `LampsScreenTest > screen reader tells each cell state`,
+  `LampsScreenTest > giving up loses and the result reveals a solution`.
 - **AC-7** — Ícone `ic_game_lamps.xml`
   ([[ADR-T21-1 Every game has its own icon]]): azul-noite `#1A237E`, uma
   lâmpada com raios em cruz entre duas paredes. Cor e desenho podem mudar
@@ -100,6 +132,7 @@ válido. "Desistir" é `Lost` e mostra o gabarito.
 - `app/src/main/res/values/strings.xml`, `app/src/main/res/drawable/ic_game_lamps.xml`
 - `app/src/test/kotlin/dev/game/app/MainActivityTest.kt`
 - `app/build.gradle.kts`: limiar de cobertura, se ela subir
+- `core/build.gradle.kts`: idem, para o `core`
 
 ## Subtasks (one commit each)
 
@@ -113,3 +146,8 @@ válido. "Desistir" é `Lost` e mostra o gabarito.
 ## Log
 
 - 2026-12-10 — Aceita pelo dono em [[Segunda leva de jogos]] (N20).
+- 2026-12-10 — DECISÃO PENDENTE DO DONO: como mostrar o gabarito ao
+  desistir. Opções: texto na tela de resultado (`reveal`, ADR-T10-1) ou
+  um tabuleiro resolvido (muda a tela de resultado ou o motor da
+  partida). Escolhido o texto: não mexe em código comum. Como os outros
+  `reveal`, ele aparece também quando o jogador vence.
