@@ -1,5 +1,8 @@
 package dev.game.app.ui.options
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -27,10 +30,11 @@ class OptionsScreenTest {
     @Test
     fun `options button appears only with an exposed option`() {
         var opened = 0
-        compose.setContent { OptionsButton(options = listOf(piles), onClick = { opened++ }) }
+        var options by mutableStateOf(listOf(piles))
+        compose.setContent { OptionsButton(options = options, onClick = { opened++ }) }
         compose.onNodeWithTag(OPTIONS_BUTTON_TAG).assertDoesNotExist()
 
-        compose.setContent { OptionsButton(options = listOf(piles, side), onClick = { opened++ }) }
+        options = listOf(piles, side)
         compose.onNodeWithText("Opções").assertIsDisplayed().performClick()
 
         assertEquals(1, opened)
