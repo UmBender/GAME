@@ -16,6 +16,7 @@ injetável e dificuldade que acompanha o desempenho.
 | Por que é assim | `decisions/` |
 | Como é construído | `architecture/` |
 | Ideias para decidir | `proposals/` |
+| O que o app faz | `features/` |
 | Modelos de nota | `templates/` |
 
 ## Tasks
@@ -45,6 +46,7 @@ lógica, escolhidos pelo menor custo de implementação).
 | T18 | [[T18 Ensaio do batch]] (ensaio) | 0 | T01, T16 | done |
 | T19 | [[T19 Dependências em wikilink no batch]] (correção) | 0 | T16 | done |
 | T20 | [[T20 Teste do runner herda BATCH_ROOT]] (correção) | 0 | T16 | done |
+| T21 | [[T21 Ícones dos jogos]] (feature) | 3 | T06, T07, T10, T11, T12, T14, T15 | done |
 
 Ordem de implementação, com a justificativa de cada posição:
 [[Primeira leva de jogos#Ordem de implementação]]. Resumo da onda 3: T10,
@@ -74,6 +76,7 @@ na `main`.
 - [[ADR-T16-1 Unattended batch runner ported from popis]]
 - [[ADR-T16-2 Gradle and Android inside the batch sandbox]]
 - [[ADR-T17-1 Minimal Gradle memory and CPU]] (emenda o ADR-T16-1)
+- [[ADR-T21-1 Every game has its own icon]] (emenda o ADR-T02-1)
 
 ## Convenções do vault
 

@@ -37,7 +37,10 @@ import dev.game.core.games.digitspan.SpanMode
 
 /** The digit span and its screen. */
 val digitSpanPlayable: PlayableGame<DigitSpanParams, DigitSpanState, SpanAnswer> =
-    PlayableGame(DigitSpanGame()) { state, onAction -> DigitSpanScreen(state, onAction) }
+    PlayableGame(
+        DigitSpanGame(),
+        icon = R.drawable.ic_game_digit_span,
+    ) { state, onAction -> DigitSpanScreen(state, onAction) }
 
 /**
  * Shows the digits one at a time through the flash phases (ADR-T04-1),

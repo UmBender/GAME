@@ -23,6 +23,9 @@ Acceptance criteria. Each one names the test(s) that prove it.
 
 - **AC-1** — <behaviour>. *Test:* `ClassTest > method name`
 - **AC-2** — …
+- **AC-n** — (task de jogo) Ícone `ic_game_<id>.xml`: cor `#RRGGBB` e
+  desenho que mostra a mecânica (ADR-T21-1). *Testes:* `GameIconsTest`
+  (o jogo entra em `installedGames`).
 
 ## Out of scope
 

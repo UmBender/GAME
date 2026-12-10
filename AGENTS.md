@@ -38,6 +38,14 @@ que `core` nem compila se importar Android.
   sandbox `bwrap` (ADR-T16-1, ADR-T16-2). O estado fica em `.batch/`
   (ignorado pelo git); `batch.sh status|report` de manhã.
 
+## Jogos
+
+Todo jogo tem um ícone próprio (ADR-T21-1): um vetor
+`app/src/main/res/drawable/ic_game_<id>.xml` com um desenho branco que
+mostra a mecânica do jogo sobre uma cor só dele. O `PlayableGame` exige o
+ícone, e o `GameIconsTest` recusa cor ou desenho repetido. A task de um
+jogo novo tem um AC de ícone no spec, com a cor e o desenho escolhidos.
+
 ## Idioma
 
 - Código, identificadores, nomes de teste e mensagens de commit: inglês.

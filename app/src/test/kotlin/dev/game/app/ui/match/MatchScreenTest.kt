@@ -7,7 +7,9 @@ import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import dev.game.app.ui.FAKE_ICON
 import dev.game.app.ui.fakePlayable
+import dev.game.app.ui.icon.hasGameIcon
 import dev.game.core.FakeClock
 import dev.game.core.game.FakeGame
 import dev.game.core.game.MatchRecord
@@ -95,7 +97,7 @@ class MatchScreenTest {
     fun `game content reads the match clock`() {
         val matchClock = FakeClock(startMillis = 1_234L)
         val playable =
-            PlayableGame(FakeGame()) { _, _ ->
+            PlayableGame(FakeGame(), icon = FAKE_ICON) { _, _ ->
                 Text("Relógio ${LocalMatchClock.current.nowMillis()}")
             }
 
@@ -104,5 +106,12 @@ class MatchScreenTest {
         }
 
         compose.onNodeWithText("Relógio 1234").assertIsDisplayed()
+    }
+
+    @Test
+    fun `header shows the game icon`() {
+        startMatch()
+
+        compose.onNode(hasGameIcon(FAKE_ICON)).assertIsDisplayed()
     }
 }

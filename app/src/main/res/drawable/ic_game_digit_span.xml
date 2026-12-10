@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Game icon (ADR-T21-1): three cards with one, two and three pips: the sequence grows. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:fillColor="#FF1565C0"
+        android:pathData="M10,0h28a10,10 0,0 1,10 10v28a10,10 0,0 1,-10 10h-28a10,10 0,0 1,-10 -10v-28a10,10 0,0 1,10 -10z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M7,15h6a2,2 0,0 1,2,2v14a2,2 0,0 1,-2,2h-6a2,2 0,0 1,-2,-2v-14a2,2 0,0 1,2,-2zM21,15h6a2,2 0,0 1,2,2v14a2,2 0,0 1,-2,2h-6a2,2 0,0 1,-2,-2v-14a2,2 0,0 1,2,-2zM35,15h6a2,2 0,0 1,2,2v14a2,2 0,0 1,-2,2h-6a2,2 0,0 1,-2,-2v-14a2,2 0,0 1,2,-2zM8.3,24a1.7,1.7 0,1 0,3.4,0a1.7,1.7 0,1 0,-3.4,0zM22.3,20a1.7,1.7 0,1 0,3.4,0a1.7,1.7 0,1 0,-3.4,0zM22.3,28a1.7,1.7 0,1 0,3.4,0a1.7,1.7 0,1 0,-3.4,0zM36.3,18.5a1.7,1.7 0,1 0,3.4,0a1.7,1.7 0,1 0,-3.4,0zM36.3,24a1.7,1.7 0,1 0,3.4,0a1.7,1.7 0,1 0,-3.4,0zM36.3,29.5a1.7,1.7 0,1 0,3.4,0a1.7,1.7 0,1 0,-3.4,0z" />
+</vector>

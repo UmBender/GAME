@@ -6,6 +6,7 @@ import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import dev.game.app.ui.icon.hasGameIcon
 import dev.game.core.FakeClock
 import dev.game.core.game.FakeGame
 import dev.game.core.game.MatchRecord
@@ -168,5 +169,29 @@ class GameAppTest {
         assertEquals(listOf(MatchResult.Abandoned), saved.history.map { it.result })
         assertEquals(GameProgress(level = 3, best = 3, lossStreak = 1), saved.progressOf("fake"))
         compose.onNodeWithText("Nível 3 · recorde 3").assertIsDisplayed()
+    }
+
+    @Test
+    fun `home shows the icon of each installed game`() {
+        compose.setContent {
+            GameApp(
+                games = listOf(fakePlayable()),
+                clock = FakeClock(),
+                nextSeed = { seeds.removeFirst() },
+                storage = storage,
+            )
+        }
+
+        compose.onNode(hasGameIcon(FAKE_ICON)).assertIsDisplayed()
+    }
+
+    @Test
+    fun `result screen shows the icon of the game played`() {
+        launch()
+
+        compose.onNodeWithText("Acertar").performClick()
+
+        compose.onNodeWithText("Vitória").assertIsDisplayed()
+        compose.onNode(hasGameIcon(FAKE_ICON)).assertIsDisplayed()
     }
 }

@@ -33,7 +33,10 @@ import dev.game.core.games.binary.BinaryState
 
 /** The binary blitz and its screen. */
 val binaryBlitzPlayable: PlayableGame<BinaryParams, BinaryState, BinaryAction> =
-    PlayableGame(BinaryBlitzGame()) { state, onAction -> BinaryScreen(state, onAction) }
+    PlayableGame(
+        BinaryBlitzGame(),
+        icon = R.drawable.ic_game_binary_blitz,
+    ) { state, onAction -> BinaryScreen(state, onAction) }
 
 /**
  * Time left, right answers and target, the question, the answer typed so

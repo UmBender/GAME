@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Game icon (ADR-T21-1): the bits 1 0 1 and a lightning bolt. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:fillColor="#FF00695C"
+        android:pathData="M10,0h28a10,10 0,0 1,10 10v28a10,10 0,0 1,-10 10h-28a10,10 0,0 1,-10 -10v-28a10,10 0,0 1,10 -10z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M9,8h4v20h-4zM35,8h4v20h-4z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M24,8h0a6,6 0,0 1,6,6v8a6,6 0,0 1,-6,6h0a6,6 0,0 1,-6,-6v-8a6,6 0,0 1,6,-6zM24,12h0a2,2 0,0 1,2,2v8a2,2 0,0 1,-2,2h0a2,2 0,0 1,-2,-2v-8a2,2 0,0 1,2,-2z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M27,30L18.5,37.5L23.5,37.5L20.5,44L30,35.5L25,35.5L28.5,30z" />
+</vector>

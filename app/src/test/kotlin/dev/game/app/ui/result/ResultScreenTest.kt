@@ -5,6 +5,8 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import dev.game.app.R
+import dev.game.app.ui.icon.hasGameIcon
 import dev.game.core.game.MatchRecord
 import dev.game.core.game.MatchResult
 import org.junit.Assert.assertEquals
@@ -118,5 +120,20 @@ class ResultScreenTest {
 
         compose.onNodeWithText("Derrota").assertIsDisplayed()
         compose.onNodeWithText("Senha: 3 1 4").assertIsDisplayed()
+    }
+
+    @Test
+    fun `header shows the game icon`() {
+        compose.setContent {
+            ResultScreen(
+                record = won,
+                gameName = "Jogo de teste",
+                gameIcon = R.drawable.ic_game_nim,
+                onAgain = {},
+                onBack = {},
+            )
+        }
+
+        compose.onNode(hasGameIcon(R.drawable.ic_game_nim)).assertIsDisplayed()
     }
 }

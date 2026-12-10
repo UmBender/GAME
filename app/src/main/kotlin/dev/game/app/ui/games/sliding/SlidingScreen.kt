@@ -29,7 +29,7 @@ import dev.game.core.games.sliding.SlidingState
 
 /** The sliding puzzle and its screen. */
 val slidingPlayable: PlayableGame<SlidingParams, SlidingState, SlidingAction> =
-    PlayableGame(SlidingGame()) { state, onAction -> SlidingScreen(state, onAction) }
+    PlayableGame(SlidingGame(), icon = R.drawable.ic_game_sliding) { state, onAction -> SlidingScreen(state, onAction) }
 
 /**
  * The move counter and the give-up button above the board of numbered
