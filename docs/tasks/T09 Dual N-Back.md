@@ -22,7 +22,7 @@ categoria 1 (M2 em [[Primeira leva de jogos]]).
 
 ## Spec
 
-Código em `core/games/nback` (`NBack.kt`: tipos; `NBackScoring.kt`;
+Código em `core/games/nback` (`NBack.kt`: tipos; `ChannelScore.kt`;
 `NBackLadder.kt`; `NBackGame.kt`) e `ui/games/nback/NBackScreen.kt`.
 Id do jogo `dual-n-back`, nome "Dual N-Back", `maxLevel = 9`; o nível é
 o próprio N.
