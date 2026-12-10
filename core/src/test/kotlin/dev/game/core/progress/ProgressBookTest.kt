@@ -82,4 +82,41 @@ class ProgressBookTest {
         storage.load() shouldBe next
         InMemoryProgressStorage().load() shouldBe ProgressBook()
     }
+
+    private fun won(
+        seed: Long,
+        options: Map<String, Int>,
+    ) = MatchRecord("fake", 1, seed, durationMillis = 900L, result = MatchResult.Won, metrics = emptyMap(), options = options)
+
+    @Test
+    fun `history of a configuration keeps only its matches`() {
+        val small = won(seed = 1L, options = mapOf("side" to 3))
+        val big = won(seed = 2L, options = mapOf("side" to 5))
+        val smallAgain = won(seed = 3L, options = mapOf("side" to 3))
+        val book = listOf(small, big, smallAgain).fold(ProgressBook()) { acc, r -> acc.record(r, fake) }
+
+        book.historyOf("fake", mapOf("side" to 3)) shouldBe listOf(small, smallAgain)
+        book.historyOf("fake", mapOf("side" to 5)) shouldBe listOf(big)
+        book.historyOf("other", mapOf("side" to 3)) shouldBe emptyList()
+    }
+
+    @Test
+    fun `level is shared by every configuration of a game`() {
+        val book =
+            listOf(3, 5, 4).foldIndexed(ProgressBook()) { i, acc, side ->
+                acc.record(won(seed = i.toLong(), options = mapOf("side" to side)), fake)
+            }
+        val plain =
+            List(3) { won(seed = it.toLong(), options = emptyMap()) }.fold(ProgressBook()) { acc, r -> acc.record(r, fake) }
+
+        book.progressOf("fake") shouldBe plain.progressOf("fake")
+    }
+
+    @Test
+    fun `chosen options are kept per game`() {
+        val book = ProgressBook().choose("fake", mapOf("side" to 5))
+
+        book.chosenOf("fake") shouldBe mapOf("side" to 5)
+        book.chosenOf("other") shouldBe emptyMap()
+    }
 }

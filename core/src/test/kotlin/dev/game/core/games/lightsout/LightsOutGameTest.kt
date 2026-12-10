@@ -148,4 +148,22 @@ class LightsOutGameTest {
         lost.record().result shouldBe MatchResult.Lost
         lost.record().metrics shouldBe mapOf("Lado" to 4, "Toques" to 0, "Par" to 5)
     }
+
+    @Test
+    fun `side option sets the board side`() {
+        val params = LightsOutGame().generate(level = 1, seed = 3L, options = mapOf("side" to 6))
+
+        params.side shouldBe 6
+        params.scramble.size shouldBe 3
+        params.scramble.all { it.row in 0 until 6 && it.col in 0 until 6 } shouldBe true
+    }
+
+    @Test
+    fun `scramble is capped below the cell count of a small side`() {
+        val params = LightsOutGame().generate(level = 5, seed = 3L, options = mapOf("side" to 3))
+
+        params.side shouldBe 3
+        params.scramble.size shouldBe 8
+        params.scramble.toSet().size shouldBe 8
+    }
 }
