@@ -1,7 +1,7 @@
 ---
 id: T24
 title: Nonograma
-status: in-progress
+status: review
 wave: 4
 branch: task/T24-nonogram
 depends_on: ["[[T22 Opções de partida]]"]
@@ -135,13 +135,22 @@ numa faixa própria à esquerda (em linha) e acima (empilhadas), alinhadas
 
 ## Subtasks (one commit each)
 
-- [ ] spec — `docs(T24): specify nonogram acceptance criteria`
-- [ ] tests — `test(T24): add failing tests for nonogram`
-- [ ] models — `feat(T24): add nonogram types`
-- [ ] behaviour — `feat(T24): implement nonogram`
-- [ ] quality — `chore(T24): pass check`
-- [ ] docs — `docs(T24): record nonogram log`
+- [x] spec — `docs(T24): specify nonogram acceptance criteria`
+- [x] tests — `test(T24): add failing tests for nonogram`
+- [x] models — `feat(T24): add nonogram types`
+- [x] behaviour — `feat(T24): implement nonogram`
+- [x] quality — `chore(T24): pass check`
+- [x] docs — `docs(T24): record nonogram log`
 
 ## Log
 
 - 2026-12-10 — Aceita pelo dono em [[Segunda leva de jogos]] (N2).
+- 2026-12-10 — Implementada: gerador, regras, jogo e tela. `./gradlew check
+  koverVerify` verde; cobertura `core` 100 % e `app` 97,6 % (limiares 100 e
+  97, sem mudança). Sem ADR novo e sem desvio do spec. A faixa das pistas
+  de linha ocupa 28 % da largura, e o número encolhe com a casa (no máximo
+  14 dp, sem seguir o tamanho de fonte do sistema).
+- 2026-12-10 — PENDENTE: testes instrumentados, com o aparelho plugado.
+- 2026-12-10 — *Manual checks*, no app instalado no celular: no 15 × 15, ver
+  se as pistas se leem e se dá para tocar a casa certa; ver o contraste da
+  pista esmaecida e das casas pintadas e marcadas.
