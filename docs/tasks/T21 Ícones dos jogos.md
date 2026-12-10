@@ -1,7 +1,7 @@
 ---
 id: T21
 title: Ícones dos jogos
-status: review
+status: done
 wave: 3
 branch: task/T21-game-icons
 depends_on: ["[[T10 Senha oculta]]", "[[T15 Blitz binário]]", "[[T06 Span de dígitos]]", "[[T14 Nim contra o app]]", "[[T11 Apaga-luzes]]", "[[T07 Teste do chimpanzé]]", "[[T12 Deslizante]]"]
@@ -121,3 +121,6 @@ Todas as cores dão contraste de pelo menos 4,5 : 1 com o branco.
   O `installDebug` foi recusado pelo aparelho
   (`INSTALL_FAILED_USER_RESTRICTED`); instalar de novo com o dono
   aprovando no celular.
+- 2026-12-10 — O dono viu os ícones no aparelho (instalado depois de
+  aprovar no celular) e aprovou a revisão. Status `done`, integrada na
+  `main`.
