@@ -1,7 +1,7 @@
 ---
 id: T30
 title: Lâmpadas
-status: in-progress
+status: review
 wave: 4
 branch: task/T30-lamps
 depends_on: ["[[T22 Opções de partida]]"]
@@ -136,12 +136,12 @@ válido. "Desistir" é `Lost` e mostra o gabarito.
 
 ## Subtasks (one commit each)
 
-- [ ] spec — `docs(T30): specify lamps acceptance criteria`
-- [ ] tests — `test(T30): add failing tests for lamps`
-- [ ] models — `feat(T30): add lamps types`
-- [ ] behaviour — `feat(T30): implement lamps`
-- [ ] quality — `chore(T30): pass check`
-- [ ] docs — `docs(T30): record lamps log`
+- [x] spec — `docs(T30): specify lamps acceptance criteria`
+- [x] tests — `test(T30): add failing tests for lamps`
+- [x] models — `feat(T30): add lamps types`
+- [x] behaviour — `feat(T30): implement lamps`
+- [x] quality — `chore(T30): pass check`
+- [x] docs — `docs(T30): record lamps log`
 
 ## Log
 
@@ -151,3 +151,12 @@ válido. "Desistir" é `Lost` e mostra o gabarito.
   um tabuleiro resolvido (muda a tela de resultado ou o motor da
   partida). Escolhido o texto: não mexe em código comum. Como os outros
   `reveal`, ele aparece também quando o jogador vence.
+- 2026-12-10 — Implementada. `./gradlew check koverVerify` verde;
+  cobertura 100 % no `core` e 97,35 % no `app`, limiares mantidos. Sem
+  ADR novo.
+- 2026-12-10 — Testes instrumentados: PENDENTE (sem aparelho no batch).
+  Rodar a tarefa instrumentada do `AGENTS.md` com o celular plugado.
+- 2026-12-10 — *Manual checks*, com o app instalado no celular: no lado
+  14, conferir se as casas são tocáveis e os números das paredes
+  legíveis; conferir as cores (amarela, cinza, vermelha) nos temas claro
+  e escuro.
