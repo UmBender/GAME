@@ -90,4 +90,16 @@
     <string name="nback_unmarked">Não marcado</string>
     <string name="nback_lit">Acesa, dígito %1$d</string>
     <string name="nback_dark">Apagada</string>
+    <string name="lamps_counter">Toques: %1$d</string>
+    <string name="lamps_give_up">Desistir</string>
+    <string name="lamps_empty">Vazia</string>
+    <string name="lamps_empty_lit">Vazia, iluminada</string>
+    <string name="lamps_lamp">Lâmpada</string>
+    <string name="lamps_lamp_conflict">Lâmpada em conflito</string>
+    <string name="lamps_dot">Ponto</string>
+    <string name="lamps_dot_lit">Ponto, iluminado</string>
+    <string name="lamps_wall">Parede</string>
+    <string name="lamps_wall_number">Parede %1$d</string>
+    <string name="lamps_wall_overfilled">Parede %1$d, com lâmpadas demais</string>
+    <string name="lamps_reveal">Uma solução (linha: colunas) %1$s</string>
 </resources>
