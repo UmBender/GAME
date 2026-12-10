@@ -125,7 +125,13 @@ class ResultScreenTest {
     @Test
     fun `header shows the game icon`() {
         compose.setContent {
-            ResultScreen(record = won, gameName = "Jogo de teste", gameIcon = R.drawable.ic_game_nim, onAgain = {}, onBack = {})
+            ResultScreen(
+                record = won,
+                gameName = "Jogo de teste",
+                gameIcon = R.drawable.ic_game_nim,
+                onAgain = {},
+                onBack = {},
+            )
         }
 
         compose.onNode(hasGameIcon(R.drawable.ic_game_nim)).assertIsDisplayed()

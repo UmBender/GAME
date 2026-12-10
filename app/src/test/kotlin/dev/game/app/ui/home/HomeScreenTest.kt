@@ -113,7 +113,12 @@ class HomeScreenTest {
 
         icons.forEach { (_, icon) -> compose.onNode(hasGameIcon(icon)).assertIsDisplayed() }
         // The card merges its children: read the name's own node, not the card's.
-        val icon = compose.onNode(hasGameIcon(R.drawable.ic_game_nim), useUnmergedTree = true).getUnclippedBoundsInRoot()
+        val icon =
+            compose
+                .onNode(
+                    hasGameIcon(R.drawable.ic_game_nim),
+                    useUnmergedTree = true,
+                ).getUnclippedBoundsInRoot()
         val name = compose.onNodeWithText("Somas", useUnmergedTree = true).getUnclippedBoundsInRoot()
         assertTrue("icon sits left of the name", icon.right <= name.left)
         assertTrue("icon and name share the row", icon.top < name.bottom && name.top < icon.bottom)

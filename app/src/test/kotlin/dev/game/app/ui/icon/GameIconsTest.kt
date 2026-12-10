@@ -14,6 +14,7 @@ import kotlin.math.pow
 
 private const val ANDROID_NS = "http://schemas.android.com/apk/res/android"
 private const val MIN_CONTRAST = 4.5
+private val SIZE_ATTRS = listOf("width", "height", "viewportWidth", "viewportHeight")
 
 /** One `ic_game_*.xml` vector, read from the sources: the background path first, the drawing after it. */
 private class IconFile(
@@ -72,7 +73,8 @@ class GameIconsTest {
     @Test
     fun `every game icon is a 48 by 48 vector`() {
         icons.forEach { (id, icon) ->
-            assertEquals(id, listOf("48dp", "48dp", "48", "48"), listOf("width", "height", "viewportWidth", "viewportHeight").map(icon::attr).map { it.removeSuffix(".0") })
+            val size = SIZE_ATTRS.map { icon.attr(it).removeSuffix(".0") }
+            assertEquals(id, listOf("48dp", "48dp", "48", "48"), size)
         }
     }
 

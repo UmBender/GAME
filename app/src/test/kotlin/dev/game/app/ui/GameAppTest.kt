@@ -174,7 +174,12 @@ class GameAppTest {
     @Test
     fun `home shows the icon of each installed game`() {
         compose.setContent {
-            GameApp(games = listOf(fakePlayable()), clock = FakeClock(), nextSeed = { seeds.removeFirst() }, storage = storage)
+            GameApp(
+                games = listOf(fakePlayable()),
+                clock = FakeClock(),
+                nextSeed = { seeds.removeFirst() },
+                storage = storage,
+            )
         }
 
         compose.onNode(hasGameIcon(FAKE_ICON)).assertIsDisplayed()
