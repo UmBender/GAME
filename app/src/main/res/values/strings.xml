@@ -90,4 +90,14 @@
     <string name="nback_unmarked">Não marcado</string>
     <string name="nback_lit">Acesa, dígito %1$d</string>
     <string name="nback_dark">Apagada</string>
+    <string name="nonogram_counter">Toques: %1$d</string>
+    <string name="nonogram_give_up">Desistir</string>
+    <string name="nonogram_empty">Vazia</string>
+    <string name="nonogram_filled">Pintada</string>
+    <string name="nonogram_crossed">Marcada</string>
+    <string name="nonogram_row_clue">Pistas da linha %1$d: %2$s</string>
+    <string name="nonogram_col_clue">Pistas da coluna %1$d: %2$s</string>
+    <string name="nonogram_clue_met">Certa</string>
+    <string name="nonogram_clue_open">Pendente</string>
+    <string name="nonogram_reveal">Solução (· = vazia):\n%1$s</string>
 </resources>
