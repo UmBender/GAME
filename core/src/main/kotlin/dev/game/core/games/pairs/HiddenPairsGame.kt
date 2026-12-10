@@ -61,11 +61,11 @@ class HiddenPairsGame : Game<PairsParams, PairsState, PairsAction> {
         val symbol = state.symbolAt(cell)
         if (state.faceUp.size == 2 || cell in state.faceUp || cell in state.matched) return state
         val turned = state.copy(flips = state.flips + 1)
-        val first = state.faceUp.singleOrNull() ?: return turned.copy(faceUp = listOf(cell))
-        return if (state.symbolAt(first) == symbol) {
-            turned.copy(matched = state.matched + first + cell, faceUp = emptyList())
-        } else {
-            turned.copy(faceUp = listOf(first, cell), mistakes = state.mistakes + 1)
+        val first = state.faceUp.singleOrNull()
+        return when {
+            first == null -> turned.copy(faceUp = listOf(cell))
+            state.symbolAt(first) == symbol -> turned.copy(matched = state.matched + first + cell, faceUp = emptyList())
+            else -> turned.copy(faceUp = listOf(first, cell), mistakes = state.mistakes + 1)
         }
     }
 

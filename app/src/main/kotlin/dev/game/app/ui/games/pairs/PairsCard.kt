@@ -42,7 +42,8 @@ internal fun PairsCard(symbol: Int?) {
         if (symbol != null) {
             val shape = Shape.entries[symbol % Shape.entries.size]
             // The color shifts with each round of shapes, so no shape and color repeat.
-            val color = COLORS[(symbol / Shape.entries.size + symbol % Shape.entries.size) % COLORS.size]
+            val round = symbol / Shape.entries.size + symbol % Shape.entries.size
+            val color = Drawing.COLORS[round % Drawing.COLORS.size]
             Canvas(modifier = Modifier.fillMaxSize().padding(SYMBOL_PADDING.dp)) { drawSymbol(shape, color) }
         }
     }
@@ -69,19 +70,19 @@ private fun DrawScope.drawSymbol(
         }
 
         Shape.TRIANGLE -> {
-            drawPath(polygon(TRIANGLE_POINTS), color)
+            drawPath(polygon(Drawing.TRIANGLE_POINTS), color)
         }
 
         Shape.DIAMOND -> {
-            drawPath(polygon(DIAMOND_POINTS), color)
+            drawPath(polygon(Drawing.DIAMOND_POINTS), color)
         }
 
         Shape.STAR -> {
-            drawPath(polygon(STAR_POINTS), color)
+            drawPath(polygon(Drawing.STAR_POINTS), color)
         }
 
         Shape.CROSS -> {
-            drawPath(polygon(CROSS_POINTS), color)
+            drawPath(polygon(Drawing.CROSS_POINTS), color)
         }
     }
 }
@@ -99,39 +100,43 @@ private fun DrawScope.polygon(points: List<Pair<Float, Float>>): Path =
         close()
     }
 
-private val TRIANGLE_POINTS = listOf(0.5f to 0.02f, 0.98f to 0.9f, 0.02f to 0.9f)
-private val DIAMOND_POINTS = listOf(0.5f to 0f, 0.85f to 0.5f, 0.5f to 1f, 0.15f to 0.5f)
-private val STAR_POINTS =
-    listOf(
-        0.5f to 0f,
-        0.62f to 0.35f,
-        1f to 0.36f,
-        0.7f to 0.59f,
-        0.81f to 0.95f,
-        0.5f to 0.74f,
-        0.19f to 0.95f,
-        0.3f to 0.59f,
-        0f to 0.36f,
-        0.38f to 0.35f,
-    )
-private val CROSS_POINTS =
-    listOf(
-        0.34f to 0f,
-        0.66f to 0f,
-        0.66f to 0.34f,
-        1f to 0.34f,
-        1f to 0.66f,
-        0.66f to 0.66f,
-        0.66f to 1f,
-        0.34f to 1f,
-        0.34f to 0.66f,
-        0f to 0.66f,
-        0f to 0.34f,
-        0.34f to 0.34f,
-    )
+/** Colors and outline corners: drawing data, where a name per number would say nothing. */
+@Suppress("MagicNumber")
+private object Drawing {
+    /** Blue, orange and green, all strong on the white face. */
+    val COLORS = listOf(Color(0xFF1565C0), Color(0xFFE65100), Color(0xFF2E7D32))
 
-/** Blue, orange and green, all strong on the white face. */
-private val COLORS = listOf(Color(0xFF1565C0), Color(0xFFE65100), Color(0xFF2E7D32))
+    val TRIANGLE_POINTS = listOf(0.5f to 0.02f, 0.98f to 0.9f, 0.02f to 0.9f)
+    val DIAMOND_POINTS = listOf(0.5f to 0f, 0.85f to 0.5f, 0.5f to 1f, 0.15f to 0.5f)
+    val STAR_POINTS =
+        listOf(
+            0.5f to 0f,
+            0.62f to 0.35f,
+            1f to 0.36f,
+            0.7f to 0.59f,
+            0.81f to 0.95f,
+            0.5f to 0.74f,
+            0.19f to 0.95f,
+            0.3f to 0.59f,
+            0f to 0.36f,
+            0.38f to 0.35f,
+        )
+    val CROSS_POINTS =
+        listOf(
+            0.34f to 0f,
+            0.66f to 0f,
+            0.66f to 0.34f,
+            1f to 0.34f,
+            1f to 0.66f,
+            0.66f to 0.66f,
+            0.66f to 1f,
+            0.34f to 1f,
+            0.34f to 0.66f,
+            0f to 0.66f,
+            0f to 0.34f,
+            0.34f to 0.34f,
+        )
+}
 
 private const val SQUARE_INSET = 0.08f
 private const val CARD_CORNER = 6
