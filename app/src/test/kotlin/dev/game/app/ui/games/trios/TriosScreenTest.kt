@@ -60,8 +60,9 @@ class TriosScreenTest {
         val table = TriosDealer.deal(level = 1, seed = SEED).table
         val trio =
             table.indices
-                .flatMap { i -> (i + 1 until table.size).flatMap { j -> (j + 1 until table.size).map { listOf(i, j, it) } } }
-                .first { (i, j, k) -> TrioChecker.isTrio(table[i], table[j], table[k]) }
+                .flatMap { i ->
+                    (i + 1 until table.size).flatMap { j -> (j + 1 until table.size).map { listOf(i, j, it) } }
+                }.first { (i, j, k) -> TrioChecker.isTrio(table[i], table[j], table[k]) }
                 .map(table::get)
         startMatch()
         compose.onNodeWithText("Trincas: 0 / 4").assertIsDisplayed()

@@ -156,7 +156,12 @@ class TriosGameTest {
 
     @Test
     fun `record carries found mistakes and mean time`() {
-        val played = start().find(2_000L).miss(3_000L).find(9_000L).timeUp()
+        val played =
+            start()
+                .find(2_000L)
+                .miss(3_000L)
+                .find(9_000L)
+                .timeUp()
 
         game.metrics(played) shouldBe mapOf("Acertos" to 2, "Erros" to 1, "Média (ms)" to 4_500)
         game.metrics(start()) shouldBe mapOf("Acertos" to 0, "Erros" to 0, "Média (ms)" to 0)

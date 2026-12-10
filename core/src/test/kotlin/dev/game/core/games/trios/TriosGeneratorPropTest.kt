@@ -60,7 +60,12 @@ class TriosGeneratorPropTest {
     fun `table always holds a trio after any found trios for any seed and level`() {
         runBlocking {
             // More found trios than the 23 that empty the largest pile, so refills are covered.
-            checkAll(PropConfig.config(), Arb.long(), levels, Arb.list(Arb.int(0, 1_000), 0..40)) { seed, level, picks ->
+            checkAll(
+                PropConfig.config(),
+                Arb.long(),
+                levels,
+                Arb.list(Arb.int(0, 1_000), 0..40),
+            ) { seed, level, picks ->
                 val rules = TriosGame.levelRules(level)
                 var deal = TriosDealer.deal(level, seed)
                 triosOn(deal.table).isNotEmpty() shouldBe true
@@ -72,7 +77,9 @@ class TriosGeneratorPropTest {
 
                     next.table shouldHaveSize rules.tableSize
                     next.table.toSet() shouldHaveSize rules.tableSize
-                    deal.table.indices.filter { it !in positions }.forEach { next.table[it] shouldBe deal.table[it] }
+                    deal.table.indices
+                        .filter { it !in positions }
+                        .forEach { next.table[it] shouldBe deal.table[it] }
                     next.pile.toSet() shouldHaveSize next.pile.size
                     next.pile.none { it in next.table } shouldBe true
                     triosOn(next.table).isNotEmpty() shouldBe true
