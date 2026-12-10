@@ -47,7 +47,14 @@ data class BinaryState(
 data class BinaryParams(
     override val level: Int,
     override val seed: Long,
+    val minutes: Int = 1,
 ) : GameParams<BinaryState> {
+    /** The length of the round: [minutes] minutes. */
+    val roundMillis: Long get() = TODO()
+
+    /** The right answers that win: ten per minute. */
+    val target: Int get() = TODO()
+
     override val initialState: BinaryState
         get() = BinaryState(level, seed, BinaryBlitzGame.questionAt(level, seed, index = 0))
 }

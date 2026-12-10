@@ -16,6 +16,8 @@ import java.io.IOException
  */
 class ProgressStore(
     private val file: File,
+    /** The options a game gave at a level before T22, to migrate version 1 records (ADR-T22-1). */
+    private val optionsFromLevel: (gameId: String, level: Int) -> Map<String, Int> = { _, _ -> emptyMap() },
 ) : ProgressStorage {
     private val atomic = AtomicFile(file)
     private val badFile = File(file.path + BAD_SUFFIX)

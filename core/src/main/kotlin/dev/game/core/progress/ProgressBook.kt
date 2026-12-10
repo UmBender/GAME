@@ -7,7 +7,23 @@ import dev.game.core.game.MatchRecord
 data class ProgressBook(
     val progress: Map<String, GameProgress> = emptyMap(),
     val history: List<MatchRecord> = emptyList(),
+    val chosen: Map<String, Map<String, Int>> = emptyMap(),
 ) {
+    /** The last options the player chose for [gameId]. */
+    fun chosenOf(gameId: String): Map<String, Int> = TODO()
+
+    /** The book with [options] as the choice for [gameId]. */
+    fun choose(
+        gameId: String,
+        options: Map<String, Int>,
+    ): ProgressBook = TODO()
+
+    /** The matches of [gameId] played with exactly [options], oldest first. */
+    fun historyOf(
+        gameId: String,
+        options: Map<String, Int>,
+    ): List<MatchRecord> = TODO()
+
     /** The progress of [gameId]; a game never played starts at level 1. */
     fun progressOf(gameId: String): GameProgress = progress[gameId] ?: GameProgress()
 
