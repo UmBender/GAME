@@ -1,7 +1,7 @@
 ---
 id: T28
 title: Pontes
-status: in-progress
+status: review
 wave: 4
 branch: task/T28-bridges
 depends_on: ["[[T22 Opções de partida]]"]
@@ -136,6 +136,7 @@ ou `Ilha N, pontes: M, a mais`; casa atravessada `Ponte simples` ou
   *Testes:* `BridgesScreenTest > tapping two islands draws a bridge`,
   `BridgesScreenTest > completing the puzzle wins`,
   `BridgesScreenTest > island states follow its degree`,
+  `BridgesScreenTest > a bridge is drawn as one line and a double bridge as two`,
   `BridgesScreenTest > selection is highlighted and can be undone`,
   `BridgesScreenTest > giving up loses and the reveal lists a solution`.
 - **AC-7** — Ícone `ic_game_bridges.xml`
@@ -162,12 +163,12 @@ ou `Ilha N, pontes: M, a mais`; casa atravessada `Ponte simples` ou
 
 ## Subtasks (one commit each)
 
-- [ ] spec — `docs(T28): specify bridges acceptance criteria`
-- [ ] tests — `test(T28): add failing tests for bridges`
-- [ ] models — `feat(T28): add bridges types`
-- [ ] behaviour — `feat(T28): implement bridges`
-- [ ] quality — `chore(T28): pass check`
-- [ ] docs — `docs(T28): record bridges log`
+- [x] spec — `docs(T28): specify bridges acceptance criteria`
+- [x] tests — `test(T28): add failing tests for bridges`
+- [x] models — `feat(T28): add bridges types`
+- [x] behaviour — `feat(T28): implement bridges`
+- [x] quality — `chore(T28): pass check`
+- [x] docs — `docs(T28): record bridges log`
 
 ## Log
 
@@ -182,3 +183,16 @@ ou `Ilha N, pontes: M, a mais`; casa atravessada `Ponte simples` ou
 - 2026-12-10 — Passos 1–4 feitos. Falta: comportamento (regras, gerador,
   tela, gabarito), qualidade e docs. A tela deve desenhar as linhas de ponte
   atravessando o `CellGap` do `GridBoard`.
+- 2026-12-10 — Passos 5–7 feitos. O gerador ficou em `BridgesGenerator.kt`
+  (interno), com um teto de tentativas (`20 × lado²`) para saber que o
+  crescimento empacou. `./gradlew check koverVerify` verde; cobertura de
+  linhas: core 100 % (limiar 100), app 97,6 % (limiar 97, não muda).
+- 2026-12-10 — O teste do desenho das pontes (AC-6) entrou no passo de
+  qualidade, depois do código: sem renderizar, as linhas não eram provadas
+  por teste nenhum e a cobertura do app caía abaixo do limiar. Ele usa
+  `GraphicsMode.NATIVE` do Robolectric e conta os traços nos pixels.
+- 2026-12-10 — PENDENTE: testes instrumentados no aparelho
+  (`./gradlew connectedDebugAndroidTest`).
+- 2026-12-10 — Verificações manuais, no celular com o APK novo:
+  legibilidade das ilhas no lado 13, pontes encostando nos círculos, e os
+  destaques de ilha selecionada, completa e a mais nos temas claro e escuro.
