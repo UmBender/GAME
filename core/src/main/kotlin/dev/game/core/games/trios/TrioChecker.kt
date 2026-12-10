@@ -6,5 +6,11 @@ object TrioChecker {
         first: TrioCard,
         second: TrioCard,
         third: TrioCard,
-    ): Boolean = TODO()
+    ): Boolean {
+        val cards = listOf(first, second, third)
+        return ATTRIBUTES.all { attribute -> cards.map(attribute).toSet().size != 2 }
+    }
+
+    private val ATTRIBUTES: List<(TrioCard) -> Any> =
+        listOf({ it.shape }, { it.color }, { it.count }, { it.filling })
 }

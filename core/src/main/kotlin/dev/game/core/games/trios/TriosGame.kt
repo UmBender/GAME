@@ -94,16 +94,60 @@ class TriosGame : Game<TriosParams, TriosState, TriosAction> {
         level: Int,
         seed: Long,
         options: Map<String, Int>,
-    ): TriosParams = TODO()
+    ): TriosParams {
+        levelRules(level)
+        return TriosParams(level, seed, minutes = resolveOptions(info, level, options).getValue(MINUTES))
+    }
 
     override fun apply(
         state: TriosState,
         action: TriosAction,
-    ): TriosState = TODO()
+    ): TriosState {
+        if (outcome(state) != Outcome.Playing) return state
+        val now = state.copy(nowMillis = action.atMillis)
+        if (action.atMillis >= state.roundMillis) return now
+        return when (action) {
+            is TriosAction.Pick -> pick(now, action.index)
+            is TriosAction.Tick -> now
+            is TriosAction.GiveUp -> now.copy(gaveUp = true)
+        }
+    }
 
-    override fun outcome(state: TriosState): Outcome = TODO()
+    /** Toggles the card at [index]; the third one selected decides the move. */
+    private fun pick(
+        state: TriosState,
+        index: Int,
+    ): TriosState {
+        require(index in state.deal.table.indices) { "no card at $index" }
+        val selected = if (index in state.selected) state.selected - index else state.selected + index
+        if (selected.size < TRIO_SIZE) return state.copy(selected = selected)
+        val (first, second, third) = selected.map { state.deal.table[it] }
+        if (!TrioChecker.isTrio(first, second, third)) {
+            return state.copy(selected = emptySet(), mistakes = state.mistakes + 1)
+        }
+        return state.copy(
+            deal = TriosDealer.replace(state.level, state.seed, state.deal, selected, exchange = state.found),
+            selected = emptySet(),
+            found = state.found + 1,
+            lastFoundMillis = state.nowMillis,
+        )
+    }
 
-    override fun metrics(state: TriosState): Map<String, Int> = TODO()
+    /** Over once the player gave up or the time ran out; then the target and the mistakes decide. */
+    override fun outcome(state: TriosState): Outcome =
+        when {
+            state.gaveUp -> Outcome.Lost
+            state.nowMillis < state.roundMillis -> Outcome.Playing
+            state.found >= state.target && state.mistakes <= state.found / 2 -> Outcome.Won
+            else -> Outcome.Lost
+        }
+
+    override fun metrics(state: TriosState): Map<String, Int> =
+        mapOf(
+            "Acertos" to state.found,
+            "Erros" to state.mistakes,
+            "Média (ms)" to if (state.found == 0) 0 else (state.lastFoundMillis / state.found).toInt(),
+        )
 
     companion object {
         /** The id of the duration option, in minutes (ADR-T22-1). */
@@ -113,6 +157,8 @@ class TriosGame : Game<TriosParams, TriosState, TriosAction> {
 
         /** The longest match the [MINUTES] option offers. */
         private const val MAX_MINUTES = 3
+
+        private const val TRIO_SIZE = 3
 
         /** Level `n` is `LEVELS[n - 1]`. */
         private val LEVELS =
