@@ -1,7 +1,7 @@
 ---
 id: T21
 title: Ícones dos jogos
-status: in-progress
+status: review
 wave: 3
 branch: task/T21-game-icons
 depends_on: ["[[T10 Senha oculta]]", "[[T15 Blitz binário]]", "[[T06 Span de dígitos]]", "[[T14 Nim contra o app]]", "[[T11 Apaga-luzes]]", "[[T07 Teste do chimpanzé]]", "[[T12 Deslizante]]"]
@@ -92,12 +92,12 @@ Todas as cores dão contraste de pelo menos 4,5 : 1 com o branco.
 
 ## Subtasks (one commit each)
 
-- [ ] spec — `docs(T21): specify game icons acceptance criteria`
-- [ ] tests — `test(T21): add failing tests for game icons`
-- [ ] models — `feat(T21): add game icon models`
-- [ ] behaviour — `feat(T21): draw an icon for every game`
-- [ ] quality — `chore(T21): pass check`
-- [ ] docs — `docs(T21): record game icons log`
+- [x] spec — `docs(T21): specify game icons acceptance criteria`
+- [x] tests — `test(T21): add failing tests for game icons`
+- [x] models — `feat(T21): add game icon models`
+- [x] behaviour — `feat(T21): draw an icon for every game`
+- [x] quality — `chore(T21): pass check`
+- [x] docs — `docs(T21): record game icons log`
 
 ## Log
 
@@ -105,3 +105,19 @@ Todas as cores dão contraste de pelo menos 4,5 : 1 com o branco.
   jogo, como regra para todos os jogos. O dono escolheu: ícone na Home,
   na partida e no resultado; desenho chapado em branco sobre uma cor
   própria do jogo.
+- 2026-12-09 — Modelos: o `MatchScreenTest > game content reads the match
+  clock` monta um `PlayableGame` à mão e passou a dar o `icon` (mudança de
+  contrato, nenhuma asserção mudou). Os vetores entraram como um quadrado
+  igual para todos, e o desenho de cada um veio no passo de comportamento.
+- 2026-12-09 — Teste corrigido em commit próprio
+  (`test(T21): read the game name outside the merged card`): o cartão da
+  Home é clicável e junta a semântica dos filhos, então o nó do nome
+  cobria o cartão inteiro e sempre começava à esquerda do ícone. O teste
+  passou a comparar os nós sem junção; a asserção continua a mesma.
+- 2026-12-09 — Os desenhos foram conferidos numa prévia em PNG (o
+  `pathData` dos vetores é o mesmo do SVG). Nenhum ADR além do ADR-T21-1.
+- 2026-12-10 — Gates: `./gradlew check koverVerify` BUILD SUCCESSFUL;
+  `connectedDebugAndroidTest` no aparelho (24094RAD4G): 1 teste, 0 falhas.
+  O `installDebug` foi recusado pelo aparelho
+  (`INSTALL_FAILED_USER_RESTRICTED`); instalar de novo com o dono
+  aprovando no celular.

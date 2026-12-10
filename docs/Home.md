@@ -46,7 +46,7 @@ lógica, escolhidos pelo menor custo de implementação).
 | T18 | [[T18 Ensaio do batch]] (ensaio) | 0 | T01, T16 | done |
 | T19 | [[T19 Dependências em wikilink no batch]] (correção) | 0 | T16 | done |
 | T20 | [[T20 Teste do runner herda BATCH_ROOT]] (correção) | 0 | T16 | done |
-| T21 | [[T21 Ícones dos jogos]] (feature) | 3 | T06, T07, T10, T11, T12, T14, T15 | in-progress |
+| T21 | [[T21 Ícones dos jogos]] (feature) | 3 | T06, T07, T10, T11, T12, T14, T15 | review |
 
 Ordem de implementação, com a justificativa de cada posição:
 [[Primeira leva de jogos#Ordem de implementação]]. Resumo da onda 3: T10,
