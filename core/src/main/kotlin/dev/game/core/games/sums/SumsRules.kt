@@ -14,10 +14,11 @@ object SumsRules {
     fun colSums(
         numbers: Grid<Int>,
         on: Grid<Boolean>,
-    ): List<Int> =
-        List(numbers.cols) { col ->
-            lineSum(numbers.toRows().map { it[col] }, on.toRows().map { it[col] })
-        }
+    ): List<Int> {
+        val values = numbers.toRows()
+        val mask = on.toRows()
+        return List(numbers.cols) { col -> lineSum(values.map { it[col] }, mask.map { it[col] }) }
+    }
 
     /** Whether the cells [on] reach every row and column target, whichever mask made them. */
     fun solves(
