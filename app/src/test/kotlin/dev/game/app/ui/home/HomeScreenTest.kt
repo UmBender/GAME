@@ -1,13 +1,18 @@
 package dev.game.app.ui.home
 
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import dev.game.app.R
 import dev.game.app.ui.GameApp
 import dev.game.app.ui.fakePlayable
+import dev.game.app.ui.icon.hasGameIcon
 import dev.game.core.FakeClock
 import dev.game.core.game.Category
 import dev.game.core.game.FakeGame
@@ -91,5 +96,34 @@ class HomeScreenTest {
 
         compose.onNodeWithText("Nível 3 · recorde 5").assertIsDisplayed()
         compose.onNodeWithText("Nível 1 · recorde 1").assertIsDisplayed()
+    }
+
+    private val iconRegistry =
+        GameRegistry(
+            listOf(
+                FakeGame(GameInfo("sums", "Somas", Category.LOGIC, maxLevel = 3)),
+                FakeGame(GameInfo("pairs", "Pares", Category.MEMORY, maxLevel = 3)),
+            ),
+        )
+    private val icons = mapOf("sums" to R.drawable.ic_game_nim, "pairs" to R.drawable.ic_game_sliding)
+
+    @Test
+    fun `game card shows the game icon`() {
+        compose.setContent { HomeScreen(iconRegistry, iconOf = icons::get) }
+
+        icons.forEach { (_, icon) -> compose.onNode(hasGameIcon(icon)).assertIsDisplayed() }
+        val icon = compose.onNode(hasGameIcon(R.drawable.ic_game_nim)).getUnclippedBoundsInRoot()
+        val name = compose.onNodeWithText("Somas").getUnclippedBoundsInRoot()
+        assertTrue("icon sits left of the name", icon.right <= name.left)
+        assertTrue("icon and name share the row", icon.top < name.bottom && name.top < icon.bottom)
+    }
+
+    @Test
+    fun `game icon has no content description`() {
+        compose.setContent { HomeScreen(iconRegistry, iconOf = icons::get) }
+
+        compose
+            .onNode(hasGameIcon(R.drawable.ic_game_nim))
+            .assert(SemanticsMatcher.keyNotDefined(SemanticsProperties.ContentDescription))
     }
 }
