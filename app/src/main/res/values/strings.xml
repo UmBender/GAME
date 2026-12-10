@@ -97,6 +97,7 @@
     <string name="latin_blocks_value">Valor %1$d</string>
     <string name="latin_blocks_given">Valor %1$d, dada</string>
     <string name="latin_blocks_repeated">%1$s, repetido</string>
+    <string name="latin_blocks_reveal">Gabarito:\n%1$s</string>
     <string name="digit_pad_digit">Dígito %1$d</string>
     <string name="digit_pad_notes">Notas</string>
     <string name="digit_pad_erase">Apagar</string>

@@ -53,5 +53,5 @@ data class LatinBlocksParams(
     val givens: Grid<Int?>,
 ) : GameParams<LatinBlocksState> {
     override val initialState: LatinBlocksState
-        get() = TODO()
+        get() = LatinBlocksState(blocks, givens, values = givens, notes = givens.map { _, _ -> emptySet() })
 }
