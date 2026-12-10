@@ -1,7 +1,7 @@
 ---
 id: T26
 title: Gaiolas aritméticas
-status: todo
+status: in-progress
 wave: 4
 branch: task/T26-cages
 depends_on: ["[[T22 Opções de partida]]", "[[T25 Quadrado latino com blocos]]"]
@@ -53,6 +53,30 @@ das gaiolas), não o gabarito. Toda solução válida vence.
 Entrada, notas, conflito e "Desistir" como na T25. Uma gaiola completa
 cujo resultado não bate fica destacada.
 
+Tipos de `core` (`dev.game.core.games.cages`):
+
+- `CageOp(symbol)`: `ADD` "+", `SUBTRACT` "−", `MULTIPLY` "×",
+  `DIVIDE` "÷".
+- `Cage(cells: Set<Cell>, op: CageOp?, target: Int)`: `op` é `null` só na
+  gaiola de uma casa. `anchor` é a primeira casa na ordem de leitura
+  (menor linha, depois menor coluna).
+- `CageChecker.meets(cage, values: List<Int>): Boolean`.
+- `CagesChecker.solves(values: Grid<Int?>, cages): Boolean` e
+  `CagesChecker.wrongCages(values, cages): List<Cage>` (gaiolas completas
+  que não batem).
+- `CagesAction`: `Place(cell, digit)`, `Note(cell, digit)`, `Erase(cell)`,
+  `GiveUp`.
+- `CagesState(cages, values: Grid<Int?>, notes: Grid<Set<Int>>, moves,
+  conflicts, gaveUp)`; `size = values.rows`.
+- `CagesParams(level, seed, cages, solution: Grid<Int>)`; começa vazio.
+- `CagesGame : Game<CagesParams, CagesState, CagesAction>`.
+
+Em `app`: `cagesPlayable` e `CagesScreen(state, onAction)` em
+`CagesScreen.kt`. A descrição de estado de cada casa é "Vazia",
+"Notas 1, 3" ou "Valor 2", seguida de ", repetido" e/ou
+", gaiola errada". O rótulo é o alvo seguido do símbolo (`12×`); na
+gaiola de uma casa, só o número. O resultado mostra o gabarito.
+
 - **AC-1** — Gerador: tamanho da opção; as gaiolas cobrem a grade sem se
   sobrepor, são conexas e respeitam o tamanho do nível; operações só do
   nível; − e ÷ só em gaiolas de duas casas, ÷ exata; o gabarito bate todo
@@ -62,7 +86,8 @@ cujo resultado não bate fica destacada.
   `CagesGeneratorPropTest > operations and cage sizes fit the level for any seed level and size`,
   `CagesGeneratorPropTest > answer meets every cage target for any seed level and size`,
   `CagesGeneratorPropTest > same seed yields same puzzle for any seed level and size`,
-  `CagesGameTest > generate rejects a level outside the game`.
+  `CagesGameTest > generate rejects a level outside the game`,
+  `CagesGameTest > game is a logic game with an exposed size option`.
 - **AC-2** — Verificador de gaiola: tabela por operação (`+` em qualquer
   ordem; `−` e `÷` aceitam as duas ordens das casas; `×` com 1; gaiola de
   uma casa; quase-acertos rejeitados: soma a mais, divisão inexata).
@@ -75,7 +100,8 @@ cujo resultado não bate fica destacada.
   `CagesCheckerTest > checker rejects near misses`.
 - **AC-4** — Jogadas: preencher, apagar, anotar; tudo válido vence;
   desistir perde; ação depois do fim é erro.
-  *Testes:* `CagesGameTest > valid full grid wins`,
+  *Testes:* `CagesGameTest > place note and erase change the cell`,
+  `CagesGameTest > valid full grid wins`,
   `CagesGameTest > giving up loses`,
   `CagesGameTest > action after the end is rejected`.
 - **AC-5** — Métricas: `Tamanho`, `Jogadas`, `Conflitos`.
@@ -84,7 +110,10 @@ cujo resultado não bate fica destacada.
   com a operação no canto da primeira casa de cada gaiola (a de cima, à
   esquerda), gaiola errada destacada, entrada de `ui.digits`.
   *Testes:* `CagesScreenTest > cage label shows target and operation`,
-  `CagesScreenTest > wrong full cage is highlighted`.
+  `CagesScreenTest > wrong full cage is highlighted`,
+  `CagesScreenTest > selecting a cell and a digit places it`,
+  `CagesScreenTest > give up button reports giving up`,
+  `CagesScreenTest > reveal shows the solution`.
 - **AC-7** — Ícone `ic_game_cages.xml`
   ([[ADR-T21-1 Every game has its own icon]]): roxo-escuro `#4527A0`,
   grade 3 × 3 com contornos grossos de duas gaiolas e um rótulo "6×". Cor
@@ -121,3 +150,9 @@ cujo resultado não bate fica destacada.
 ## Log
 
 - 2026-12-10 — Aceita pelo dono em [[Segunda leva de jogos]] (N18).
+- 2026-12-10 — UNATTENDED CHOICE: a métrica `Conflitos` conta só dígitos
+  repetidos em linha ou coluna, como na T25; gaiola errada não conta.
+- 2026-12-10 — UNATTENDED CHOICE: o jogo registra o gabarito na tela de
+  resultado, como o quadrado latino (T25).
+- 2026-12-10 — Branch `task/T26-cages` parte de `task/T25-latin-blocks`
+  (T25 em revisão), não de `main`.
