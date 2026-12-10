@@ -67,6 +67,14 @@ class MainActivityTest {
     }
 
     @Test
+    fun `main activity lists twenty four under logic`() {
+        // The home list is longer than the default Robolectric screen; Lógica is asserted above.
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Jogo do 24"))
+
+        compose.onNodeWithText("Jogo do 24").assertIsDisplayed()
+    }
+
+    @Test
     fun `main activity lists digit span under memory`() {
         compose.onNodeWithText("Memória").assertIsDisplayed()
         compose.onNodeWithText("Span de dígitos").assertIsDisplayed()
