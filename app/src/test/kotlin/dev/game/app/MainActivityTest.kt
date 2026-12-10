@@ -72,6 +72,14 @@ class MainActivityTest {
     }
 
     @Test
+    fun `main activity lists dual n-back under memory`() {
+        compose.onNodeWithText("Memória").assertIsDisplayed()
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Dual N-Back"))
+
+        compose.onNodeWithText("Dual N-Back").assertIsDisplayed()
+    }
+
+    @Test
     fun `main activity lists visual pattern under memory`() {
         compose.onNodeWithText("Memória").assertIsDisplayed()
         compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Padrão visual"))
