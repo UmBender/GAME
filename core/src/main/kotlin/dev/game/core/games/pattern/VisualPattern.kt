@@ -16,7 +16,11 @@ enum class PatternAxis {
     fun mirror(
         cell: Cell,
         side: Int,
-    ): Cell = TODO("mirror $cell on $side")
+    ): Cell =
+        when (this) {
+            VERTICAL -> Cell(cell.row, side - 1 - cell.col)
+            HORIZONTAL -> Cell(side - 1 - cell.row, cell.col)
+        }
 }
 
 /** The painted cells of level [level] on a [side] × [side] grid; [axis] is null for a random pattern. */
@@ -45,7 +49,7 @@ data class VisualPatternState(
     val finished: Boolean = false,
 ) {
     /** Cells painted by mistake plus cells of the pattern left blank. */
-    val errors: Int get() = TODO("count errors")
+    val errors: Int get() = (painted - pattern).size + (pattern - painted).size
 }
 
 /** What the player does. */
