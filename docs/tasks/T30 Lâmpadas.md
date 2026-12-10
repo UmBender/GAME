@@ -5,7 +5,7 @@ status: in-progress
 wave: 4
 branch: task/T30-lamps
 depends_on: ["[[T22 Opções de partida]]"]
-adrs: ["[[ADR-T10-1 Result screen reveals the match secret]]"]
+adrs: ["[[ADR-T10-1 Games reveal text on the result screen]]"]
 feature:
 tutorial:
 tags: [task, game, logic]
@@ -74,7 +74,7 @@ válido. "Desistir" é `Lost` e mostra o gabarito.
   iluminado". Parede: "Parede", "Parede 2", "Parede 0, com lâmpadas
   demais". Acima do tabuleiro, "Toques: N" e o botão "Desistir".
 - Gabarito: a tela de resultado o mostra pelo `reveal`
-  ([[ADR-T10-1 Result screen reveals the match secret]]), como "Uma
+  ([[ADR-T10-1 Games reveal text on the result screen]]), como "Uma
   solução (linha: colunas) 1: 2, 5; 3: 1" (linhas e colunas a partir de
   1; linhas sem lâmpada ficam de fora).
 
