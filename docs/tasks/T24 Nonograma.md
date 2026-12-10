@@ -150,7 +150,8 @@ numa faixa própria à esquerda (em linha) e acima (empilhadas), alinhadas
   97, sem mudança). Sem ADR novo e sem desvio do spec. A faixa das pistas
   de linha ocupa 28 % da largura, e o número encolhe com a casa (no máximo
   14 dp, sem seguir o tamanho de fonte do sistema).
-- 2026-12-10 — PENDENTE: testes instrumentados, com o aparelho plugado.
+- 2026-12-10 — PENDENTE: testes instrumentados (tarefa Gradle
+  `connectedDebugAndroidTest`), com o aparelho plugado.
 - 2026-12-10 — *Manual checks*, no app instalado no celular: no 15 × 15, ver
   se as pistas se leem e se dá para tocar a casa certa; ver o contraste da
   pista esmaecida e das casas pintadas e marcadas.
