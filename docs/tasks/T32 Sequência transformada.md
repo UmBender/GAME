@@ -1,0 +1,121 @@
+---
+id: T32
+title: Sequência transformada
+status: todo
+wave: 4
+branch: task/T32-transformed-sequence
+depends_on: ["[[T22 Opções de partida]]"]
+adrs: []
+feature:
+tutorial:
+tags: [task, game, memory]
+---
+
+# T32 Sequência transformada
+
+## Goal
+
+Casas de uma grade acendem uma a uma, numa sequência que cresce uma casa
+por rodada. O jogador repete a sequência, mas **transformada**: na mesma
+ordem, invertida, espelhada ou girada, conforme o nível. Junta memória de
+trabalho e manipulação espacial. Catálogo de memória, categoria 2 (N30 em
+[[Segunda leva de jogos]]).
+
+## Spec
+
+Pacotes `dev.game.core.games.sequence` e `dev.game.app.ui.games.sequence`.
+Id `transformed_sequence`, nome "Sequência transformada", em Memória.
+Grade da T05; a exibição usa as fases da T04
+([[ADR-T04-1 Flash phases driven by the injected clock]]).
+
+Sem opções visíveis. Declara a opção oculta `target` (comprimento a
+alcançar) = 8 em todos os níveis, para poder ser exposta depois (T22).
+
+Tabela de níveis (`maxLevel = 6`):
+
+| Nível | Grade | Transformação | Aceso / intervalo (ms) |
+|-------|-------|---------------|------------------------|
+| 1 | 3 × 3 | nenhuma (repetir) | 600 / 250 |
+| 2 | 3 × 3 | ordem inversa | 600 / 250 |
+| 3 | 3 × 3 | espelho horizontal (esquerda ↔ direita) | 600 / 250 |
+| 4 | 4 × 4 | giro de 90° no sentido horário | 600 / 250 |
+| 5 | 4 × 4 | espelho + ordem inversa | 500 / 200 |
+| 6 | 4 × 4 | uma das anteriores, sorteada e mostrada antes de cada rodada | 500 / 200 |
+
+Gerador: a sequência inteira (comprimento `target`) é sorteada no início
+com o `Rng` da seed, e a rodada `r` mostra os `r + 1` primeiros passos
+(começa com 2 casas na rodada 1). A mesma casa pode repetir, mas não duas
+vezes seguidas. No nível 6, a transformação de cada rodada também vem da
+seed.
+
+**Sem sorte:** a sequência e a transformação são mostradas inteiras antes
+da resposta.
+
+Partida: rodada = exibição → resposta. O jogador toca as casas da
+sequência transformada, e cada toque é conferido na hora. O primeiro
+toque errado perde a partida e mostra a resposta esperada. Completar a
+rodada passa à seguinte, mais longa. Vence ao completar a rodada de
+comprimento `target`. A transformação vigente fica escrita na tela
+durante a exibição e a resposta.
+
+- **AC-1** — Transformações: tabela por transformação numa grade 3 × 3 e
+  4 × 4 (casa e ordem esperadas para uma sequência conhecida).
+  *Testes:* `SequenceTransformTest > each transform maps cells and order as expected`.
+- **AC-2** — Gerador: sequência de comprimento `target`, sem a mesma casa
+  duas vezes seguidas, dentro da grade do nível; mesma seed → mesma
+  sequência e transformações. Nível fora de `1..6` é erro.
+  *Testes:*
+  `SequenceGeneratorPropTest > sequence fits the grid without immediate repeats for any seed and level`,
+  `SequenceGeneratorPropTest > same seed yields same sequence for any seed and level`,
+  `SequenceGameTest > generate rejects a level outside the game`.
+- **AC-3** — Jogo: a resposta certa passa de rodada; um toque errado
+  perde; completar `target` vence; toque durante a exibição é ignorado;
+  desistir perde.
+  *Testes:* `SequenceGameTest > correct answer moves to a longer round`,
+  `SequenceGameTest > wrong tap loses`,
+  `SequenceGameTest > completing the target length wins`,
+  `SequenceGameTest > taps during display are ignored`,
+  `SequenceGameTest > giving up loses`.
+- **AC-4** — Métricas: `Rodadas` (rodadas completas), `Comprimento`
+  (maior sequência acertada).
+  *Testes:* `SequenceGameTest > record carries rounds and length`.
+- **AC-5** — Tela: grade com casas que acendem pelo relógio, a
+  transformação escrita acima ("Repita invertido"), toque com retorno
+  visual.
+  *Testes:* `SequenceScreenTest > cells light up with the clock`,
+  `SequenceScreenTest > answering a round starts the next one`.
+- **AC-6** — Ícone `ic_game_transformed_sequence.xml`
+  ([[ADR-T21-1 Every game has its own icon]]): caramelo `#7B3F00`, grade
+  3 × 3 com três casas numeradas e uma seta curva de giro. Cor e desenho
+  podem mudar no spec, desde que não repitam os de outro jogo e o branco
+  tenha contraste.
+  *Testes:* `GameIconsTest`.
+- **AC-7** — O jogo está instalado: aparece na Home, em Memória.
+  *Testes:* `MainActivityTest > main activity lists transformed sequence under memory`.
+
+## Out of scope
+
+- Som ou cores por casa (a variante clássica de quatro cores).
+- Transformação aritmética de posição (deslocar em k casas).
+
+## Files owned
+
+- `core/src/main/kotlin/**/games/sequence/**` e testes
+- `app/src/main/kotlin/**/ui/games/sequence/**` e testes
+- registro em `GameRegistry` e em `MainActivity.kt` (`installedGames`)
+- `app/src/main/res/values/strings.xml`, `app/src/main/res/drawable/ic_game_transformed_sequence.xml`
+- `app/src/test/kotlin/dev/game/app/MainActivityTest.kt`
+- `app/build.gradle.kts`: limiar de cobertura, se ela subir
+
+## Subtasks (one commit each)
+
+- [ ] spec — `docs(T32): specify transformed sequence acceptance criteria`
+- [ ] tests — `test(T32): add failing tests for transformed sequence`
+- [ ] models — `feat(T32): add transformed sequence types`
+- [ ] behaviour — `feat(T32): implement transformed sequence`
+- [ ] quality — `chore(T32): pass check`
+- [ ] docs — `docs(T32): record transformed sequence log`
+
+## Log
+
+- 2026-12-10 — Aceita pelo dono em [[Segunda leva de jogos]] (N30).

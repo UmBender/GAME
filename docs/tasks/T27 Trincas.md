@@ -1,0 +1,129 @@
+---
+id: T27
+title: Trincas
+status: todo
+wave: 4
+branch: task/T27-trios
+depends_on: ["[[T22 Opções de partida]]"]
+adrs: []
+feature:
+tutorial:
+tags: [task, game, logic]
+---
+
+# T27 Trincas
+
+## Goal
+
+Cartas com atributos (forma, cor, quantidade, preenchimento). Três cartas
+formam uma trinca quando, em cada atributo, são todas iguais ou todas
+diferentes. O jogador acha o máximo de trincas na mesa antes do tempo
+acabar. Matematicamente, três vetores de 𝔽₃ⁿ cuja soma é zero. Catálogo
+lógico-matemático, categoria E (N14 em [[Segunda leva de jogos]]).
+
+## Spec
+
+Pacotes `dev.game.core.games.trios` e `dev.game.app.ui.games.trios`. Id
+`trios`, nome "Trincas", em Lógica. Símbolos, cores e nome são próprios
+do app (formas: círculo, quadrado, triângulo; preenchimento: contorno,
+listrado, cheio). Não copia a arte de nenhum jogo de cartas.
+
+Opção (T22): `minutes`, valores 1, 2, 3, **visível**, `fromLevel` = 1 em
+todos os níveis. Meta = meta por minuto do nível × `minutes`.
+
+Tabela de níveis (`maxLevel = 4`):
+
+| Nível | Atributos | Baralho | Mesa | Meta por minuto |
+|-------|-----------|---------|------|-----------------|
+| 1 | 3 (sem preenchimento: todas cheias) | 27 | 9 | 4 |
+| 2 | 4 | 81 | 12 | 3 |
+| 3 | 4 | 81 | 12 | 4 |
+| 4 | 4 | 81 | 12 | 5 |
+
+O tempo chega pelas ações (`atMillis`), como na T15
+([[ADR-T15-1 Timed games read the match clock]]).
+
+Gerador: embaralha o baralho com o `Rng` da seed e serve a mesa. Quando o
+jogador acha uma trinca, as três cartas saem e as próximas do baralho
+entram nos lugares. Quando o baralho acaba, ele é embaralhado de novo
+(com as cartas fora da mesa), com um `Rng` derivado da seed e do número
+da troca.
+
+**Sem sorte:** a mesa sempre tem ao menos uma trinca. Se uma reposição
+deixaria a mesa sem trinca, a carta seguinte do baralho que cria uma
+trinca troca de lugar com a carta que entraria. Assim não há "não existe
+trinca" e o jogador nunca fica parado por azar.
+
+Jogada: tocar três cartas. Trinca: conta acerto e repõe. Não é trinca:
+conta erro e desmarca. A rodada termina na primeira ação com `atMillis ≥
+minutes × 60 000`. Vence com acertos ≥ meta e erros ≤ acertos ÷ 2
+(para baixo). "Desistir" é `Lost`.
+
+- **AC-1** — Verificador: tabela de trios (todos iguais num atributo e
+  diferentes nos outros; todos diferentes em tudo; quase-acertos: dois
+  iguais e um diferente num só atributo) para 3 e 4 atributos.
+  *Testes:* `TrioCheckerTest > checker accepts all same or all different per attribute`,
+  `TrioCheckerTest > checker rejects two alike and one different`.
+- **AC-2** — Gerador: baralho completo e sem repetição para o número de
+  atributos; mesa do tamanho do nível; mesma seed → mesma mesa. Nível fora
+  de `1..4` é erro.
+  *Testes:*
+  `TriosGeneratorPropTest > deck holds every card once for any seed and level`,
+  `TriosGeneratorPropTest > same seed yields same table for any seed and level`,
+  `TriosGameTest > generate rejects a level outside the game`.
+- **AC-3** — Sem sorte: depois do início e de qualquer sequência de
+  trincas achadas, a mesa tem ao menos uma trinca.
+  *Testes:*
+  `TriosGeneratorPropTest > table always holds a trio after any found trios for any seed and level`.
+- **AC-4** — Rodada: trinca conta e repõe; não-trinca conta erro e
+  desmarca; termina no tempo da opção; vence com acertos ≥ meta e erros ≤
+  metade dos acertos; ação depois do fim é ignorada.
+  *Testes:* `TriosGameTest > found trio is replaced from the deck`,
+  `TriosGameTest > wrong pick counts a mistake`,
+  `TriosGameTest > minutes option sets the round and the target`,
+  `TriosGameTest > reaching the target with few mistakes wins`,
+  `TriosGameTest > too many mistakes lose`,
+  `TriosGameTest > giving up loses`.
+- **AC-5** — Métricas: `Acertos`, `Erros`, `Média (ms)` (tempo médio
+  entre trincas).
+  *Testes:* `TriosGameTest > record carries found mistakes and mean time`.
+- **AC-6** — Tela: cartas em grade de 3 colunas desenhadas no Compose
+  (sem imagens), seleção visível, contador de tempo e "Trincas: 3 / 4";
+  cada carta descreve seus atributos ao leitor de tela.
+  *Testes:* `TriosScreenTest > picking a trio replaces it`,
+  `TriosScreenTest > card describes its attributes`.
+- **AC-7** — Ícone `ic_game_trios.xml`
+  ([[ADR-T21-1 Every game has its own icon]]): mostarda-escuro `#7A5C00`,
+  três cartas lado a lado com um, dois e três losangos. Cor e desenho
+  podem mudar no spec, desde que não repitam os de outro jogo e o branco
+  tenha contraste.
+  *Testes:* `GameIconsTest`.
+- **AC-8** — O jogo está instalado: aparece na Home, em Lógica.
+  *Testes:* `MainActivityTest > main activity lists trios under logic`.
+
+## Out of scope
+
+- A variante de memória com carta oculta (M16 da primeira leva).
+- Dica.
+
+## Files owned
+
+- `core/src/main/kotlin/**/games/trios/**` e testes
+- `app/src/main/kotlin/**/ui/games/trios/**` e testes
+- registro em `GameRegistry` e em `MainActivity.kt` (`installedGames`)
+- `app/src/main/res/values/strings.xml`, `app/src/main/res/drawable/ic_game_trios.xml`
+- `app/src/test/kotlin/dev/game/app/MainActivityTest.kt`
+- `app/build.gradle.kts`: limiar de cobertura, se ela subir
+
+## Subtasks (one commit each)
+
+- [ ] spec — `docs(T27): specify trios acceptance criteria`
+- [ ] tests — `test(T27): add failing tests for trios`
+- [ ] models — `feat(T27): add trios types`
+- [ ] behaviour — `feat(T27): implement trios`
+- [ ] quality — `chore(T27): pass check`
+- [ ] docs — `docs(T27): record trios log`
+
+## Log
+
+- 2026-12-10 — Aceita pelo dono em [[Segunda leva de jogos]] (N14).

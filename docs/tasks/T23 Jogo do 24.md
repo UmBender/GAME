@@ -1,0 +1,139 @@
+---
+id: T23
+title: Jogo do 24
+status: todo
+wave: 4
+branch: task/T23-twenty-four
+depends_on: ["[[T22 Opções de partida]]"]
+adrs: []
+feature:
+tutorial:
+tags: [task, game, logic]
+---
+
+# T23 Jogo do 24
+
+## Goal
+
+Quatro cartas com números. O jogador combina duas por vez com + − × ÷, e
+o resultado vira uma carta nova, até sobrar uma. Vence a rodada quem
+chega a 24. Uma partida tem várias rodadas. Catálogo lógico-matemático,
+categoria A (N10 em [[Segunda leva de jogos]]).
+
+## Spec
+
+Pacotes `dev.game.core.games.twentyfour` e
+`dev.game.app.ui.games.twentyfour`. Id `twenty_four`, nome na Home
+"Jogo do 24", em Lógica.
+
+Aritmética com **frações exatas** (numerador e denominador inteiros,
+sempre reduzidos), para que `8 ÷ (3 − 8 ÷ 3) = 24` funcione. Divisão por
+zero é uma jogada recusada, que não muda o estado.
+
+Tabela de níveis (`maxLevel = 5`):
+
+| Nível | Números | Exigência sobre as soluções |
+|-------|---------|-----------------------------|
+| 1 | 1–6 | existe solução só com + − × |
+| 2 | 1–9 | existe solução só com + − × |
+| 3 | 1–9 | existe solução (qualquer operação) |
+| 4 | 1–13 | existe solução |
+| 5 | 1–13 | existe solução, e **toda** solução passa por uma fração não inteira |
+
+Opção (T22): `rounds` (rodadas por partida), valores 5, 10, 15,
+**visível**, `fromLevel` = 5 em todos os níveis.
+
+A rodada `i` (contando de 0) vem de uma seed derivada da seed da partida e
+de `i`. O gerador sorteia 4 números da faixa e confirma por força bruta
+(todas as ordens e operações) a exigência do nível. Se não cumpre, sorteia
+de novo com o mesmo `Rng`.
+
+**Sem sorte:** toda rodada tem solução, então o jogador sempre pode
+chegar a 24.
+
+Jogada: tocar uma carta, um operador e outra carta. As duas somem e a
+carta do resultado aparece. "Desfazer" volta uma jogada, e "Recomeçar"
+volta às 4 cartas. Quando sobra uma carta: se for 24, a rodada é acertada
+e a próxima começa. Se não for, a carta fica marcada como errada até o
+jogador desfazer ou recomeçar. "Pular" passa a rodada como não resolvida.
+"Desistir" termina a partida em `Lost`
+([[ADR-T11-1 Giving up is a game action that loses]]).
+
+Fim: depois da última rodada. Vence com acertos ≥ 80 % das rodadas
+(arredondado para cima: 4 de 5, 8 de 10, 12 de 15). Na tela de resultado
+([[ADR-T10-1 Games reveal text on the result screen]]), cada rodada
+pulada mostra uma solução.
+
+- **AC-1** — Gerador por nível, pela tabela: 4 números na faixa; a
+  exigência do nível vale; mesma seed e rodada → mesmos números. Nível fora
+  de `1..5` é erro.
+  *Testes:*
+  `TwentyFourGeneratorPropTest > numbers fit the level range for any seed level and round`,
+  `TwentyFourGeneratorPropTest > every round has a solution meeting the level rule for any seed level and round`,
+  `TwentyFourGeneratorPropTest > same seed yields same round for any seed level and round`,
+  `TwentyFourGameTest > generate rejects a level outside the game`.
+- **AC-2** — Resolvedor e frações: o resolvedor acha uma solução quando há
+  e diz que não há quando não há (tabela: `1 1 1 1` sem solução; `3 3 8 8`
+  só com fração; `4 6 1 1`, `12 12 1 1` com solução inteira). A aritmética
+  reduz frações e recusa a divisão por zero.
+  *Testes:* `TwentyFourSolverTest > solver finds or rules out a solution`,
+  `FractionTest > fractions stay reduced through every operation`,
+  `FractionTest > dividing by zero is refused`.
+- **AC-3** — Jogadas: combinar duas cartas troca as duas pelo resultado;
+  desfazer e recomeçar voltam o estado; última carta igual a 24 acerta e
+  passa de rodada; diferente de 24 fica marcada errada; pular conta a
+  rodada como não resolvida; desistir perde; ação depois do fim é erro.
+  *Testes:* `TwentyFourGameTest > combining two cards leaves their result`,
+  `TwentyFourGameTest > undo and restart bring cards back`,
+  `TwentyFourGameTest > last card of twenty four solves the round`,
+  `TwentyFourGameTest > last card not twenty four is marked wrong`,
+  `TwentyFourGameTest > skip moves on unsolved`,
+  `TwentyFourGameTest > giving up loses`,
+  `TwentyFourGameTest > action after the end is rejected`.
+- **AC-4** — Fim e opção: a partida tem `rounds` rodadas; vence com
+  acertos ≥ 80 % (para cima).
+  *Testes:* `TwentyFourGameTest > rounds option sets the number of rounds`,
+  `TwentyFourGameTest > solving eighty percent wins`,
+  `TwentyFourGameTest > solving fewer loses`.
+- **AC-5** — Métricas: `Acertos`, `Pulos`, `Média (ms)` (tempo médio por
+  rodada acertada).
+  *Testes:* `TwentyFourGameTest > record carries solved skipped and mean time`.
+- **AC-6** — Tela: as cartas em linha (fração mostrada como `8/3`), os
+  quatro operadores, os botões "Desfazer", "Recomeçar", "Pular" e
+  "Desistir", e o contador "Rodada 3 / 5".
+  *Testes:* `TwentyFourScreenTest > tapping card operator card combines them`,
+  `TwentyFourScreenTest > reaching twenty four starts the next round`.
+- **AC-7** — Ícone `ic_game_twenty_four.xml`
+  ([[ADR-T21-1 Every game has its own icon]]): cinza-azulado `#37474F`,
+  quatro cartas em leque com "24" no centro. Cor e desenho podem mudar no
+  spec, desde que não repitam os de outro jogo e o branco tenha contraste.
+  *Testes:* `GameIconsTest` (o jogo entra em `installedGames`).
+- **AC-8** — O jogo está instalado: aparece na Home, em Lógica.
+  *Testes:* `MainActivityTest > main activity lists twenty four under logic`.
+
+## Out of scope
+
+- O alvo com seis números (N17), que pode reusar o resolvedor depois.
+- Dica durante a rodada.
+
+## Files owned
+
+- `core/src/main/kotlin/**/games/twentyfour/**` e testes
+- `app/src/main/kotlin/**/ui/games/twentyfour/**` e testes
+- registro em `GameRegistry` e em `app/src/main/kotlin/dev/game/app/MainActivity.kt` (`installedGames`)
+- `app/src/main/res/values/strings.xml`, `app/src/main/res/drawable/ic_game_twenty_four.xml`
+- `app/src/test/kotlin/dev/game/app/MainActivityTest.kt`
+- `app/build.gradle.kts`: limiar de cobertura, se ela subir
+
+## Subtasks (one commit each)
+
+- [ ] spec — `docs(T23): specify twenty four acceptance criteria`
+- [ ] tests — `test(T23): add failing tests for twenty four`
+- [ ] models — `feat(T23): add twenty four types`
+- [ ] behaviour — `feat(T23): implement twenty four`
+- [ ] quality — `chore(T23): pass check`
+- [ ] docs — `docs(T23): record twenty four log`
+
+## Log
+
+- 2026-12-10 — Aceita pelo dono em [[Segunda leva de jogos]] (N10).

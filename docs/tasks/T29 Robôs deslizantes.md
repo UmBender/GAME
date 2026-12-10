@@ -1,0 +1,128 @@
+---
+id: T29
+title: Robôs deslizantes
+status: todo
+wave: 4
+branch: task/T29-sliding-robots
+depends_on: ["[[T22 Opções de partida]]"]
+adrs: []
+feature:
+tutorial:
+tags: [task, game, logic]
+---
+
+# T29 Robôs deslizantes
+
+## Goal
+
+Um tabuleiro 8 × 8 com paredes e alguns robôs. Um robô escolhido anda em
+linha reta até bater numa parede, na borda ou em outro robô. O jogador
+leva o robô-alvo até a casa marcada, de preferência no menor número de
+movimentos. É busca num espaço de estados. Catálogo lógico-matemático,
+categoria F (N25 em [[Segunda leva de jogos]]).
+
+## Spec
+
+Pacotes `dev.game.core.games.robots` e `dev.game.app.ui.games.robots`. Id
+`sliding_robots`, nome "Robôs deslizantes", em Lógica.
+
+Sem opções: o tabuleiro tem tamanho fixo, e a dificuldade é o par.
+
+Tabela de níveis (`maxLevel = 5`):
+
+| Nível | Robôs | Par (mínimo de movimentos) |
+|-------|-------|----------------------------|
+| 1 | 1 | 2–3 |
+| 2 | 2 | 3–4 |
+| 3 | 2 | 5–6 |
+| 4 | 3 | 5–6 |
+| 5 | 3 | 7–8 |
+
+Gerador, com o `Rng` da seed: sorteia paredes (segmentos entre casas,
+cerca de 12 % das bordas internas, mais alguns "cantos" em L) e as
+posições dos robôs. Faz uma busca em largura sobre o estado de **todos**
+os robôs (qualquer robô se move, e um robô parado serve de anteparo). O
+alvo é uma casa sorteada entre as que o robô-alvo alcança com mínimo
+dentro da faixa do par. Se nenhuma casa cair na faixa, sorteia o
+tabuleiro de novo. O par fica nos parâmetros.
+
+**Sem sorte:** o alvo é sempre alcançável, e o par é o mínimo exato, que
+o gerador conhece.
+
+Jogada: tocar um robô e depois uma direção (ou deslizar o dedo sobre o
+robô). Um movimento que não desloca o robô não conta. "Desfazer" volta um
+movimento, mas a contagem total continua (métrica `Movimentos`).
+"Recomeçar" volta ao início. Vence quando o robô-alvo para no alvo.
+Resultado: "no par" quando os movimentos do caminho final igualam o par.
+"Desistir" é `Lost` e mostra uma solução mínima.
+
+- **AC-1** — Movimento: tabela (robô para antes da parede, antes de outro
+  robô e na borda; robô encostado não se move).
+  *Testes:* `RobotsRulesTest > robot slides until a wall`,
+  `RobotsRulesTest > robot stops next to another robot`,
+  `RobotsRulesTest > blocked move does not count`.
+- **AC-2** — Busca: num tabuleiro feito à mão, o mínimo da busca é o
+  conhecido (incluindo um caso que exige mover outro robô antes).
+  *Testes:* `RobotsSolverTest > solver finds the minimum on known boards`,
+  `RobotsSolverTest > solver uses a helper robot when needed`.
+- **AC-3** — Gerador: robôs pelo nível; par dentro da faixa e igual ao
+  mínimo da busca; a solução guardada leva o robô-alvo ao alvo com par
+  movimentos; mesma seed → mesmo tabuleiro. Nível fora de `1..5` é erro.
+  *Testes:*
+  `RobotsGeneratorPropTest > par is the minimum and fits the level for any seed and level`,
+  `RobotsGeneratorPropTest > stored solution reaches the target for any seed and level`,
+  `RobotsGeneratorPropTest > same seed yields same board for any seed and level`,
+  `RobotsGameTest > generate rejects a level outside the game`.
+- **AC-4** — Jogo: chegar ao alvo vence; desfazer e recomeçar voltam o
+  estado e mantêm a contagem total; desistir perde; ação depois do fim é
+  erro.
+  *Testes:* `RobotsGameTest > target robot on target wins`,
+  `RobotsGameTest > undo keeps the total move count`,
+  `RobotsGameTest > giving up loses`,
+  `RobotsGameTest > action after the end is rejected`.
+- **AC-5** — Métricas: `Movimentos` (total), `Caminho` (movimentos do
+  caminho final), `Par`.
+  *Testes:* `RobotsGameTest > record carries moves path and par`.
+- **AC-6** — Tela: grade com paredes grossas, robôs coloridos (o alvo com
+  a mesma cor da casa-alvo), setas de direção para o robô selecionado e
+  "Movimentos: 3 / par 4".
+  *Testes:* `RobotsScreenTest > selecting a robot and a direction moves it`,
+  `RobotsScreenTest > reaching the target wins`.
+- **AC-7** — Ícone `ic_game_sliding_robots.xml`
+  ([[ADR-T21-1 Every game has its own icon]]): oliva `#556B2F`, um robô
+  simples com uma seta de deslize até uma parede. Cor e desenho podem
+  mudar no spec, desde que não repitam os de outro jogo e o branco tenha
+  contraste.
+  *Testes:* `GameIconsTest`.
+- **AC-8** — O jogo está instalado: aparece na Home, em Lógica.
+  *Testes:* `MainActivityTest > main activity lists sliding robots under logic`.
+
+## Out of scope
+
+- Tabuleiro 16 × 16 e vários alvos por partida.
+- A variante de memória ("mental", M da primeira leva).
+
+## Files owned
+
+- `core/src/main/kotlin/**/games/robots/**` e testes
+- `app/src/main/kotlin/**/ui/games/robots/**` e testes
+- registro em `GameRegistry` e em `MainActivity.kt` (`installedGames`)
+- `app/src/main/res/values/strings.xml`, `app/src/main/res/drawable/ic_game_sliding_robots.xml`
+- `app/src/test/kotlin/dev/game/app/MainActivityTest.kt`
+- `app/build.gradle.kts`: limiar de cobertura, se ela subir
+
+## Subtasks (one commit each)
+
+- [ ] spec — `docs(T29): specify sliding robots acceptance criteria`
+- [ ] tests — `test(T29): add failing tests for sliding robots`
+- [ ] models — `feat(T29): add sliding robots types`
+- [ ] behaviour — `feat(T29): implement sliding robots`
+- [ ] quality — `chore(T29): pass check`
+- [ ] docs — `docs(T29): record sliding robots log`
+
+## Log
+
+- 2026-12-10 — Aceita pelo dono em [[Segunda leva de jogos]] (N25).
+  Busca sobre 3 robôs num 8 × 8: até 64³ estados. O teste de propriedade
+  precisa caber no tempo do `check`; se não couber, o spec reduz as
+  paredes ou os robôs do nível, nunca as iterações.

@@ -22,7 +22,8 @@ injetável e dificuldade que acompanha o desempenho.
 ## Tasks
 
 Primeira leva decidida em [[Primeira leva de jogos]] (5 de memória, 5 de
-lógica, escolhidos pelo menor custo de implementação).
+lógica, escolhidos pelo menor custo de implementação). Segunda leva em
+[[Segunda leva de jogos]] (12 jogos, T23–T34, depois da T22 de opções).
 
 | Id | Título | Onda | Depende de | Status |
 |----|--------|------|------------|--------|
@@ -47,6 +48,19 @@ lógica, escolhidos pelo menor custo de implementação).
 | T19 | [[T19 Dependências em wikilink no batch]] (correção) | 0 | T16 | done |
 | T20 | [[T20 Teste do runner herda BATCH_ROOT]] (correção) | 0 | T16 | done |
 | T21 | [[T21 Ícones dos jogos]] (feature) | 3 | T06, T07, T10, T11, T12, T14, T15 | done |
+| T22 | [[T22 Opções de partida]] (feature) | 4 | T08, T09, T13 | todo |
+| T23 | [[T23 Jogo do 24]] (lógica) | 4 | T22 | todo |
+| T24 | [[T24 Nonograma]] (lógica) | 4 | T22 | todo |
+| T25 | [[T25 Quadrado latino com blocos]] (lógica) | 4 | T22 | todo |
+| T26 | [[T26 Gaiolas aritméticas]] (lógica) | 4 | T22, T25 | todo |
+| T27 | [[T27 Trincas]] (lógica) | 4 | T22 | todo |
+| T28 | [[T28 Pontes]] (lógica) | 4 | T22 | todo |
+| T29 | [[T29 Robôs deslizantes]] (lógica) | 4 | T22 | todo |
+| T30 | [[T30 Lâmpadas]] (lógica) | 4 | T22 | todo |
+| T31 | [[T31 Pares ocultos]] (memória) | 4 | T22 | todo |
+| T32 | [[T32 Sequência transformada]] (memória) | 4 | T22 | todo |
+| T33 | [[T33 Rainha no canto]] (lógica) | 4 | T22 | todo |
+| T34 | [[T34 Campo minado sem chute]] (lógica) | 4 | T22 | todo |
 
 Ordem de implementação, com a justificativa de cada posição:
 [[Primeira leva de jogos#Ordem de implementação]]. Resumo da onda 3: T10,
