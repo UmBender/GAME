@@ -49,7 +49,9 @@ class SumsGeneratorPropTest {
                     params.numbers[cell] shouldNotBe 0
                 }
                 start.numbers shouldBe params.numbers
-                start.on.cells.all { start.on[it] }.shouldBeTrue()
+                start.on.cells
+                    .all { start.on[it] }
+                    .shouldBeTrue()
                 start.toggles shouldBe 0
                 game.outcome(start) shouldBe Outcome.Playing
             }

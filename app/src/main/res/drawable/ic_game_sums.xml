@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Game icon (ADR-T21-1): a 2 by 2 board, a target at the end of a row and of a column, and a sum sign. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:fillColor="#FFC62828"
+        android:pathData="M10,0h28a10,10 0,0 1,10 10v28a10,10 0,0 1,-10 10h-28a10,10 0,0 1,-10 -10v-28a10,10 0,0 1,10 -10z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M7,7h10v10h-10zM19,7h10v10h-10zM7,19h10v10h-10zM19,19h10v10h-10z" />
+    <path
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="2"
+        android:pathData="M32,12a5,5 0,1 0,10 0a5,5 0,1 0,-10 0M7,37a5,5 0,1 0,10 0a5,5 0,1 0,-10 0" />
+    <path
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:pathData="M31,36h12M37,30v12" />
+</vector>
