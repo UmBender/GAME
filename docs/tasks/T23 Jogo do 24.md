@@ -1,7 +1,7 @@
 ---
 id: T23
 title: Jogo do 24
-status: in-progress
+status: review
 wave: 4
 branch: task/T23-twenty-four
 depends_on: ["[[T22 Opções de partida]]"]
@@ -172,11 +172,11 @@ carta sem operador escolhe a outra.
 ## Subtasks (one commit each)
 
 - [x] spec — `docs(T23): specify twenty four acceptance criteria`
-- [ ] tests — `test(T23): add failing tests for twenty four`
-- [ ] models — `feat(T23): add twenty four types`
-- [ ] behaviour — `feat(T23): implement twenty four`
-- [ ] quality — `chore(T23): pass check`
-- [ ] docs — `docs(T23): record twenty four log`
+- [x] tests — `test(T23): add failing tests for twenty four`
+- [x] models — `feat(T23): add twenty four types`
+- [x] behaviour — `feat(T23): implement twenty four`
+- [x] quality — `chore(T23): pass check`
+- [x] docs — `docs(T23): record twenty four log`
 
 ## Log
 
@@ -189,3 +189,14 @@ carta sem operador escolhe a outra.
   formato gravado.
 - 2026-12-10 — `ResultScreen.kt` entrou em *Files owned*: com até 15 linhas
   de solução a tela precisa rolar para os botões não sumirem.
+- 2026-12-10 — Implementada. `+` e `×` são buscados numa ordem só, e o
+  veredito do nível é memorizado por conjunto ordenado de números: sem isso
+  o sorteio do nível 5 (poucas mãos exigem fração) levava minutos nos testes
+  de propriedade. A sequência de sorteios e o limite de 10 000 não mudam.
+- 2026-12-10 — `./gradlew check koverVerify` verde. Cobertura: `core` 100 %,
+  `app` 97,56 % (limiar 97, mantido). Nenhum ADR novo.
+- 2026-12-10 — PENDENTE: `./gradlew connectedDebugAndroidTest` (sem aparelho
+  no batch; a task não adiciona teste instrumentado).
+- 2026-12-10 — *Manual checks*, com o app instalado no celular: aparência
+  das cartas, dos operadores e do ícone; no nível 5, se a troca de rodada e
+  a tela de resultado com 15 rodadas respondem sem engasgo.
