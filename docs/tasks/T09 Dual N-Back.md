@@ -41,12 +41,12 @@ o próprio N.
   falso alarme.
   *Testes:* `NBackScoringTest`.
 - **AC-3** — Escada própria (`NBackLadder`, no `levelRule` do jogo,
-  [[ADR-T03-2 Level rule per game]]): média das duas precisões ≥ 80 % sobe
+  [[ADR-T03-2 Level rules and progress wiring]]): média das duas precisões ≥ 80 % sobe
   N; < 50 % desce; entre os dois mantém; partida abandonada não muda nada.
   A partida termina `Won` com média ≥ 80 % e `Lost` abaixo disso.
   *Testes:* `NBackLadderTest`, `NBackGameTest` (`match is won from 80
   percent`, `game uses its own ladder`).
-- **AC-4** — Ritmo pelo `Clock` ([[ADR-T15-1 Timed rounds read the match
+- **AC-4** — Ritmo pelo `Clock` ([[ADR-T15-1 Timed games read the match
   clock]]): as ações levam o tempo decorrido; 2500 ms por passo, com a
   casa acesa (dígito dentro dela) nos primeiros 500 ms; o toque vale para o
   passo em curso; a partida acaba sozinha depois do último passo.
@@ -103,4 +103,4 @@ o próprio N.
   passo todo. Escolhido dentro da casa, 500 ms: os dois canais têm o mesmo
   tempo de exposição.
 - 2026-12-10 — Sem ADR novo: o gancho `Game.levelRule` já existe
-  ([[ADR-T03-2 Level rule per game]]).
+  ([[ADR-T03-2 Level rules and progress wiring]]).
