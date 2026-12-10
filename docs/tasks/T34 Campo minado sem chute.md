@@ -164,3 +164,18 @@ o campo. Vence quando todas as casas seguras estão abertas. "Desistir" é
 - 2026-12-10 — Spec (batch): ADR-T34-1 escrito como `accepted` conforme o
   plano do dono (decisão já tomada na nota). Branch a partir de
   `task/T22-match-options`.
+- 2026-12-10 — Modelos (batch): `Mines.kt` (tamanho, campo, estado,
+  ações, params), `MinesRules.kt` (`MinesRules.reveal`, `MinesSolver`,
+  `MinesGenerator`), `MinesGame.kt`, `MinesScreen.kt` +
+  `minesweeperPlayable`, ícone carmim. Os 21 testes do core falham por
+  `NotImplementedError`.
+- 2026-12-10 — DECISÃO PENDENTE DO DONO: a fase reserva (orçamento
+  esgotado) é construída de forma determinística — casa inicial (0, 0) e
+  as minas nas últimas casas em ordem de linha — em vez de "seed + uma
+  tentativa fixa", porque assim o resolvedor a termina sempre (ADR-T34-1
+  pede reserva verificada); o teste `exhausted budget falls back…` prova
+  isso. Alternativa: sortear com tentativa fixa (pode exigir chute).
+- Falta (fase 2): corpos dos `TODO()`, tela (rolagem nos dois sentidos,
+  `contentDescription` "Linha r, coluna c: fechada|bandeira|vazia|N",
+  contador "Minas: N", toque em número = acorde), medir tentativas médias
+  no *Log*. Instrumentados: PENDENTE (nenhum novo).

@@ -12,6 +12,7 @@ import dev.game.app.ui.games.chimp.chimpPlayable
 import dev.game.app.ui.games.digitspan.digitSpanPlayable
 import dev.game.app.ui.games.hiddencode.hiddenCodePlayable
 import dev.game.app.ui.games.lightsout.lightsOutPlayable
+import dev.game.app.ui.games.minesweeper.minesweeperPlayable
 import dev.game.app.ui.games.nback.nBackPlayable
 import dev.game.app.ui.games.nim.nimPlayable
 import dev.game.app.ui.games.pattern.visualPatternPlayable
@@ -31,6 +32,7 @@ val installedGames: List<PlayableGame<*, *, *>> =
         binaryBlitzPlayable,
         nimPlayable,
         lightsOutPlayable,
+        minesweeperPlayable,
         slidingPlayable,
         sumsPlayable,
         visualPatternPlayable,
