@@ -1,7 +1,7 @@
 ---
 id: T31
 title: Pares ocultos
-status: in-progress
+status: review
 wave: 4
 branch: task/T31-hidden-pairs
 depends_on: ["[[T22 Opções de partida]]"]
@@ -101,7 +101,8 @@ na fechada.
 - **AC-5** — Tela: grade de cartas com o verso liso e a frente com o
   símbolo, contador "Erros: 2 / 6"; o leitor de tela diz o símbolo da
   carta aberta.
-  *Testes:* `PairsScreenTest > finding every pair wins`.
+  *Testes:* `PairsScreenTest > finding every pair wins`,
+  `PairsCardTest > every symbol and the back of a card look different`.
 - **AC-6** — Ícone `ic_game_hidden_pairs.xml`
   ([[ADR-T21-1 Every game has its own icon]]): ameixa `#6A1B4D`, duas
   cartas abertas com o mesmo símbolo e uma virada. Cor e desenho podem
@@ -127,12 +128,12 @@ na fechada.
 
 ## Subtasks (one commit each)
 
-- [ ] spec — `docs(T31): specify hidden pairs acceptance criteria`
-- [ ] tests — `test(T31): add failing tests for hidden pairs`
-- [ ] models — `feat(T31): add hidden pairs types`
-- [ ] behaviour — `feat(T31): implement hidden pairs`
-- [ ] quality — `chore(T31): pass check`
-- [ ] docs — `docs(T31): record hidden pairs log`
+- [x] spec — `docs(T31): specify hidden pairs acceptance criteria`
+- [x] tests — `test(T31): add failing tests for hidden pairs`
+- [x] models — `feat(T31): add hidden pairs types`
+- [x] behaviour — `feat(T31): implement hidden pairs`
+- [x] quality — `chore(T31): pass check`
+- [x] docs — `docs(T31): record hidden pairs log`
 
 ## Log
 
@@ -144,3 +145,18 @@ na fechada.
 - 2026-12-10 — DECISÃO PENDENTE DO DONO: a opção `pairs` fica oculta (plano
   do batch). Expor exigirá definir a grade e o limite de erros por número de
   pares.
+- 2026-12-10 — Implementada. Gerador por Fisher–Yates com o `Rng` da seed;
+  a espiada usa `FlashPhases` e a virada de volta segue o relógio da
+  partida. O jogo entra no `GameRegistry` por `installedGames`.
+- 2026-12-10 — As cores das cartas ficam em `PairsCard.kt`, não em
+  `colors.xml` (fora de *Files owned*).
+- 2026-12-10 — Teste a mais no passo 6 (`PairsCardTest`, commit próprio):
+  o Robolectric sem gráficos nativos não executa o `Canvas`, e a cobertura
+  do `app` caía para 95,99% (mínimo 97). O teste desenha as 18 cartas e o
+  verso e exige que todas sejam diferentes. Cobertura final do `app`:
+  97,58%; o limiar fica em 97. `core` segue em 100%.
+- 2026-12-10 — `./gradlew check koverVerify` verde.
+- 2026-12-10 — PENDENTE: `./gradlew connectedDebugAndroidTest` (sem
+  aparelho no batch).
+- *Manual checks:* no celular, conferir se as formas e cores se distinguem
+  no nível 6 (6 × 6), se o tempo de espiada é confortável e o ícone na Home.
