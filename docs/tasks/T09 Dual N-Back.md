@@ -1,7 +1,7 @@
 ---
 id: T09
 title: Dual N-Back
-status: in-progress
+status: review
 wave: 3
 branch: task/T09-dual-n-back
 depends_on: ["[[T03 Progressão de nível e histórico]]", "[[T04 Fases de exibição e recordação]]", "[[T05 Grade e tabuleiro comum]]"]
@@ -82,12 +82,12 @@ o próprio N.
 
 ## Subtasks (one commit each)
 
-- [ ] spec — `docs(T09): specify dual n-back acceptance criteria`
-- [ ] tests — `test(T09): add failing tests for dual n-back`
-- [ ] models — `feat(T09): add dual n-back types`
-- [ ] behaviour — `feat(T09): implement dual n-back`
-- [ ] quality — `chore(T09): pass lint and coverage ratchet`
-- [ ] docs — `docs(T09): record dual n-back log`
+- [x] spec — `docs(T09): specify dual n-back acceptance criteria`
+- [x] tests — `test(T09): add failing tests for dual n-back`
+- [x] models — `feat(T09): add dual n-back types`
+- [x] behaviour — `feat(T09): implement dual n-back`
+- [x] quality — `chore(T09): pass lint and coverage ratchet`
+- [x] docs — `docs(T09): record dual n-back log`
 
 ## Log
 
@@ -104,3 +104,12 @@ o próprio N.
   tempo de exposição.
 - 2026-12-10 — Sem ADR novo: o gancho `Game.levelRule` já existe
   ([[ADR-T03-2 Level rules and progress wiring]]).
+- 2026-12-10 — Implementado. `./gradlew check koverVerify` verde;
+  cobertura: `core` 100 %, `app` 97,16 % (limiares 100 e 97 mantidos). O
+  único ajuste de qualidade foi separar o toque do `apply` (detekt
+  `ReturnCount`). Sem desvios do spec.
+- 2026-12-10 — PENDENTE: testes instrumentados, não rodados no batch (sem
+  aparelho). Com o celular plugado: `./gradlew connectedDebugAndroidTest`.
+- 2026-12-10 — *Manual checks* (no celular): ritmo de 2,5 s com a casa
+  acesa por 0,5 s, legibilidade do dígito, marca dos botões "Posição" e
+  "Dígito" e o ícone na lista de memória.
