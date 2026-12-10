@@ -105,11 +105,12 @@ class TriosGame : Game<TriosParams, TriosState, TriosAction> {
     ): TriosState {
         if (outcome(state) != Outcome.Playing) return state
         val now = state.copy(nowMillis = action.atMillis)
-        if (action.atMillis >= state.roundMillis) return now
-        return when (action) {
-            is TriosAction.Pick -> pick(now, action.index)
-            is TriosAction.Tick -> now
-            is TriosAction.GiveUp -> now.copy(gaveUp = true)
+        // The first action at or after the end of the round only ends it.
+        val late = action.atMillis >= state.roundMillis
+        return when {
+            late || action is TriosAction.Tick -> now
+            action is TriosAction.Pick -> pick(now, action.index)
+            else -> now.copy(gaveUp = true)
         }
     }
 
@@ -120,17 +121,25 @@ class TriosGame : Game<TriosParams, TriosState, TriosAction> {
     ): TriosState {
         require(index in state.deal.table.indices) { "no card at $index" }
         val selected = if (index in state.selected) state.selected - index else state.selected + index
-        if (selected.size < TRIO_SIZE) return state.copy(selected = selected)
+        return if (selected.size < TRIO_SIZE) state.copy(selected = selected) else decide(state, selected)
+    }
+
+    /** A trio counts and is replaced; anything else is a mistake. Either way the selection clears. */
+    private fun decide(
+        state: TriosState,
+        selected: Set<Int>,
+    ): TriosState {
         val (first, second, third) = selected.map { state.deal.table[it] }
-        if (!TrioChecker.isTrio(first, second, third)) {
-            return state.copy(selected = emptySet(), mistakes = state.mistakes + 1)
+        return if (TrioChecker.isTrio(first, second, third)) {
+            state.copy(
+                deal = TriosDealer.replace(state.level, state.seed, state.deal, selected, exchange = state.found),
+                selected = emptySet(),
+                found = state.found + 1,
+                lastFoundMillis = state.nowMillis,
+            )
+        } else {
+            state.copy(selected = emptySet(), mistakes = state.mistakes + 1)
         }
-        return state.copy(
-            deal = TriosDealer.replace(state.level, state.seed, state.deal, selected, exchange = state.found),
-            selected = emptySet(),
-            found = state.found + 1,
-            lastFoundMillis = state.nowMillis,
-        )
     }
 
     /** Over once the player gave up or the time ran out; then the target and the mistakes decide. */

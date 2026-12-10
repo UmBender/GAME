@@ -130,7 +130,7 @@ private fun CardTile(
         modifier =
             modifier
                 .clip(shape)
-                .background(if (selected) SELECTED_BACKGROUND else Color.White)
+                .background(if (selected) Color(SELECTED_BACKGROUND_ARGB) else Color.White)
                 .border(
                     width = if (selected) SELECTED_BORDER.dp else BORDER.dp,
                     color = if (selected) colors.primary else colors.outline,
@@ -155,9 +155,9 @@ private fun DrawScope.drawSymbol(
 ) {
     val color =
         when (card.color) {
-            TrioColor.BLUE -> BLUE
-            TrioColor.ORANGE -> ORANGE
-            TrioColor.BLACK -> BLACK
+            TrioColor.BLUE -> Color(BLUE_ARGB)
+            TrioColor.ORANGE -> Color(ORANGE_ARGB)
+            TrioColor.BLACK -> Color(BLACK_ARGB)
         }
     val path =
         Path().apply {
@@ -188,7 +188,7 @@ private fun DrawScope.drawSymbol(
             clipPath(path) {
                 var y = bounds.top + line
                 while (y < bounds.bottom) {
-                    drawLine(color, Offset(bounds.left, y), Offset(bounds.right, y), line / 2)
+                    drawLine(color, Offset(bounds.left, y), Offset(bounds.right, y), line)
                     y += line * 2
                 }
             }
@@ -201,10 +201,10 @@ private fun DrawScope.drawSymbol(
     }
 }
 
-private val BLUE = Color(0xFF0057B8)
-private val ORANGE = Color(0xFFE06C00)
-private val BLACK = Color(0xFF111111)
-private val SELECTED_BACKGROUND = Color(0xFFD6E4FF)
+private const val BLUE_ARGB = 0xFF0057B8
+private const val ORANGE_ARGB = 0xFFE06C00
+private const val BLACK_ARGB = 0xFF111111
+private const val SELECTED_BACKGROUND_ARGB = 0xFFD6E4FF
 
 private const val COLUMNS = 3
 private const val CARD_RATIO = 1.4f

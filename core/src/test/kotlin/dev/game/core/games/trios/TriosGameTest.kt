@@ -22,14 +22,10 @@ class TriosGameTest {
         trio: Boolean,
     ): List<Int> {
         val table = state.deal.table
-        for (i in table.indices) {
-            for (j in i + 1 until table.size) {
-                for (k in j + 1 until table.size) {
-                    if (TrioChecker.isTrio(table[i], table[j], table[k]) == trio) return listOf(i, j, k)
-                }
-            }
-        }
-        error("no such positions")
+        return table.indices
+            .flatMap { i ->
+                (i + 1 until table.size).flatMap { j -> (j + 1 until table.size).map { listOf(i, j, it) } }
+            }.first { (i, j, k) -> TrioChecker.isTrio(table[i], table[j], table[k]) == trio }
     }
 
     private fun TriosState.pick(
