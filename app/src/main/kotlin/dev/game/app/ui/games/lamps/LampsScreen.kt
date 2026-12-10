@@ -103,7 +103,7 @@ private fun WhiteCell(
         when {
             conflict -> ErrorRed
             lit -> LitYellow
-            else -> DarkGray
+            else -> UnlitGray
         }
     Square(background, description) {
         when (mark) {
@@ -167,10 +167,10 @@ private fun Disc(
     )
 }
 
-private val LitYellow = Color(0xFFFFF59D)
-private val DarkGray = Color(0xFF9E9E9E)
-private val ErrorRed = Color(0xFFC62828)
-private val LampAmber = Color(0xFFFFB300)
+private val LitYellow = Color(color = 0xFFFFF59D)
+private val UnlitGray = Color(color = 0xFF9E9E9E)
+private val ErrorRed = Color(color = 0xFFC62828)
+private val LampAmber = Color(color = 0xFFFFB300)
 private const val LAMP_SIZE = 0.7f
 private const val DOT_SIZE = 0.25f
 private const val SQUARE_CORNER = 3
