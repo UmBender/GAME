@@ -13,8 +13,10 @@ import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import dev.game.app.ui.match.MatchScreen
 import dev.game.core.Clock
+import dev.game.core.games.latinblocks.LatinBlocksAction
 import dev.game.core.games.latinblocks.LatinBlocksGame
 import dev.game.core.grid.Cell
+import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -91,6 +93,32 @@ class LatinBlocksScreenTest {
 
         hasState(empty, "Valor $digit, repetido")
         hasState(given, "Valor $digit, dada, repetido")
+    }
+
+    @Test
+    fun `notes mode marks the cell and erase empties it`() {
+        startMatch()
+        compose.onNodeWithText("Notas").performClick()
+
+        fill(empty, 3)
+        fill(empty, 1)
+
+        hasState(empty, "Notas 1, 3")
+        compose.onNodeWithText("Apagar").performClick()
+        compose.waitForIdle()
+        hasState(empty, "Vazia")
+        compose.onNodeWithText("Jogadas: 0").assertIsDisplayed()
+    }
+
+    @Test
+    fun `give up button reports giving up`() {
+        val actions = mutableListOf<LatinBlocksAction>()
+        compose.setContent { LatinBlocksScreen(params.initialState) { actions += it } }
+
+        compose.onNodeWithText("Desistir").performClick()
+        compose.waitForIdle()
+
+        assertEquals(listOf(LatinBlocksAction.GiveUp), actions)
     }
 
     @Test
