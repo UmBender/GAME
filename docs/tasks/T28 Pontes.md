@@ -98,8 +98,8 @@ está válido. "Desistir" é `Lost` e mostra o gabarito.
 
 `app/.../ui/games/bridges/BridgesScreen.kt`: `bridgesPlayable` e
 `BridgesScreen(state, onAction)` sobre o `GridBoard` (`side × side`).
-`stateDescription` das casas: ilha `Ilha N, M pontes`, `Ilha N, completa`
-ou `Ilha N, M pontes, a mais`; casa atravessada `Ponte simples` ou
+`stateDescription` das casas: ilha `Ilha N, pontes: M`, `Ilha N, completa`
+ou `Ilha N, pontes: M, a mais`; casa atravessada `Ponte simples` ou
 `Ponte dupla`. A ilha selecionada tem `selected = true`. Contador
 `Toques: N` e botão `Desistir`.
 
