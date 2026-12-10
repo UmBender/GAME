@@ -23,7 +23,7 @@ class BridgesGame : Game<BridgesParams, BridgesState, BridgesAction> {
                     GameOption(
                         id = "side",
                         label = "Lado",
-                        values = listOf(7, 9, 11, 13),
+                        values = SIDES,
                         exposed = true,
                         fromLevel = { levelFor(it).side },
                     ),
@@ -93,6 +93,9 @@ class BridgesGame : Game<BridgesParams, BridgesState, BridgesAction> {
         )
 
     companion object {
+        /** The sides the option offers. */
+        private val SIDES = (7..13 step 2).toList()
+
         /** Level `n` is `LEVELS[n - 1]` (table in the T28 note). */
         private val LEVELS =
             listOf(

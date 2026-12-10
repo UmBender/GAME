@@ -4,6 +4,9 @@ import dev.game.core.Rng
 import dev.game.core.grid.Cell
 import kotlin.math.abs
 
+/** The steps up, down, left and right. */
+private val DIRECTIONS = listOf(-1 to 0, 1 to 0, 0 to -1, 0 to 1)
+
 /**
  * Draws the answer of a board of [side] under [rules]: a tree of islands
  * grown one at a time, then the extra bridges of the level and the doubles.
@@ -78,7 +81,6 @@ internal class BridgesGenerator(
     private fun draw(): Int = if (rules.doubles) rng.nextInt(1, BridgesRules.MAX_PER_PAIR) else 1
 
     private companion object {
-        val DIRECTIONS = listOf(-1 to 0, 1 to 0, 0 to -1, 0 to 1)
         const val ATTEMPTS_PER_CELL = 20
         const val MIN_NUMERATOR = 4
         const val MIN_DENOMINATOR = 5

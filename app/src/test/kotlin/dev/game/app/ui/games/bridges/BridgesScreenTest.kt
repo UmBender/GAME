@@ -1,5 +1,9 @@
 package dev.game.app.ui.games.bridges
 
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Color
+import android.view.ViewGroup
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
@@ -30,6 +34,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
 
 /** The smallest common phone, as in the other game screen tests. */
 @Config(qualifiers = "w360dp-h640dp")
@@ -126,6 +131,46 @@ class BridgesScreenTest {
         hasState(over, "Ilha 1, pontes: 2, a mais")
         hasState(Cell(0, 1), "Ponte simples")
         hasState(Cell(1, 0), "Ponte dupla")
+    }
+
+    /** Draws the screen and counts the separate strokes met going down [cell] or across it. */
+    private fun strokes(
+        cell: Cell,
+        down: Boolean,
+    ): Int {
+        val bounds = cellNode(cell).fetchSemanticsNode().boundsInRoot
+        val root = compose.activity.findViewById<ViewGroup>(android.R.id.content).getChildAt(0)
+        val bitmap = Bitmap.createBitmap(root.width, root.height, Bitmap.Config.ARGB_8888)
+        compose.runOnUiThread { root.draw(Canvas(bitmap)) }
+        val range =
+            if (down) bounds.top.toInt() until bounds.bottom.toInt() else bounds.left.toInt() until bounds.right.toInt()
+        val inked =
+            range.map {
+                val x = if (down) bounds.center.x.toInt() else it
+                val y = if (down) it else bounds.center.y.toInt()
+                Color.alpha(bitmap.getPixel(x, y)) > Color.alpha(Color.BLACK) / 2
+            }
+        return inked.indices.count { inked[it] && (it == 0 || !inked[it - 1]) }
+    }
+
+    @Test
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    fun `a bridge is drawn as one line and a double bridge as two`() {
+        val corner = Cell(0, 0)
+        val right = Cell(0, 2)
+        val below = Cell(2, 0)
+        show(
+            BridgesState(
+                side = 7,
+                islands = mapOf(corner to 3, right to 1, below to 2),
+                doubles = true,
+                bridges = mapOf(Link(corner, right) to 1, Link(corner, below) to 2),
+            ),
+        )
+
+        assertEquals(1, strokes(Cell(0, 1), down = true))
+        assertEquals(2, strokes(Cell(1, 0), down = false))
+        assertEquals(0, strokes(Cell(1, 1), down = true))
     }
 
     @Test
