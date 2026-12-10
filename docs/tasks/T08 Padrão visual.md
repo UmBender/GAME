@@ -81,8 +81,8 @@ categoria 2 (M5 em [[Primeira leva de jogos]]).
 ## Subtasks (one commit each)
 
 - [x] spec — `docs(T08): specify visual pattern acceptance criteria`
-- [ ] tests — `test(T08): add failing tests for visual pattern`
-- [ ] models — `feat(T08): add visual pattern types`
+- [x] tests — `test(T08): add failing tests for visual pattern`
+- [x] models — `feat(T08): add visual pattern types`
 - [ ] behaviour — `feat(T08): implement visual pattern`
 - [ ] quality — `chore(T08): pass lint and coverage ratchet`
 - [ ] docs — `docs(T08): record visual pattern log`

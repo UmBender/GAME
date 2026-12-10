@@ -13,6 +13,7 @@ import dev.game.app.ui.games.digitspan.digitSpanPlayable
 import dev.game.app.ui.games.hiddencode.hiddenCodePlayable
 import dev.game.app.ui.games.lightsout.lightsOutPlayable
 import dev.game.app.ui.games.nim.nimPlayable
+import dev.game.app.ui.games.pattern.visualPatternPlayable
 import dev.game.app.ui.games.sliding.slidingPlayable
 import dev.game.app.ui.games.sums.sumsPlayable
 import dev.game.app.ui.match.PlayableGame
@@ -30,6 +31,7 @@ val installedGames: List<PlayableGame<*, *, *>> =
         lightsOutPlayable,
         slidingPlayable,
         sumsPlayable,
+        visualPatternPlayable,
     )
 
 /** Single activity: hosts the Compose UI. */
