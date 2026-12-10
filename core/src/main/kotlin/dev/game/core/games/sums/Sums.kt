@@ -47,5 +47,11 @@ data class SumsParams(
     val solution: Grid<Boolean>,
 ) : GameParams<SumsState> {
     override val initialState: SumsState
-        get() = TODO()
+        get() =
+            SumsState(
+                numbers = numbers,
+                on = numbers.map { _, _ -> true },
+                rowTargets = SumsRules.rowSums(numbers, solution),
+                colTargets = SumsRules.colSums(numbers, solution),
+            )
 }

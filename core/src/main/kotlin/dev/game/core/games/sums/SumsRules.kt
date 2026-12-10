@@ -8,13 +8,16 @@ object SumsRules {
     fun rowSums(
         numbers: Grid<Int>,
         on: Grid<Boolean>,
-    ): List<Int> = TODO()
+    ): List<Int> = numbers.toRows().zip(on.toRows(), ::lineSum)
 
     /** The sum of the cells [on] in each column of [numbers], left to right. */
     fun colSums(
         numbers: Grid<Int>,
         on: Grid<Boolean>,
-    ): List<Int> = TODO()
+    ): List<Int> =
+        List(numbers.cols) { col ->
+            lineSum(numbers.toRows().map { it[col] }, on.toRows().map { it[col] })
+        }
 
     /** Whether the cells [on] reach every row and column target, whichever mask made them. */
     fun solves(
@@ -22,5 +25,10 @@ object SumsRules {
         on: Grid<Boolean>,
         rowTargets: List<Int>,
         colTargets: List<Int>,
-    ): Boolean = TODO()
+    ): Boolean = rowSums(numbers, on) == rowTargets && colSums(numbers, on) == colTargets
+
+    private fun lineSum(
+        numbers: List<Int>,
+        on: List<Boolean>,
+    ): Int = numbers.indices.sumOf { if (on[it]) numbers[it] else 0 }
 }
