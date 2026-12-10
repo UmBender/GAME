@@ -29,11 +29,18 @@ class NBackGame : Game<NBackParams, NBackState, NBackAction> {
     ): NBackState {
         if (state.isOver) return state
         val timed = state.copy(elapsedMillis = maxOf(state.elapsedMillis, action.atMillis))
-        if (action !is NBackAction.Press || timed.isOver) return timed
+        return if (action is NBackAction.Press && !timed.isOver) press(timed, action) else timed
+    }
+
+    /** Marks the step running when [action] happened on its channel. */
+    private fun press(
+        state: NBackState,
+        action: NBackAction.Press,
+    ): NBackState {
         val step = stepAt(action.atMillis, state.stimuli.size)
         return when (action.channel) {
-            NBackChannel.POSITION -> timed.copy(positionPresses = timed.positionPresses + step)
-            NBackChannel.DIGIT -> timed.copy(digitPresses = timed.digitPresses + step)
+            NBackChannel.POSITION -> state.copy(positionPresses = state.positionPresses + step)
+            NBackChannel.DIGIT -> state.copy(digitPresses = state.digitPresses + step)
         }
     }
 
