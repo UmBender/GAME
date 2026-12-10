@@ -43,5 +43,12 @@ data class NonogramParams(
     val solution: Grid<Boolean>,
 ) : GameParams<NonogramState> {
     override val initialState: NonogramState
-        get() = TODO()
+        get() {
+            val answer = solution.map { _, filled -> if (filled) Mark.FILLED else Mark.EMPTY }
+            return NonogramState(
+                marks = solution.map { _, _ -> Mark.EMPTY },
+                rowClues = NonogramRules.rowClues(answer),
+                colClues = NonogramRules.colClues(answer),
+            )
+        }
 }
