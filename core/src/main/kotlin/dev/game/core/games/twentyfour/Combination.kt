@@ -25,4 +25,19 @@ data class Combination(
 fun combine(
     cards: List<Fraction>,
     combination: Combination,
-): List<Fraction>? = TODO()
+): List<Fraction>? {
+    val (first, operator, second) = combination
+    require(first != second && first in cards.indices && second in cards.indices) {
+        "cannot combine $combination in $cards"
+    }
+    val a = cards[first]
+    val b = cards[second]
+    val result =
+        when (operator) {
+            Operator.ADD -> a + b
+            Operator.SUBTRACT -> a - b
+            Operator.MULTIPLY -> a * b
+            Operator.DIVIDE -> a.dividedBy(b)
+        }
+    return result?.let { cards.mapIndexedNotNull { i, card -> if (i == first) it else card.takeIf { i != second } } }
+}
