@@ -172,3 +172,13 @@ ou `Ilha N, pontes: M, a mais`; casa atravessada `Ponte simples` ou
 ## Log
 
 - 2026-12-10 — Aceita pelo dono em [[Segunda leva de jogos]] (N24).
+- 2026-12-10 — DECISÃO PENDENTE DO DONO: gabarito mostrado como lista de
+  pontes (`linha.coluna`), porque o `reveal` só dá texto; a opção era um
+  desenho do tabuleiro, que pede mudar o `PlayableGame` (fora de *Files
+  owned*). Ficou a lista, que não toca no que é comum a todos os jogos.
+- 2026-12-10 — DECISÃO PENDENTE DO DONO: as escolhas da seção *Escolhas
+  fechadas no spec* (alvo de ilhas, arestas extras, jogada recusada,
+  seleção) são as leituras mais conservadoras da nota.
+- 2026-12-10 — Passos 1–4 feitos. Falta: comportamento (regras, gerador,
+  tela, gabarito), qualidade e docs. A tela deve desenhar as linhas de ponte
+  atravessando o `CellGap` do `GridBoard`.
