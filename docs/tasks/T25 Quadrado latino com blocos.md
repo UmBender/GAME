@@ -1,7 +1,7 @@
 ---
 id: T25
 title: Quadrado latino com blocos
-status: todo
+status: in-progress
 wave: 4
 branch: task/T25-latin-blocks
 depends_on: ["[[T22 Opções de partida]]"]
@@ -104,6 +104,49 @@ a grade está completa e válida. "Desistir" é `Lost` e mostra o gabarito
   *Testes:* `GameIconsTest`.
 - **AC-8** — O jogo está instalado: aparece na Home, em Lógica.
   *Testes:* `MainActivityTest > main activity lists latin blocks under logic`.
+
+## Contrato (assinaturas)
+
+`dev.game.core.latin`:
+
+- `data class BlockShape(val rows: Int, val cols: Int)`, com `val size = rows * cols`;
+- `LatinSquare.generate(size: Int, rng: Rng, blocks: BlockShape? = null): Grid<Int>`
+  (`blocks.size` tem de ser `size`; sem blocos, linhas e colunas permutam
+  livremente);
+- `LatinRules.conflicts(grid: Grid<Int?>, blocks: BlockShape? = null): Set<Cell>`:
+  toda casa preenchida cujo dígito aparece de novo na linha, coluna ou bloco.
+
+`dev.game.core.games.latinblocks`:
+
+- `LatinBlocksAction`: `Place(cell, digit)`, `Note(cell, digit)`,
+  `Erase(cell)`, `GiveUp`;
+- `LatinBlocksState(blocks, givens: Grid<Int?>, values: Grid<Int?>,
+  notes: Grid<Set<Int>>, moves, conflicts, gaveUp)`;
+- `LatinBlocksParams(level, seed, blocks, solution: Grid<Int>, givens: Grid<Int?>)`;
+- `LatinBlocksRules.solves(givens, values, blocks): Boolean`: grade
+  completa, dígitos em `1..N`, dadas intactas e sem conflito;
+- `LatinBlocksGame`, com `LatinBlocksGame.blocksFor(size)` e
+  `LatinBlocksGame.givenCount(level, size)`.
+
+`dev.game.app.ui.digits`: `DigitPad(digits, onDigit, onNote, onErase,
+modifier)`. O modo "Notas" é estado do próprio teclado; cada dígito é um
+botão com descrição "Dígito N". `dev.game.app.ui.games.latinblocks`:
+`latinBlocksPlayable` e `LatinBlocksScreen(state, onAction)`.
+
+Descrições de estado de uma casa: "Vazia", "Notas 1, 3", "Valor 2",
+"Valor 2, dada", com o sufixo ", repetido" em conflito. A casa escolhida
+tem `selected`. Contador: "Jogadas: N".
+
+UNATTENDED CHOICE (regras de borda das jogadas):
+
+- `Place`, `Note` e `Erase` numa casa dada não mudam nada;
+- `Place` pode trocar um dígito do jogador e apaga as anotações da casa;
+  repetir o mesmo dígito não muda nada;
+- `Note` numa casa preenchida não muda nada;
+- `Erase` tira o dígito e as anotações; numa casa já vazia não muda nada;
+- "Jogadas" conta `Place` e `Erase` que mudaram um dígito (anotações não);
+- dígito fora de `1..N` é erro;
+- `size` fora de {4, 6, 9} é erro.
 
 ## Out of scope
 
