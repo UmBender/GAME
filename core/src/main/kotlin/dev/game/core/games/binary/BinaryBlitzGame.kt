@@ -85,8 +85,8 @@ class BinaryBlitzGame : Game<BinaryParams, BinaryState, BinaryAction> {
                     GameOption(
                         id = MINUTES,
                         label = "Duração",
-                        values = listOf(1, 2, 3),
-                        valueTexts = mapOf(1 to "1 minuto", 2 to "2 minutos", 3 to "3 minutos"),
+                        values = (1..MAX_MINUTES).toList(),
+                        valueTexts = mapOf(1 to "1 minuto", 2 to "2 minutos", MAX_MINUTES to "$MAX_MINUTES minutos"),
                         exposed = true,
                         fromLevel = { 1 },
                     ),
@@ -159,6 +159,9 @@ class BinaryBlitzGame : Game<BinaryParams, BinaryState, BinaryAction> {
 
         /** The id of the duration option, in minutes (ADR-T22-1). */
         const val MINUTES = "minutes"
+
+        /** The longest match the [MINUTES] option offers. */
+        private const val MAX_MINUTES = 3
 
         /** Right answers that win the round, at every level. */
         const val TARGET = 10

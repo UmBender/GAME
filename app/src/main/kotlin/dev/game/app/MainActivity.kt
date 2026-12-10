@@ -37,6 +37,21 @@ val installedGames: List<PlayableGame<*, *, *>> =
         nBackPlayable,
     )
 
+/**
+ * The options an installed game gave at [level] before T22, when the level
+ * set them all; migrates version 1 records (ADR-T22-1). An unknown game has none.
+ */
+internal fun legacyOptionsOf(
+    gameId: String,
+    level: Int,
+): Map<String, Int> =
+    installedGames
+        .find { it.game.info.id == gameId }
+        ?.game
+        ?.info
+        ?.let { info -> resolveOptions(info, level.coerceAtMost(info.maxLevel), emptyMap()) }
+        .orEmpty()
+
 /** Single activity: hosts the Compose UI. */
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -49,16 +64,7 @@ class MainActivity : ComponentActivity() {
                     games = installedGames,
                     clock = RealClock,
                     nextSeed = seeds::nextLong,
-                    storage =
-                        ProgressStore(File(filesDir, "progress.json")) { gameId, level ->
-                            installedGames
-                                .find { it.game.info.id == gameId }
-                                ?.game
-                                ?.info
-                                ?.let { info ->
-                                    resolveOptions(info, level.coerceAtMost(info.maxLevel), emptyMap())
-                                }.orEmpty()
-                        },
+                    storage = ProgressStore(File(filesDir, "progress.json"), ::legacyOptionsOf),
                 )
             }
         }

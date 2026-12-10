@@ -35,8 +35,10 @@ import dev.game.core.game.resolveOptions
  * A match of [playable] at [level] from [seed], timed by [clock], which the
  * game content reads as [LocalMatchClock] (ADR-T15-1). Back asks before
  * abandoning; [onFinished] gets the record once it is won, lost or
- * abandoned.
+ * abandoned. The match [options] and [onOptions] are two more inputs of
+ * the same screen (T22), hence the long parameter list.
  */
+@Suppress("LongParameterList")
 @Composable
 fun <P : GameParams<S>, S, A> MatchScreen(
     playable: PlayableGame<P, S, A>,

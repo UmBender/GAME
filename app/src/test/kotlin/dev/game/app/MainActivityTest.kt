@@ -7,6 +7,7 @@ import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performScrollToNode
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -93,5 +94,20 @@ class MainActivityTest {
         compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Teste do chimpanzé"))
 
         compose.onNodeWithText("Teste do chimpanzé").assertIsDisplayed()
+    }
+
+    @Test
+    fun `legacy options of an installed game follow its level`() {
+        assertEquals(mapOf("side" to 4), legacyOptionsOf("lights-out", level = 2))
+    }
+
+    @Test
+    fun `legacy options above the max level use the max level`() {
+        assertEquals(mapOf("side" to 7), legacyOptionsOf("lights-out", level = 99))
+    }
+
+    @Test
+    fun `legacy options of an unknown game are empty`() {
+        assertEquals(emptyMap<String, Int>(), legacyOptionsOf("gone", level = 1))
     }
 }

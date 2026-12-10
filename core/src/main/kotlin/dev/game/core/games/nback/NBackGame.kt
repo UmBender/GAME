@@ -21,7 +21,7 @@ class NBackGame : Game<NBackParams, NBackState, NBackAction> {
                     GameOption(
                         id = "steps",
                         label = "Passos",
-                        values = listOf(20, 30, 40),
+                        values = (ELIGIBLE_STEPS..MAX_STEPS step STEPS_STEP).toList(),
                         fromLevel = { ELIGIBLE_STEPS },
                     ),
                 ),
@@ -119,6 +119,10 @@ class NBackGame : Game<NBackParams, NBackState, NBackAction> {
 
         /** Steps that have something N steps back to repeat. */
         private const val ELIGIBLE_STEPS = 20
+
+        /** The longest match the steps option declares, in [STEPS_STEP] increments. */
+        private const val MAX_STEPS = 40
+        private const val STEPS_STEP = 10
         private const val MIN_TARGETS = 5
         private const val MAX_TARGETS = 7
         private const val LAST_POSITION = 8
