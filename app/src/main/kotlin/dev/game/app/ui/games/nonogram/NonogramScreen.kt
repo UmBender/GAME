@@ -1,6 +1,5 @@
 package dev.game.app.ui.games.nonogram
 
-import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -103,9 +102,7 @@ private fun CluedBoard(
                 Spacer(Modifier.width(stripWidth))
                 state.colClues.forEachIndexed { col, clue ->
                     Clue(
-                        description = R.string.nonogram_col_clue,
-                        number = col + 1,
-                        clue = clue,
+                        label = stringResource(R.string.nonogram_col_clue, col + 1, clue.joinToString(" ")),
                         met = cols[col] == clue,
                         modifier = Modifier.size(cell, stripHeight),
                         alignment = Alignment.BottomCenter,
@@ -118,9 +115,7 @@ private fun CluedBoard(
                 Column {
                     state.rowClues.forEachIndexed { row, clue ->
                         Clue(
-                            description = R.string.nonogram_row_clue,
-                            number = row + 1,
-                            clue = clue,
+                            label = stringResource(R.string.nonogram_row_clue, row + 1, clue.joinToString(" ")),
                             met = rows[row] == clue,
                             modifier = Modifier.size(stripWidth, cell).padding(end = 4.dp),
                             alignment = Alignment.CenterEnd,
@@ -139,18 +134,15 @@ private fun CluedBoard(
     }
 }
 
-/** The clue of line [number] as one described node, faded once it is met. */
+/** The clue of one line as a single node described by [label], faded once it is met. */
 @Composable
 private fun Clue(
-    @StringRes description: Int,
-    number: Int,
-    clue: List<Int>,
+    label: String,
     met: Boolean,
     modifier: Modifier,
     alignment: Alignment,
     content: @Composable () -> Unit,
 ) {
-    val label = stringResource(description, number, clue.joinToString(" "))
     val status = stringResource(if (met) R.string.nonogram_clue_met else R.string.nonogram_clue_open)
     Box(
         modifier =
