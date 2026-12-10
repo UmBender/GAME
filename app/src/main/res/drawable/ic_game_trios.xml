@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Game icon (ADR-T21-1): three cards side by side with one, two and three diamonds. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:fillColor="#FF7A5C00"
+        android:pathData="M10,0h28a10,10 0,0 1,10 10v28a10,10 0,0 1,-10 10h-28a10,10 0,0 1,-10 -10v-28a10,10 0,0 1,10 -10z" />
+    <path
+        android:pathData="M5,10h10v28h-10zM19,10h10v28h-10zM33,10h10v28h-10z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="2" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M10,20.5l3,3.5l-3,3.5l-3,-3.5zM24,15l3,3.5l-3,3.5l-3,-3.5zM24,26l3,3.5l-3,3.5l-3,-3.5zM38,12l3,3.5l-3,3.5l-3,-3.5zM38,20.5l3,3.5l-3,3.5l-3,-3.5zM38,29l3,3.5l-3,3.5l-3,-3.5z" />
+</vector>
