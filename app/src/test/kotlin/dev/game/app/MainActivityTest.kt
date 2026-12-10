@@ -106,6 +106,15 @@ class MainActivityTest {
     }
 
     @Test
+    fun `main activity lists cages under logic`() {
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Lógica"))
+        compose.onNodeWithText("Lógica").assertIsDisplayed()
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Gaiolas aritméticas"))
+
+        compose.onNodeWithText("Gaiolas aritméticas").assertIsDisplayed()
+    }
+
+    @Test
     fun `legacy options of an installed game follow its level`() {
         assertEquals(mapOf("side" to 4), legacyOptionsOf("lights-out", level = 2))
     }
