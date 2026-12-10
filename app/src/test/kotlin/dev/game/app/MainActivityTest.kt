@@ -110,4 +110,12 @@ class MainActivityTest {
     fun `legacy options of an unknown game are empty`() {
         assertEquals(emptyMap<String, Int>(), legacyOptionsOf("gone", level = 1))
     }
+
+    @Test
+    fun `main activity lists sliding robots under logic`() {
+        // The home list is longer than the default Robolectric screen; Lógica is asserted above.
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Robôs deslizantes"))
+
+        compose.onNodeWithText("Robôs deslizantes").assertIsDisplayed()
+    }
 }
