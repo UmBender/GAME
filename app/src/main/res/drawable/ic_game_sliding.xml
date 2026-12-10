@@ -1,11 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Game icon (ADR-T21-1): placeholder until the T21 behaviour step. -->
+<!-- Game icon (ADR-T21-1): eight tiles of a 3 by 3 board, the empty corner and an arrow into it. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="48dp"
     android:height="48dp"
     android:viewportWidth="48"
     android:viewportHeight="48">
     <path
-        android:fillColor="#FF000000"
-        android:pathData="M0,0h48v48h-48z" />
+        android:fillColor="#FF2E7D32"
+        android:pathData="M10,0h28a10,10 0,0 1,10 10v28a10,10 0,0 1,-10 10h-28a10,10 0,0 1,-10 -10v-28a10,10 0,0 1,10 -10z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M8.5,7h7a1.5,1.5 0,0 1,1.5,1.5v7a1.5,1.5 0,0 1,-1.5,1.5h-7a1.5,1.5 0,0 1,-1.5,-1.5v-7a1.5,1.5 0,0 1,1.5,-1.5zM20.5,7h7a1.5,1.5 0,0 1,1.5,1.5v7a1.5,1.5 0,0 1,-1.5,1.5h-7a1.5,1.5 0,0 1,-1.5,-1.5v-7a1.5,1.5 0,0 1,1.5,-1.5zM32.5,7h7a1.5,1.5 0,0 1,1.5,1.5v7a1.5,1.5 0,0 1,-1.5,1.5h-7a1.5,1.5 0,0 1,-1.5,-1.5v-7a1.5,1.5 0,0 1,1.5,-1.5zM8.5,19h7a1.5,1.5 0,0 1,1.5,1.5v7a1.5,1.5 0,0 1,-1.5,1.5h-7a1.5,1.5 0,0 1,-1.5,-1.5v-7a1.5,1.5 0,0 1,1.5,-1.5zM20.5,19h7a1.5,1.5 0,0 1,1.5,1.5v7a1.5,1.5 0,0 1,-1.5,1.5h-7a1.5,1.5 0,0 1,-1.5,-1.5v-7a1.5,1.5 0,0 1,1.5,-1.5zM32.5,19h7a1.5,1.5 0,0 1,1.5,1.5v7a1.5,1.5 0,0 1,-1.5,1.5h-7a1.5,1.5 0,0 1,-1.5,-1.5v-7a1.5,1.5 0,0 1,1.5,-1.5zM8.5,31h7a1.5,1.5 0,0 1,1.5,1.5v7a1.5,1.5 0,0 1,-1.5,1.5h-7a1.5,1.5 0,0 1,-1.5,-1.5v-7a1.5,1.5 0,0 1,1.5,-1.5zM20.5,31h7a1.5,1.5 0,0 1,1.5,1.5v7a1.5,1.5 0,0 1,-1.5,1.5h-7a1.5,1.5 0,0 1,-1.5,-1.5v-7a1.5,1.5 0,0 1,1.5,-1.5z" />
+    <path
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M33.5,32.5L38,36L33.5,39.5" />
 </vector>

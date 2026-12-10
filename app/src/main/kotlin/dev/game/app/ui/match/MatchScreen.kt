@@ -3,6 +3,7 @@ package dev.game.app.ui.match
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
@@ -17,10 +18,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import dev.game.app.R
+import dev.game.app.ui.icon.GameIcon
 import dev.game.core.Clock
 import dev.game.core.game.GameParams
 import dev.game.core.game.MatchRecord
@@ -54,7 +57,10 @@ fun <P : GameParams<S>, S, A> MatchScreen(
             modifier = Modifier.safeDrawingPadding().padding(24.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            Text(text = playable.game.info.name, style = MaterialTheme.typography.headlineSmall)
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                GameIcon(playable.icon)
+                Text(text = playable.game.info.name, style = MaterialTheme.typography.headlineSmall)
+            }
             Text(text = stringResource(R.string.level, level), style = MaterialTheme.typography.titleMedium)
             CompositionLocalProvider(LocalMatchClock provides clock) {
                 playable.content(state) { action ->

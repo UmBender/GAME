@@ -13,11 +13,13 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import dev.game.app.R
+import dev.game.app.ui.icon.GameIcon
 import dev.game.core.game.MatchRecord
 import dev.game.core.game.MatchResult
 
@@ -44,7 +46,10 @@ fun ResultScreen(
             modifier = Modifier.safeDrawingPadding().padding(24.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text(text = gameName, style = MaterialTheme.typography.titleMedium)
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                if (gameIcon != null) GameIcon(gameIcon)
+                Text(text = gameName, style = MaterialTheme.typography.titleMedium)
+            }
             Text(text = stringResource(record.result.label), style = MaterialTheme.typography.headlineLarge)
             if (reveal != null) {
                 Text(text = reveal, style = MaterialTheme.typography.titleLarge)

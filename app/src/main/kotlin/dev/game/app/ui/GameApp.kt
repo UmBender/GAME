@@ -74,7 +74,12 @@ fun GameApp(
 
     when (val current = screen) {
         Screen.Home -> {
-            HomeScreen(registry, progressOf = book::progressOf, onGameClick = { start(it.id) })
+            HomeScreen(
+                registry,
+                progressOf = book::progressOf,
+                iconOf = { playables[it]?.icon },
+                onGameClick = { start(it.id) },
+            )
         }
 
         is Screen.Match -> {
@@ -96,6 +101,7 @@ fun GameApp(
                 gameName = playable.game.info.name,
                 levelChange = current.levelChange,
                 reveal = playable.revealOf(current.record),
+                gameIcon = playable.icon,
                 onAgain = { start(current.record.gameId) },
                 onBack = { screen = Screen.Home },
             )
