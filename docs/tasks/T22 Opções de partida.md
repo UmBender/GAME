@@ -1,11 +1,11 @@
 ---
 id: T22
 title: Opções de partida
-status: todo
+status: in-progress
 wave: 4
 branch: task/T22-match-options
 depends_on: ["[[T08 Padrão visual]]", "[[T09 Dual N-Back]]", "[[T13 Somas de linha e coluna]]"]
-adrs: []
+adrs: ["[[ADR-T22-1 Match options beside the level]]"]
 feature:
 tutorial:
 tags: [task, feature]
@@ -128,6 +128,17 @@ níveis da task do jogo. Exemplo: Deslizante, nível 3 → `side` 4.
   (ex.: "Lado: 5", "Campo: 9 × 9, 10 minas").
   *Testes:* `ResultScreenTest > result shows the match options next to the seed`.
 
+### Assinaturas
+
+- `core.game.GameOption(id, label, values, valueTexts = emptyMap(), exposed = false, fromLevel)`, com `textOf(value)`.
+- `GameInfo.options: List<GameOption> = emptyList()`.
+- `core.game.resolveOptions(info: GameInfo, level: Int, chosen: Map<String, Int>): Map<String, Int>`.
+- `Game.generate(level, seed, options: Map<String, Int>)`; `generate(level, seed)` vira atalho com `resolveOptions(info, level, emptyMap())`.
+- `MatchRecord.options: Map<String, Int> = emptyMap()`.
+- `ProgressBook.chosen: Map<String, Map<String, Int>>`, `chosenOf(gameId)`, `choose(gameId, options)`, `historyOf(gameId, options)`.
+- `ProgressStore(file, optionsFromLevel: (gameId, level) -> Map<String, Int>)`; formato versão 2 (`StoredFileV2`), versão 1 migrada ao carregar.
+- `app.ui.options.OptionsScreen`: lista as opções visíveis; o `MatchScreen` mostra o botão "Opções" (tag `options-button`) quando há alguma.
+
 ## Out of scope
 
 - Uma tela de histórico. A T22 só deixa o histórico pronto para ser
@@ -144,8 +155,13 @@ níveis da task do jogo. Exemplo: Deslizante, nível 3 → `side` 4.
 - `core/src/main/kotlin/dev/game/core/progress/ProgressBook.kt`
 - Os `*Game.kt` dos dez jogos (declaração das opções e leitura delas)
 - `app/src/main/kotlin/dev/game/app/storage/`
+- `app/src/main/kotlin/dev/game/app/MainActivity.kt` e `GameApp` (ligar o
+  `ProgressStore` às opções dos jogos e a navegação para a tela de opções)
+- `app/src/main/res/values/strings.xml` (textos novos)
 - `app/src/main/kotlin/dev/game/app/ui/match/`,
   `app/src/main/kotlin/dev/game/app/ui/result/` e uma tela nova de opções
+  (`app/src/main/kotlin/dev/game/app/ui/options/`)
+- Os testes nomeados nos ACs (e os que constroem `GameInfo`/`ProgressStore`)
 
 ## Subtasks (one commit each)
 
