@@ -1,7 +1,7 @@
 ---
 id: T25
 title: Quadrado latino com blocos
-status: in-progress
+status: review
 wave: 4
 branch: task/T25-latin-blocks
 depends_on: ["[[T22 Opções de partida]]"]
@@ -165,13 +165,29 @@ UNATTENDED CHOICE (regras de borda das jogadas):
 
 ## Subtasks (one commit each)
 
-- [ ] spec — `docs(T25): specify latin blocks acceptance criteria`
-- [ ] tests — `test(T25): add failing tests for latin blocks`
-- [ ] models — `feat(T25): add latin square and latin blocks types`
-- [ ] behaviour — `feat(T25): implement latin blocks`
-- [ ] quality — `chore(T25): pass check`
-- [ ] docs — `docs(T25): record latin blocks log`
+- [x] spec — `docs(T25): specify latin blocks acceptance criteria`
+- [x] tests — `test(T25): add failing tests for latin blocks`
+- [x] models — `feat(T25): add latin square and latin blocks types`
+- [x] behaviour — `feat(T25): implement latin blocks`
+- [x] quality — `chore(T25): pass check`
+- [x] docs — `docs(T25): record latin blocks log`
 
 ## Log
 
 - 2026-12-10 — Aceita pelo dono em [[Segunda leva de jogos]] (N27).
+- 2026-12-10 — Implementada. `./gradlew check` e `koverVerify` verdes
+  (`core` no limiar de 100 %; `app` acima do limiar de 97 %, que não muda).
+- 2026-12-10 — Testes além dos nomeados no spec, em commits `test(T25)`
+  próprios: `LatinBlocksScreenTest > reveal shows the solution` (o gabarito
+  na tela de resultado, escrito antes do código dele),
+  `> notes mode marks the cell and erase empties it` e
+  `> give up button reports giving up` (escritos depois da tela, para
+  cobrir esses caminhos).
+- 2026-12-10 — O gabarito aparece na tela de resultado pelo `reveal` do
+  `PlayableGame` (texto "Gabarito:"), como no Somas, ao vencer ou desistir.
+- 2026-12-10 — Testes instrumentados: PENDENTE (sem aparelho). Rodar
+  `./gradlew connectedDebugAndroidTest`.
+- 2026-12-10 — *Manual checks*, com o app instalado no celular: bordas
+  grossas dos blocos (o desenho não roda nos testes), anotações legíveis
+  no 9 × 9, tamanho das casas e do teclado, o gabarito 9 × 9 na tela de
+  resultado e o ícone na Home.
