@@ -1,7 +1,7 @@
 ---
 id: T29
 title: Robôs deslizantes
-status: in-progress
+status: review
 wave: 4
 branch: task/T29-sliding-robots
 depends_on: ["[[T22 Opções de partida]]"]
@@ -92,7 +92,9 @@ Resultado: "no par" quando os movimentos do caminho final igualam o par.
   `RobotsScreenTest > swiping a robot moves it`,
   `RobotsScreenTest > undo and restart move the robot back`,
   `RobotsScreenTest > give up loses the match`,
-  `RobotsScreenTest > reveal lists a minimal solution`.
+  `RobotsScreenTest > reveal lists a minimal solution`,
+  `RobotsBoardViewTest > walls are drawn between the cells`,
+  `RobotsBoardViewTest > a swipe moves the robot along the axis of the finger`.
 - **AC-7** — Ícone `ic_game_sliding_robots.xml`
   ([[ADR-T21-1 Every game has its own icon]]): oliva `#556B2F`, um robô
   simples com uma seta de deslize até uma parede. Cor e desenho podem
@@ -149,12 +151,12 @@ revela "Uma solução mínima:" e uma linha por movimento
 
 ## Subtasks (one commit each)
 
-- [ ] spec — `docs(T29): specify sliding robots acceptance criteria`
-- [ ] tests — `test(T29): add failing tests for sliding robots`
-- [ ] models — `feat(T29): add sliding robots types`
-- [ ] behaviour — `feat(T29): implement sliding robots`
-- [ ] quality — `chore(T29): pass check`
-- [ ] docs — `docs(T29): record sliding robots log`
+- [x] spec — `docs(T29): specify sliding robots acceptance criteria`
+- [x] tests — `test(T29): add failing tests for sliding robots`
+- [x] models — `feat(T29): add sliding robots types`
+- [x] behaviour — `feat(T29): implement sliding robots`
+- [x] quality — `chore(T29): pass check`
+- [x] docs — `docs(T29): record sliding robots log`
 
 ## Log
 
@@ -168,3 +170,18 @@ revela "Uma solução mínima:" e uma linha por movimento
   `Caminho` e `Par` lado a lado. Escolhida a última, a mais conservadora
   (não toca arquivos fora da task). Sem ADR novo: desistir segue
   ADR-T11-1 e a revelação, ADR-T10-1.
+- 2026-12-10 — Implementada. O gerador fica em `RobotsGenerator`; a busca
+  usa vetores planos (um dígito em base 64 por robô). Os testes de
+  propriedade levam cerca de 9 s, sem reduzir paredes, robôs ou
+  iterações.
+- 2026-12-10 — A cobertura do `app` caiu para 96,3 %, porque o desenho das
+  paredes não roda no modo gráfico padrão do Robolectric. O
+  `RobotsBoardViewTest` (modo nativo) confere os pixels das paredes e o
+  gesto nas quatro direções. Cobertura final: `app` 97,66 % (limiar 97),
+  `core` 100 % (limiar 100). Nenhum limiar mudou.
+- 2026-12-10 — `./gradlew check koverVerify` verde.
+- 2026-12-10 — PENDENTE: `./gradlew connectedDebugAndroidTest` (sem
+  aparelho no sandbox; a task não criou teste instrumentado).
+- 2026-12-10 — *Manual checks* no celular (`./gradlew installDebug`):
+  paredes e robôs legíveis no tabuleiro 8 × 8; deslizar o dedo sobre o
+  robô; setas e botões cabendo na tela; ícone na Home.
