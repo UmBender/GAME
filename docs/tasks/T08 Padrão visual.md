@@ -1,7 +1,7 @@
 ---
 id: T08
 title: Padrão visual
-status: in-progress
+status: review
 wave: 3
 branch: task/T08-visual-pattern
 depends_on: ["[[T03 Progressão de nível e histórico]]", "[[T04 Fases de exibição e recordação]]", "[[T05 Grade e tabuleiro comum]]"]
@@ -83,9 +83,9 @@ categoria 2 (M5 em [[Primeira leva de jogos]]).
 - [x] spec — `docs(T08): specify visual pattern acceptance criteria`
 - [x] tests — `test(T08): add failing tests for visual pattern`
 - [x] models — `feat(T08): add visual pattern types`
-- [ ] behaviour — `feat(T08): implement visual pattern`
-- [ ] quality — `chore(T08): pass lint and coverage ratchet`
-- [ ] docs — `docs(T08): record visual pattern log`
+- [x] behaviour — `feat(T08): implement visual pattern`
+- [x] quality — `chore(T08): pass lint and coverage ratchet`
+- [x] docs — `docs(T08): record visual pattern log`
 
 ## Log
 
@@ -100,3 +100,11 @@ categoria 2 (M5 em [[Primeira leva de jogos]]).
 - 2026-12-10 — DECISÃO PENDENTE DO DONO: tabela de níveis (12 níveis,
   células do AC-1; pares com lado par pedem quantidade par). Sem opções de
   partida: lado e quantidade seguem o nível.
+- 2026-12-10 — Implementado. `./gradlew check` e `koverVerify` verdes
+  (core 100%, app 97,04%; limiar do app subiu de 96 para 97 em
+  `app/build.gradle.kts`). Sem bugs achados.
+- 2026-12-10 — Testes instrumentados PENDENTE (sem aparelho no batch):
+  `./gradlew connectedDebugAndroidTest`.
+- 2026-12-10 — *Manual checks:* o tempo de exposição parece certo no
+  celular; as marcas da revisão (✓ certa, ○ faltou, ✕ sobrando) são
+  legíveis na grade 8 × 8. Confirmar o ADR-T08-1 (`proposed`).
