@@ -41,7 +41,7 @@ fun DigitPad(
     // Many digits take two rows, so every button stays wide enough to tap.
     val perRow = if (digits > MAX_IN_ONE_ROW) (digits + 1) / 2 else digits
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        (1..digits).chunked(perRow).forEach { row ->
+        List(digits) { it + 1 }.chunked(perRow).forEach { row ->
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 row.forEach { digit ->
                     DigitButton(digit, Modifier.weight(1f)) { if (noting) onNote(digit) else onDigit(digit) }

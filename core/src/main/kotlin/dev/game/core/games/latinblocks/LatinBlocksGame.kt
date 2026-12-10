@@ -142,7 +142,8 @@ class LatinBlocksGame : Game<LatinBlocksParams, LatinBlocksState, LatinBlocksAct
         private val BLOCKS = listOf(BlockShape(2, 2), BlockShape(2, 3), BlockShape(3, 3)).associateBy { it.size }
 
         /** The block shape of a board of [size] 4, 6 or 9. */
-        fun blocksFor(size: Int): BlockShape = requireNotNull(BLOCKS[size]) { "size must be one of ${BLOCKS.keys}: $size" }
+        fun blocksFor(size: Int): BlockShape =
+            requireNotNull(BLOCKS[size]) { "size must be one of ${BLOCKS.keys}: $size" }
 
         /** How many cells of a [size] × [size] board are given at [level]. */
         fun givenCount(

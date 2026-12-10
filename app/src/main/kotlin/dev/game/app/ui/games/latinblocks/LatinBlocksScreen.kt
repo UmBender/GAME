@@ -19,6 +19,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.selected
@@ -76,10 +77,13 @@ fun LatinBlocksScreen(
             modifier = Modifier.weight(1f, fill = false).fillMaxWidth(),
         ) { cell, value ->
             SquareCell(
-                value = value,
-                notes = state.notes[cell],
-                given = state.givens[cell] != null,
-                repeated = cell in conflicts,
+                content =
+                    CellContent(
+                        value = value,
+                        notes = state.notes[cell],
+                        given = state.givens[cell] != null,
+                        repeated = cell in conflicts,
+                    ),
                 chosen = cell == selection,
                 modifier = Modifier.blockBorders(cell, state.blocks, MaterialTheme.colorScheme.onSurface),
             )
@@ -93,25 +97,33 @@ fun LatinBlocksScreen(
     }
 }
 
+/** What a cell holds: a [value] or pencil [notes], whether it is [given] and whether it is [repeated]. */
+private data class CellContent(
+    val value: Int?,
+    val notes: Set<Int>,
+    val given: Boolean,
+    val repeated: Boolean,
+)
+
 /** One cell: its digit (bold when given) or its pencil marks, colored when repeated or chosen. */
 @Composable
 private fun SquareCell(
-    value: Int?,
-    notes: Set<Int>,
-    given: Boolean,
-    repeated: Boolean,
+    content: CellContent,
     chosen: Boolean,
     modifier: Modifier,
 ) {
+    val value = content.value
+    val notes = content.notes
+    val given = content.given
     val colors = MaterialTheme.colorScheme
     val background =
         when {
-            repeated -> colors.errorContainer
+            content.repeated -> colors.errorContainer
             chosen -> colors.primaryContainer
             given -> colors.surfaceVariant
             else -> colors.surface
         }
-    val description = cellDescription(value, notes, given, repeated)
+    val description = cellDescription(content)
     Box(
         modifier =
             modifier
@@ -142,12 +154,10 @@ private fun SquareCell(
 }
 
 @Composable
-private fun cellDescription(
-    value: Int?,
-    notes: Set<Int>,
-    given: Boolean,
-    repeated: Boolean,
-): String {
+private fun cellDescription(content: CellContent): String {
+    val value = content.value
+    val notes = content.notes
+    val given = content.given
     val base =
         when {
             value != null && given -> stringResource(R.string.latin_blocks_given, value)
@@ -155,7 +165,7 @@ private fun cellDescription(
             notes.isNotEmpty() -> stringResource(R.string.latin_blocks_notes, notes.sorted().joinToString(", "))
             else -> stringResource(R.string.latin_blocks_empty)
         }
-    return if (repeated) stringResource(R.string.latin_blocks_repeated, base) else base
+    return if (content.repeated) stringResource(R.string.latin_blocks_repeated, base) else base
 }
 
 /** Thick lines on the sides of [cell] that bound a block, drawn in the gap around the cell. */
@@ -163,25 +173,34 @@ private fun Modifier.blockBorders(
     cell: Cell,
     blocks: BlockShape,
     color: Color,
-): Modifier =
-    drawBehind {
+): Modifier {
+    val sides = blockSides(cell, blocks)
+    return drawBehind {
         val gap = BORDER_GAP.dp.toPx()
-        val width = BORDER_WIDTH.dp.toPx()
-        val left = -gap
-        val top = -gap
-        val right = size.width + gap
-        val bottom = size.height + gap
+        val outer = Size(size.width + 2 * gap, size.height + 2 * gap)
 
-        fun line(
-            from: Offset,
-            to: Offset,
-        ) = drawLine(color, from, to, width)
+        fun at(corner: Offset) = Offset(corner.x * outer.width - gap, corner.y * outer.height - gap)
 
-        if (cell.col % blocks.cols == 0) line(Offset(left, top), Offset(left, bottom))
-        if (cell.row % blocks.rows == 0) line(Offset(left, top), Offset(right, top))
-        if (cell.col == blocks.size - 1) line(Offset(right, top), Offset(right, bottom))
-        if (cell.row == blocks.size - 1) line(Offset(left, bottom), Offset(right, bottom))
+        sides.forEach { (from, to) -> drawLine(color, at(from), at(to), BORDER_WIDTH.dp.toPx()) }
     }
+}
+
+/** The sides of [cell] on a block boundary, as lines between corners of the unit square. */
+private fun blockSides(
+    cell: Cell,
+    blocks: BlockShape,
+): List<Pair<Offset, Offset>> {
+    val topLeft = Offset(0f, 0f)
+    val topRight = Offset(1f, 0f)
+    val bottomLeft = Offset(0f, 1f)
+    val bottomRight = Offset(1f, 1f)
+    return listOfNotNull(
+        (topLeft to bottomLeft).takeIf { cell.col % blocks.cols == 0 },
+        (topLeft to topRight).takeIf { cell.row % blocks.rows == 0 },
+        (topRight to bottomRight).takeIf { cell.col == blocks.size - 1 },
+        (bottomLeft to bottomRight).takeIf { cell.row == blocks.size - 1 },
+    )
+}
 
 /** The solution of [params] as text, one line per row. */
 @Composable
