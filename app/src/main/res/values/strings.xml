@@ -90,4 +90,14 @@
     <string name="nback_unmarked">Não marcado</string>
     <string name="nback_lit">Acesa, dígito %1$d</string>
     <string name="nback_dark">Apagada</string>
+    <string name="latin_blocks_counter">Jogadas: %1$d</string>
+    <string name="latin_blocks_give_up">Desistir</string>
+    <string name="latin_blocks_empty">Vazia</string>
+    <string name="latin_blocks_notes">Notas %1$s</string>
+    <string name="latin_blocks_value">Valor %1$d</string>
+    <string name="latin_blocks_given">Valor %1$d, dada</string>
+    <string name="latin_blocks_repeated">%1$s, repetido</string>
+    <string name="digit_pad_digit">Dígito %1$d</string>
+    <string name="digit_pad_notes">Notas</string>
+    <string name="digit_pad_erase">Apagar</string>
 </resources>
