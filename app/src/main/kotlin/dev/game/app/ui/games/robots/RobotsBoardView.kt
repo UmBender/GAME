@@ -35,7 +35,10 @@ import kotlin.math.abs
 /** The names of the robots, by index; robot 0 is the one that must reach the target. */
 internal val robotNames = listOf(R.string.robots_red, R.string.robots_blue, R.string.robots_green)
 
-private val robotColors = listOf(Color(0xFFC62828), Color(0xFF1565C0), Color(0xFF2E7D32))
+private const val RED = 0xFFC62828
+private const val BLUE = 0xFF1565C0
+private const val GREEN = 0xFF2E7D32
+private val robotColors = listOf(Color(RED), Color(BLUE), Color(GREEN))
 
 private val WallWidth = 5.dp
 private const val CELL_CORNER = 4
