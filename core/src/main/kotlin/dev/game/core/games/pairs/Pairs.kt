@@ -19,7 +19,10 @@ data class PairsParams(
     val cards: List<Int>,
 ) : GameParams<PairsState> {
     override val initialState: PairsState
-        get() = TODO()
+        get() {
+            val row = HiddenPairsGame.levelRow(level)
+            return PairsState(row.rows, row.cols, cards, row.peekMillis, row.allowedMistakes)
+        }
 }
 
 /**
@@ -40,7 +43,12 @@ data class PairsState(
     val gaveUp: Boolean = false,
 ) {
     /** The symbol of the card at [cell]. */
-    fun symbolAt(cell: Cell): Int = TODO()
+    fun symbolAt(cell: Cell): Int {
+        require(cell.row in 0 until rows && cell.col in 0 until cols) {
+            "cell (${cell.row}, ${cell.col}) is outside the $rows × $cols board"
+        }
+        return cards[cell.row * cols + cell.col]
+    }
 }
 
 /** What happens in a match. */
