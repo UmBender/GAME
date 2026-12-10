@@ -153,9 +153,9 @@ onAction)`, `cardDescription(card)` (ex.: "2 quadrados azuis listrados",
 
 ## Subtasks (one commit each)
 
-- [ ] spec — `docs(T27): specify trios acceptance criteria`
-- [ ] tests — `test(T27): add failing tests for trios`
-- [ ] models — `feat(T27): add trios types`
+- [x] spec — `docs(T27): specify trios acceptance criteria`
+- [x] tests — `test(T27): add failing tests for trios`
+- [x] models — `feat(T27): add trios types`
 - [ ] behaviour — `feat(T27): implement trios`
 - [ ] quality — `chore(T27): pass check`
 - [ ] docs — `docs(T27): record trios log`
