@@ -1,11 +1,11 @@
 ---
 id: T27
 title: Trincas
-status: todo
+status: in-progress
 wave: 4
 branch: task/T27-trios
 depends_on: ["[[T22 Opções de partida]]"]
-adrs: []
+adrs: ["[[ADR-T15-1 Timed games read the match clock]]", "[[ADR-T21-1 Every game has its own icon]]"]
 feature:
 tutorial:
 tags: [task, game, logic]
@@ -58,6 +58,42 @@ Jogada: tocar três cartas. Trinca: conta acerto e repõe. Não é trinca:
 conta erro e desmarca. A rodada termina na primeira ação com `atMillis ≥
 minutes × 60 000`. Vence com acertos ≥ meta e erros ≤ acertos ÷ 2
 (para baixo). "Desistir" é `Lost`.
+
+Detalhes fechados no spec:
+
+- Cores próprias, distinguíveis também sem visão de vermelho/verde: azul,
+  laranja e preto.
+- Tocar uma carta marcada a desmarca; a terceira marcada decide a jogada.
+- O tempo da última trinca é medido desde o início da rodada, então
+  `Média (ms)` = instante da última trinca ÷ acertos (0 sem acertos).
+- Reposição: se o baralho tem menos de três cartas, as cartas fora da mesa
+  e do baralho (incluída a trinca achada) são embaralhadas e vão para o
+  fim dele. A troca "sem sorte" vale também para a mesa inicial (a carta
+  trocada é a última a entrar). Se nenhuma carta do baralho cria uma
+  trinca, as descartadas são embaralhadas para o fim dele e a busca segue.
+  Uma delas sempre serve: o terceiro elemento de um par que fica na mesa
+  está fora dela.
+
+Tipos (`dev.game.core.games.trios`):
+
+- `enum TrioShape { CIRCLE, SQUARE, TRIANGLE }`,
+  `enum TrioColor { BLUE, ORANGE, BLACK }`,
+  `enum TrioFilling { OUTLINE, STRIPED, SOLID }`
+- `TrioCard(shape, color, count: Int, filling = SOLID)`, `count` em 1..3
+- `TrioChecker.isTrio(first, second, third): Boolean`
+- `Deal(table: List<TrioCard>, pile: List<TrioCard>)`; `object TriosDealer`
+  com `deck(attributes: Int)`, `deal(level, seed): Deal` e
+  `replace(level, seed, deal, positions: Set<Int>, exchange: Int): Deal`
+- `TriosLevel(attributes, tableSize, targetPerMinute)`
+- `TriosAction`: `Pick(index, atMillis)`, `Tick(atMillis)`,
+  `GiveUp(atMillis)`
+- `TriosState(level, seed, deal, minutes, selected, found, mistakes,
+  nowMillis, lastFoundMillis, gaveUp)`; `TriosParams(level, seed, minutes)`
+- `TriosGame`, com `MINUTES` e `levelRules(level)`
+
+App (`dev.game.app.ui.games.trios`): `triosPlayable`, `TriosScreen(state,
+onAction)`, `cardDescription(card)` (ex.: "2 quadrados azuis listrados",
+"1 círculo laranja em contorno", "3 triângulos pretos cheios").
 
 - **AC-1** — Verificador: tabela de trios (todos iguais num atributo e
   diferentes nos outros; todos diferentes em tudo; quase-acertos: dois
