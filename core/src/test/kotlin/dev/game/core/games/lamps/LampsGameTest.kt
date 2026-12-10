@@ -30,7 +30,11 @@ class LampsGameTest {
         side.values shouldBe listOf(7, 10, 14)
         side.exposed shouldBe true
         (1..5).map(side.fromLevel) shouldBe listOf(7, 7, 10, 10, 14)
-        (1..5).map { game.generate(it, SEED).initialState.board.rows } shouldBe listOf(7, 7, 10, 10, 14)
+        (1..5).map {
+            game
+                .generate(it, SEED)
+                .initialState.board.rows
+        } shouldBe listOf(7, 7, 10, 10, 14)
     }
 
     @Test
