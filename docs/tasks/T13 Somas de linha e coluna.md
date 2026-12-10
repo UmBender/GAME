@@ -1,7 +1,7 @@
 ---
 id: T13
 title: Somas de linha e coluna
-status: in-progress
+status: review
 wave: 3
 branch: task/T13-row-column-sums
 depends_on: ["[[T03 Progressão de nível e histórico]]", "[[T05 Grade e tabuleiro comum]]"]
@@ -93,11 +93,11 @@ Tipos: `SumsLevel(side, maxNumber, negatives)`;
 ## Subtasks (one commit each)
 
 - [x] spec — `docs(T13): specify row and column sums acceptance criteria`
-- [ ] tests — `test(T13): add failing tests for row and column sums`
-- [ ] models — `feat(T13): add row and column sums types`
-- [ ] behaviour — `feat(T13): implement row and column sums`
-- [ ] quality — `chore(T13): pass lint and coverage ratchet`
-- [ ] docs — `docs(T13): record row and column sums log`
+- [x] tests — `test(T13): add failing tests for row and column sums`
+- [x] models — `feat(T13): add row and column sums types`
+- [x] behaviour — `feat(T13): implement row and column sums`
+- [x] quality — `refactor(T13): read the rows once when adding columns`
+- [x] docs — `docs(T13): record row and column sums log`
 
 ## Log
 
@@ -107,3 +107,16 @@ Tipos: `SumsLevel(side, maxNumber, negatives)`;
   [[ADR-T21-1 Every game has its own icon]]).
 - 2026-12-10 — Spec detalhado (batch). Arquivos de registro nomeados em
   *Files owned*.
+- 2026-12-10 — Implementado (AC-1 a AC-6). `./gradlew check koverVerify`
+  verde. Cobertura de linhas: `core` 100% (limiar 100) e `app` 96,8%
+  (limiar 96, mantido).
+- 2026-12-10 — Detalhes de tela que o spec não fixava: o texto do gabarito
+  começa com "Uma solução (· = desligada):"; em cada alvo, o número grande
+  é o alvo e o pequeno, abaixo, é a soma atual; alvo atingido ganha fundo
+  na cor `tertiary`.
+- 2026-12-10 — PENDENTE: testes instrumentados, com o celular plugado:
+  `./gradlew connectedDebugAndroidTest`.
+- 2026-12-10 — *Manual checks* (com o app instalado no celular):
+  legibilidade da grade 8 × 8 do nível 5 (números negativos, alvo e soma);
+  contraste entre célula ligada e desligada e do alvo atingido; ícone na
+  tela inicial.
