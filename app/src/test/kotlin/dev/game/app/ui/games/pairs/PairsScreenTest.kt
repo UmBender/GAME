@@ -126,7 +126,11 @@ class PairsScreenTest {
         assertState(one, nameOf(one))
         tap(two)
         assertState(two, nameOf(two))
-        pairs.filterKeys { it != 0 }.values.flatten().forEach { tap(it) }
+        pairs
+            .filterKeys { it != 0 }
+            .values
+            .flatten()
+            .forEach { tap(it) }
 
         assertEquals(listOf(MatchResult.Won), records.map { it.result })
         assertEquals(0, records.single().metrics["Erros"])
