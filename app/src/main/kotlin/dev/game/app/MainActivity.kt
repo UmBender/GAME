@@ -19,6 +19,7 @@ import dev.game.app.ui.games.sliding.slidingPlayable
 import dev.game.app.ui.games.sums.sumsPlayable
 import dev.game.app.ui.match.PlayableGame
 import dev.game.core.Rng
+import dev.game.core.game.resolveOptions
 import java.io.File
 
 /** The games shown on the home screen; each game task adds its own (ADR-T02-1). */
@@ -48,7 +49,16 @@ class MainActivity : ComponentActivity() {
                     games = installedGames,
                     clock = RealClock,
                     nextSeed = seeds::nextLong,
-                    storage = ProgressStore(File(filesDir, "progress.json")),
+                    storage =
+                        ProgressStore(File(filesDir, "progress.json")) { gameId, level ->
+                            installedGames
+                                .find { it.game.info.id == gameId }
+                                ?.game
+                                ?.info
+                                ?.let { info ->
+                                    resolveOptions(info, level.coerceAtMost(info.maxLevel), emptyMap())
+                                }.orEmpty()
+                        },
                 )
             }
         }

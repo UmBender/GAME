@@ -135,7 +135,21 @@ class ProgressStoreTest {
     fun `record keeps its options across save and load`() {
         val withOptions =
             ProgressBook(
-                history = listOf(MatchRecord("fake", 2, 4L, 10L, MatchResult.Won, emptyMap(), mapOf("side" to 5, "minutes" to 2))),
+                history =
+                    listOf(
+                        MatchRecord(
+                            "fake",
+                            2,
+                            4L,
+                            10L,
+                            MatchResult.Won,
+                            emptyMap(),
+                            mapOf(
+                                "side" to 5,
+                                "minutes" to 2,
+                            ),
+                        ),
+                    ),
             )
 
         ProgressStore(file).save(withOptions)

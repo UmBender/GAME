@@ -4,12 +4,28 @@ import dev.game.core.Rng
 import dev.game.core.game.Category
 import dev.game.core.game.Game
 import dev.game.core.game.GameInfo
+import dev.game.core.game.GameOption
 import dev.game.core.game.Outcome
 import dev.game.core.grid.Cell
 
 /** Visual pattern: painted cells show briefly and the player paints them back (T08). */
 class VisualPatternGame : Game<VisualPatternParams, VisualPatternState, VisualPatternAction> {
-    override val info: GameInfo = GameInfo("visual-pattern", "Padrão visual", Category.MEMORY, maxLevel = MAX_LEVEL)
+    override val info: GameInfo =
+        GameInfo(
+            "visual-pattern",
+            "Padrão visual",
+            Category.MEMORY,
+            maxLevel = MAX_LEVEL,
+            options =
+                listOf(
+                    GameOption(
+                        id = "side",
+                        label = "Lado",
+                        values = (3..8).toList(),
+                        fromLevel = ::sideFor,
+                    ),
+                ),
+        )
 
     override fun generate(
         level: Int,

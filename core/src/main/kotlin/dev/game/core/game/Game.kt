@@ -24,6 +24,14 @@ data class GameInfo(
         require(id.isNotBlank()) { "game id must not be blank" }
         require(name.isNotBlank()) { "game name must not be blank: $id" }
         require(maxLevel >= 1) { "max level must be at least 1: $id has $maxLevel" }
+        require(options.map { it.id }.toSet().size == options.size) { "option ids must not repeat: $id" }
+        for (option in options) {
+            for (level in 1..maxLevel) {
+                require(
+                    option.fromLevel(level) in option.values,
+                ) { "option ${option.id} of $id has no allowed value at level $level" }
+            }
+        }
     }
 }
 

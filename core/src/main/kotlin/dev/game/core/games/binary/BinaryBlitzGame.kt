@@ -4,8 +4,10 @@ import dev.game.core.Rng
 import dev.game.core.game.Category
 import dev.game.core.game.Game
 import dev.game.core.game.GameInfo
+import dev.game.core.game.GameOption
 import dev.game.core.game.GameParams
 import dev.game.core.game.Outcome
+import dev.game.core.game.resolveOptions
 
 /** What the player does; [atMillis] counts from the start of the round (ADR-T15-1). */
 sealed interface BinaryAction {
@@ -40,8 +42,15 @@ data class BinaryState(
     val answerMillis: Long = 0L,
     val slowestMillis: Long = 0L,
     val slowestNumber: Int = 0,
+    val minutes: Int = 1,
 ) {
-    val remainingMillis: Long get() = (BinaryBlitzGame.ROUND_MILLIS - nowMillis).coerceAtLeast(0L)
+    /** The length of the round: [minutes] minutes. */
+    val roundMillis: Long get() = minutes * BinaryBlitzGame.ROUND_MILLIS
+
+    /** The right answers that win: ten per minute. */
+    val target: Int get() = minutes * BinaryBlitzGame.TARGET
+
+    val remainingMillis: Long get() = (roundMillis - nowMillis).coerceAtLeast(0L)
 }
 
 data class BinaryParams(
@@ -50,13 +59,13 @@ data class BinaryParams(
     val minutes: Int = 1,
 ) : GameParams<BinaryState> {
     /** The length of the round: [minutes] minutes. */
-    val roundMillis: Long get() = TODO()
+    val roundMillis: Long get() = minutes * BinaryBlitzGame.ROUND_MILLIS
 
     /** The right answers that win: ten per minute. */
-    val target: Int get() = TODO()
+    val target: Int get() = minutes * BinaryBlitzGame.TARGET
 
     override val initialState: BinaryState
-        get() = BinaryState(level, seed, BinaryBlitzGame.questionAt(level, seed, index = 0))
+        get() = BinaryState(level, seed, BinaryBlitzGame.questionAt(level, seed, index = 0), minutes = minutes)
 }
 
 /**
@@ -65,14 +74,37 @@ data class BinaryParams(
  * answers (T15).
  */
 class BinaryBlitzGame : Game<BinaryParams, BinaryState, BinaryAction> {
-    override val info: GameInfo = GameInfo("binary-blitz", "Blitz binário", Category.LOGIC, maxLevel = LEVELS.size)
+    override val info: GameInfo =
+        GameInfo(
+            "binary-blitz",
+            "Blitz binário",
+            Category.LOGIC,
+            maxLevel = LEVELS.size,
+            options =
+                listOf(
+                    GameOption(
+                        id = MINUTES,
+                        label = "Duração",
+                        values = listOf(1, 2, 3),
+                        valueTexts = mapOf(1 to "1 minuto", 2 to "2 minutos", 3 to "3 minutos"),
+                        exposed = true,
+                        fromLevel = { 1 },
+                    ),
+                ),
+        )
 
     override fun generate(
         level: Int,
         seed: Long,
+    ): BinaryParams = generate(level, seed, resolveOptions(info, level, emptyMap()))
+
+    override fun generate(
+        level: Int,
+        seed: Long,
+        options: Map<String, Int>,
     ): BinaryParams {
         levelRules(level)
-        return BinaryParams(level, seed)
+        return BinaryParams(level, seed, minutes = options[MINUTES] ?: 1)
     }
 
     override fun apply(
@@ -84,7 +116,7 @@ class BinaryBlitzGame : Game<BinaryParams, BinaryState, BinaryAction> {
         val timed = state.copy(nowMillis = now)
         val question = state.question
         return when {
-            action !is BinaryAction.Type || now >= ROUND_MILLIS -> timed
+            action !is BinaryAction.Type || now >= state.roundMillis -> timed
             !BinaryChecker.accepts(question.answer, question.answerBase, action.text) -> timed.copy(typed = action.text)
             else -> timed.answered(took = now - state.shownAtMillis)
         }
@@ -108,8 +140,8 @@ class BinaryBlitzGame : Game<BinaryParams, BinaryState, BinaryAction> {
 
     override fun outcome(state: BinaryState): Outcome =
         when {
-            state.nowMillis < ROUND_MILLIS -> Outcome.Playing
-            state.correct >= TARGET -> Outcome.Won
+            state.nowMillis < state.roundMillis -> Outcome.Playing
+            state.correct >= state.target -> Outcome.Won
             else -> Outcome.Lost
         }
 
@@ -124,6 +156,9 @@ class BinaryBlitzGame : Game<BinaryParams, BinaryState, BinaryAction> {
     companion object {
         /** Length of a round. */
         const val ROUND_MILLIS = 60_000L
+
+        /** The id of the duration option, in minutes (ADR-T22-1). */
+        const val MINUTES = "minutes"
 
         /** Right answers that win the round, at every level. */
         const val TARGET = 10

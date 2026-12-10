@@ -13,8 +13,16 @@ class GameOption(
     val exposed: Boolean = false,
     val fromLevel: (Int) -> Int,
 ) {
+    init {
+        require(id.isNotBlank()) { "option id must not be blank" }
+        require(label.isNotBlank()) { "option label must not be blank: $id" }
+        require(values.isNotEmpty()) { "option values must not be empty: $id" }
+        require(values.toSet().size == values.size) { "option values must not repeat: $id has $values" }
+        require(valueTexts.keys.all { it in values }) { "value texts must be of allowed values: $id" }
+    }
+
     /** The text shown for [value]: its own text, or the number. */
-    fun textOf(value: Int): String = TODO()
+    fun textOf(value: Int): String = valueTexts[value] ?: value.toString()
 }
 
 /** One value for each option of [info] at [level], taking allowed [chosen] values of exposed options. */
@@ -22,4 +30,9 @@ fun resolveOptions(
     info: GameInfo,
     level: Int,
     chosen: Map<String, Int>,
-): Map<String, Int> = TODO()
+): Map<String, Int> =
+    info.options.associate { option ->
+        val choice = chosen[option.id]
+        option.id to
+            if (option.exposed && choice != null && choice in option.values) choice else option.fromLevel(level)
+    }

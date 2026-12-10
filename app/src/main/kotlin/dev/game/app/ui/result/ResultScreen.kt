@@ -76,6 +76,17 @@ fun ResultScreen(
                 text = stringResource(R.string.result_seed, record.seed),
                 style = MaterialTheme.typography.bodySmall,
             )
+            options.filter { it.id in record.options }.forEach { option ->
+                Text(
+                    text =
+                        stringResource(
+                            R.string.option_value,
+                            option.label,
+                            option.textOf(record.options.getValue(option.id)),
+                        ),
+                    style = MaterialTheme.typography.bodySmall,
+                )
+            }
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Button(onClick = onAgain) { Text(stringResource(R.string.result_again)) }
                 OutlinedButton(onClick = onBack) { Text(stringResource(R.string.result_back)) }

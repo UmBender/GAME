@@ -4,6 +4,7 @@ import dev.game.core.Rng
 import dev.game.core.game.Category
 import dev.game.core.game.Game
 import dev.game.core.game.GameInfo
+import dev.game.core.game.GameOption
 import dev.game.core.game.Outcome
 import dev.game.core.grid.Grid
 
@@ -12,7 +13,22 @@ import dev.game.core.grid.Grid
  * on add up to the target of every row and column (T13).
  */
 class SumsGame : Game<SumsParams, SumsState, SumsAction> {
-    override val info: GameInfo = GameInfo("sums", "Somas de linha e coluna", Category.LOGIC, maxLevel = LEVELS.size)
+    override val info: GameInfo =
+        GameInfo(
+            "sums",
+            "Somas de linha e coluna",
+            Category.LOGIC,
+            maxLevel = LEVELS.size,
+            options =
+                listOf(
+                    GameOption(
+                        id = "side",
+                        label = "Lado",
+                        values = (4..7).toList(),
+                        fromLevel = { levelFor(it).side },
+                    ),
+                ),
+        )
 
     /** Draws numbers and a solution with [seed], drawing again while the board starts solved. */
     override fun generate(

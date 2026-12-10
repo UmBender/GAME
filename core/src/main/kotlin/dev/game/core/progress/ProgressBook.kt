@@ -10,19 +10,19 @@ data class ProgressBook(
     val chosen: Map<String, Map<String, Int>> = emptyMap(),
 ) {
     /** The last options the player chose for [gameId]. */
-    fun chosenOf(gameId: String): Map<String, Int> = TODO()
+    fun chosenOf(gameId: String): Map<String, Int> = chosen[gameId].orEmpty()
 
     /** The book with [options] as the choice for [gameId]. */
     fun choose(
         gameId: String,
         options: Map<String, Int>,
-    ): ProgressBook = TODO()
+    ): ProgressBook = copy(chosen = chosen + (gameId to options))
 
     /** The matches of [gameId] played with exactly [options], oldest first. */
     fun historyOf(
         gameId: String,
         options: Map<String, Int>,
-    ): List<MatchRecord> = TODO()
+    ): List<MatchRecord> = history.filter { it.gameId == gameId && it.options == options }
 
     /** The progress of [gameId]; a game never played starts at level 1. */
     fun progressOf(gameId: String): GameProgress = progress[gameId] ?: GameProgress()

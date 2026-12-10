@@ -4,12 +4,28 @@ import dev.game.core.Rng
 import dev.game.core.game.Category
 import dev.game.core.game.Game
 import dev.game.core.game.GameInfo
+import dev.game.core.game.GameOption
 import dev.game.core.game.Outcome
 import dev.game.core.progress.LevelRule
 
 /** Dual N-Back: tap when the position or the digit repeats the one N steps back (T09). */
 class NBackGame : Game<NBackParams, NBackState, NBackAction> {
-    override val info: GameInfo = GameInfo("dual-n-back", "Dual N-Back", Category.MEMORY, maxLevel = MAX_LEVEL)
+    override val info: GameInfo =
+        GameInfo(
+            "dual-n-back",
+            "Dual N-Back",
+            Category.MEMORY,
+            maxLevel = MAX_LEVEL,
+            options =
+                listOf(
+                    GameOption(
+                        id = "steps",
+                        label = "Passos",
+                        values = listOf(20, 30, 40),
+                        fromLevel = { ELIGIBLE_STEPS },
+                    ),
+                ),
+        )
 
     override val levelRule: LevelRule = NBackLadder
 

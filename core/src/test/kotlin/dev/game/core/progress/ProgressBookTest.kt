@@ -86,7 +86,15 @@ class ProgressBookTest {
     private fun won(
         seed: Long,
         options: Map<String, Int>,
-    ) = MatchRecord("fake", 1, seed, durationMillis = 900L, result = MatchResult.Won, metrics = emptyMap(), options = options)
+    ) = MatchRecord(
+        "fake",
+        1,
+        seed,
+        durationMillis = 900L,
+        result = MatchResult.Won,
+        metrics = emptyMap(),
+        options = options,
+    )
 
     @Test
     fun `history of a configuration keeps only its matches`() {
@@ -107,7 +115,9 @@ class ProgressBookTest {
                 acc.record(won(seed = i.toLong(), options = mapOf("side" to side)), fake)
             }
         val plain =
-            List(3) { won(seed = it.toLong(), options = emptyMap()) }.fold(ProgressBook()) { acc, r -> acc.record(r, fake) }
+            List(
+                3,
+            ) { won(seed = it.toLong(), options = emptyMap()) }.fold(ProgressBook()) { acc, r -> acc.record(r, fake) }
 
         book.progressOf("fake") shouldBe plain.progressOf("fake")
     }

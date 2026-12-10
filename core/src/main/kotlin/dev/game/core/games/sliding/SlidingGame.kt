@@ -4,6 +4,7 @@ import dev.game.core.Rng
 import dev.game.core.game.Category
 import dev.game.core.game.Game
 import dev.game.core.game.GameInfo
+import dev.game.core.game.GameOption
 import dev.game.core.game.Outcome
 import dev.game.core.grid.Cell
 import dev.game.core.grid.neighbors4
@@ -14,7 +15,22 @@ import dev.game.core.grid.neighbors4
  * walking the empty cell, so it always has a solution (T12).
  */
 class SlidingGame : Game<SlidingParams, SlidingState, SlidingAction> {
-    override val info: GameInfo = GameInfo("sliding", "Deslizante", Category.LOGIC, maxLevel = LEVELS.size)
+    override val info: GameInfo =
+        GameInfo(
+            "sliding",
+            "Deslizante",
+            Category.LOGIC,
+            maxLevel = LEVELS.size,
+            options =
+                listOf(
+                    GameOption(
+                        id = "side",
+                        label = "Lado",
+                        values = (3..5).toList(),
+                        fromLevel = { levelFor(it).side },
+                    ),
+                ),
+        )
 
     /** Walks the empty cell with [seed], walking again while the result is solved. */
     override fun generate(

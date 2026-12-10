@@ -4,6 +4,7 @@ import dev.game.core.Rng
 import dev.game.core.game.Category
 import dev.game.core.game.Game
 import dev.game.core.game.GameInfo
+import dev.game.core.game.GameOption
 import dev.game.core.game.Outcome
 
 /**
@@ -12,7 +13,22 @@ import dev.game.core.game.Outcome
  * player can always win by leaving the xor zero (T14).
  */
 class NimGame : Game<NimParams, NimState, NimAction> {
-    override val info: GameInfo = GameInfo("nim", "Nim contra o app", Category.LOGIC, maxLevel = LEVELS.size)
+    override val info: GameInfo =
+        GameInfo(
+            "nim",
+            "Nim contra o app",
+            Category.LOGIC,
+            maxLevel = LEVELS.size,
+            options =
+                listOf(
+                    GameOption(
+                        id = "piles",
+                        label = "Pilhas",
+                        values = (3..6).toList(),
+                        fromLevel = { levelFor(it).piles },
+                    ),
+                ),
+        )
 
     override fun generate(
         level: Int,
