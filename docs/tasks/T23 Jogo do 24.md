@@ -1,11 +1,11 @@
 ---
 id: T23
 title: Jogo do 24
-status: todo
+status: in-progress
 wave: 4
 branch: task/T23-twenty-four
 depends_on: ["[[T22 Opções de partida]]"]
-adrs: []
+adrs: ["[[ADR-T10-1 Games reveal text on the result screen]]", "[[ADR-T15-1 Timed games read the match clock]]", "[[ADR-T22-1 Match options beside the level]]"]
 feature:
 tutorial:
 tags: [task, game, logic]
@@ -62,7 +62,43 @@ jogador desfazer ou recomeçar. "Pular" passa a rodada como não resolvida.
 Fim: depois da última rodada. Vence com acertos ≥ 80 % das rodadas
 (arredondado para cima: 4 de 5, 8 de 10, 12 de 15). Na tela de resultado
 ([[ADR-T10-1 Games reveal text on the result screen]]), cada rodada
-pulada mostra uma solução.
+pulada mostra uma solução. O `reveal` só recebe os parâmetros da partida,
+então o texto lista uma solução de **todas** as rodadas ("Rodada 2: …"),
+o que inclui as puladas. A tela de resultado passa a rolar, para os botões
+continuarem alcançáveis com 15 linhas.
+
+### Tipos e assinaturas
+
+Em `core/games/twentyfour`:
+
+- `Fraction(numerator: Long, denominator: Long)`: sempre reduzida, com
+  denominador positivo (o construtor recusa o resto); `Fraction.of(n, d = 1)`
+  reduz; `+`, `-`, `*`; `dividedBy(other): Fraction?` (`null` se `other` é
+  zero); `isInteger`; texto `8/3` ou `6`.
+- `Operator`: `ADD "+"`, `SUBTRACT "−"`, `MULTIPLY "×"`, `DIVIDE "÷"`.
+- `Combination(first, operator, second)`: índices de duas cartas.
+  `combine(cards, combination): List<Fraction>?`: o resultado fica no lugar
+  da primeira carta e a segunda sai; `null` na divisão por zero; índices
+  iguais ou fora da lista são erro.
+- `TwentyFourSolver.solve(numbers, operators = todos, integersOnly = false):
+  List<Combination>?` e `TwentyFourSolver.expression(numbers, steps)`, com
+  parênteses em toda subconta menos a de fora: `8 ÷ (3 − (8 ÷ 3))`.
+- `SolutionRule` (`WITHOUT_DIVISION`, `ANY`, `ONLY_WITH_FRACTIONS`) e
+  `TwentyFourLevel(maxNumber, rule)`.
+- `TwentyFourAction`: `Combine(combination, atMillis)`, `Undo`, `Restart`,
+  `Skip(atMillis)`, `GiveUp`. `atMillis` conta do início da partida
+  (ADR-T15-1).
+- `TwentyFourState`, `TwentyFourParams(level, seed, rounds)` e
+  `TwentyFourGame` (`ROUNDS = "rounds"`, `levelFor(level)`,
+  `roundAt(level, seed, round): List<Int>`).
+
+O sorteio tem um limite de 10 000 tentativas por rodada; estourar é erro.
+
+Em `app/ui/games/twentyfour`: `twentyFourPlayable` e
+`TwentyFourScreen(state, onAction)`. Cada carta tem a descrição "Carta N"
+(de 1), fica `selected` depois do toque e, quando errada, tem o estado
+"Errada". Tocar de novo a carta escolhida desfaz a escolha; tocar outra
+carta sem operador escolhe a outra.
 
 - **AC-1** — Gerador por nível, pela tabela: 4 números na faixa; a
   exigência do nível vale; mesma seed e rodada → mesmos números. Nível fora
@@ -71,6 +107,7 @@ pulada mostra uma solução.
   `TwentyFourGeneratorPropTest > numbers fit the level range for any seed level and round`,
   `TwentyFourGeneratorPropTest > every round has a solution meeting the level rule for any seed level and round`,
   `TwentyFourGeneratorPropTest > same seed yields same round for any seed level and round`,
+  `TwentyFourGeneratorPropTest > the canonical solution solves the round in the game`,
   `TwentyFourGameTest > generate rejects a level outside the game`.
 - **AC-2** — Resolvedor e frações: o resolvedor acha uma solução quando há
   e diz que não há quando não há (tabela: `1 1 1 1` sem solução; `3 3 8 8`
@@ -78,7 +115,8 @@ pulada mostra uma solução.
   reduz frações e recusa a divisão por zero.
   *Testes:* `TwentyFourSolverTest > solver finds or rules out a solution`,
   `FractionTest > fractions stay reduced through every operation`,
-  `FractionTest > dividing by zero is refused`.
+  `FractionTest > dividing by zero is refused`,
+  `TwentyFourSolverTest > expression brackets every inner operation`.
 - **AC-3** — Jogadas: combinar duas cartas troca as duas pelo resultado;
   desfazer e recomeçar voltam o estado; última carta igual a 24 acerta e
   passa de rodada; diferente de 24 fica marcada errada; pular conta a
@@ -89,7 +127,8 @@ pulada mostra uma solução.
   `TwentyFourGameTest > last card not twenty four is marked wrong`,
   `TwentyFourGameTest > skip moves on unsolved`,
   `TwentyFourGameTest > giving up loses`,
-  `TwentyFourGameTest > action after the end is rejected`.
+  `TwentyFourGameTest > action after the end is rejected`,
+  `TwentyFourGameTest > dividing by zero leaves the state unchanged`.
 - **AC-4** — Fim e opção: a partida tem `rounds` rodadas; vence com
   acertos ≥ 80 % (para cima).
   *Testes:* `TwentyFourGameTest > rounds option sets the number of rounds`,
@@ -102,7 +141,10 @@ pulada mostra uma solução.
   quatro operadores, os botões "Desfazer", "Recomeçar", "Pular" e
   "Desistir", e o contador "Rodada 3 / 5".
   *Testes:* `TwentyFourScreenTest > tapping card operator card combines them`,
-  `TwentyFourScreenTest > reaching twenty four starts the next round`.
+  `TwentyFourScreenTest > reaching twenty four starts the next round`,
+  `TwentyFourScreenTest > wrong last card is marked until undone`,
+  `TwentyFourScreenTest > reveal lists a solution for every round`,
+  `TwentyFourScreenTest > result buttons are reachable below a long reveal`.
 - **AC-7** — Ícone `ic_game_twenty_four.xml`
   ([[ADR-T21-1 Every game has its own icon]]): cinza-azulado `#37474F`,
   quatro cartas em leque com "24" no centro. Cor e desenho podem mudar no
@@ -123,11 +165,13 @@ pulada mostra uma solução.
 - registro em `GameRegistry` e em `app/src/main/kotlin/dev/game/app/MainActivity.kt` (`installedGames`)
 - `app/src/main/res/values/strings.xml`, `app/src/main/res/drawable/ic_game_twenty_four.xml`
 - `app/src/test/kotlin/dev/game/app/MainActivityTest.kt`
-- `app/build.gradle.kts`: limiar de cobertura, se ela subir
+- `app/src/main/kotlin/dev/game/app/ui/result/ResultScreen.kt`: só a
+  rolagem da coluna
+- `app/build.gradle.kts` e `core/build.gradle.kts`: limiar de cobertura, se ela subir
 
 ## Subtasks (one commit each)
 
-- [ ] spec — `docs(T23): specify twenty four acceptance criteria`
+- [x] spec — `docs(T23): specify twenty four acceptance criteria`
 - [ ] tests — `test(T23): add failing tests for twenty four`
 - [ ] models — `feat(T23): add twenty four types`
 - [ ] behaviour — `feat(T23): implement twenty four`
@@ -137,3 +181,11 @@ pulada mostra uma solução.
 ## Log
 
 - 2026-12-10 — Aceita pelo dono em [[Segunda leva de jogos]] (N10).
+- 2026-12-10 — DECISÃO PENDENTE DO DONO: o spec pede, no resultado, uma
+  solução de cada rodada pulada, mas o `reveal` (ADR-T10-1) só recebe os
+  parâmetros e não sabe o que foi pulado. Opções: (a) listar a solução de
+  todas as rodadas; (b) pôr as rodadas puladas nas métricas; (c) mudar o
+  `PlayableGame`/`MatchRecord`. Escolhida (a): não muda contratos nem o
+  formato gravado.
+- 2026-12-10 — `ResultScreen.kt` entrou em *Files owned*: com até 15 linhas
+  de solução a tela precisa rolar para os botões não sumirem.
