@@ -72,6 +72,14 @@ class MainActivityTest {
     }
 
     @Test
+    fun `main activity lists visual pattern under memory`() {
+        compose.onNodeWithText("Memória").assertIsDisplayed()
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Padrão visual"))
+
+        compose.onNodeWithText("Padrão visual").assertIsDisplayed()
+    }
+
+    @Test
     fun `main activity lists chimp test under memory`() {
         compose.onNodeWithText("Memória").assertIsDisplayed()
         compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Teste do chimpanzé"))
