@@ -16,6 +16,7 @@ import dev.game.app.ui.games.hiddencode.hiddenCodePlayable
 import dev.game.app.ui.games.latinblocks.latinBlocksPlayable
 import dev.game.app.ui.games.lamps.lampsPlayable
 import dev.game.app.ui.games.lightsout.lightsOutPlayable
+import dev.game.app.ui.games.minesweeper.minesweeperPlayable
 import dev.game.app.ui.games.nback.nBackPlayable
 import dev.game.app.ui.games.nim.nimPlayable
 import dev.game.app.ui.games.nonogram.nonogramPlayable
@@ -41,6 +42,7 @@ val installedGames: List<PlayableGame<*, *, *>> =
         nimPlayable,
         lightsOutPlayable,
         lampsPlayable,
+        minesweeperPlayable,
         slidingPlayable,
         sumsPlayable,
         nonogramPlayable,

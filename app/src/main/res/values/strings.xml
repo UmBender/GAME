@@ -194,4 +194,11 @@
         <item>estrela azul</item>
         <item>cruz laranja</item>
     </string-array>
+    <string name="mines_left">Minas: %1$d</string>
+    <string name="mines_give_up">Desistir</string>
+    <string name="mines_cell">Linha %1$d, coluna %2$d: %3$s</string>
+    <string name="mines_closed">fechada</string>
+    <string name="mines_flag">bandeira</string>
+    <string name="mines_empty">vazia</string>
+    <string name="mines_mine">mina</string>
 </resources>

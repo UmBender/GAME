@@ -67,6 +67,14 @@ class MainActivityTest {
     }
 
     @Test
+    fun `main activity lists minesweeper under logic`() {
+        // The home list is longer than the default Robolectric screen; Lógica is asserted above.
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Campo minado"))
+
+        compose.onNodeWithText("Campo minado").assertIsDisplayed()
+    }
+
+    @Test
     fun `main activity lists sums under logic`() {
         // The home list is longer than the default Robolectric screen; Lógica is asserted above.
         compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Somas de linha e coluna"))
