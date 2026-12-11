@@ -11,7 +11,13 @@ data class MinesSize(
 ) {
     companion object {
         /** The size of `board` option [value]: 1 → 9 × 9, 2 → 16 × 16, 3 → 16 × 30. */
-        fun of(value: Int): MinesSize = TODO()
+        fun of(value: Int): MinesSize =
+            when (value) {
+                1 -> MinesSize(9, 9, 10)
+                2 -> MinesSize(16, 16, 40)
+                3 -> MinesSize(16, 30, 99)
+                else -> throw IllegalArgumentException("board option $value must be 1, 2 or 3")
+            }
     }
 }
 
@@ -22,13 +28,16 @@ data class MinesBoard(
     val mines: Set<Cell>,
 ) {
     /** How many cells hold no mine. */
-    val safeCount: Int get() = TODO()
+    val safeCount: Int get() = rows * cols - mines.size
 
     /** The up to eight cells around [cell]. */
-    fun neighbours(cell: Cell): List<Cell> = TODO()
+    fun neighbours(cell: Cell): List<Cell> =
+        (cell.row - 1..cell.row + 1).flatMap { r ->
+            (cell.col - 1..cell.col + 1).map { Cell(r, it) }
+        }.filter { it != cell && it.row in 0 until rows && it.col in 0 until cols }
 
     /** How many mines touch [cell]. */
-    fun count(cell: Cell): Int = TODO()
+    fun count(cell: Cell): Int = neighbours(cell).count { it in mines }
 }
 
 /** What the generator built: the field, the first opening and how many attempts it took. */
@@ -56,7 +65,7 @@ data class MinesState(
             board: MinesBoard,
             start: Cell,
             boardOption: Int,
-        ): MinesState = TODO()
+        ): MinesState = MinesState(board, MinesRules.reveal(board, start, emptySet()), start, boardOption = boardOption)
     }
 }
 
@@ -82,5 +91,5 @@ data class MinesParams(
     val boardOption: Int,
     val layout: MinesLayout,
 ) : GameParams<MinesState> {
-    override val initialState: MinesState get() = TODO()
+    override val initialState: MinesState get() = MinesState.opening(layout.board, layout.start, boardOption)
 }

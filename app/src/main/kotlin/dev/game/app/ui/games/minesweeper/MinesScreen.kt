@@ -1,12 +1,38 @@
 package dev.game.app.ui.games.minesweeper
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import dev.game.app.R
 import dev.game.app.ui.match.PlayableGame
 import dev.game.core.games.minesweeper.MinesAction
 import dev.game.core.games.minesweeper.MinesGame
 import dev.game.core.games.minesweeper.MinesParams
+import dev.game.core.games.minesweeper.MinesRules
 import dev.game.core.games.minesweeper.MinesState
+import dev.game.core.grid.Cell
 
 /** Minesweeper and its screen. */
 val minesweeperPlayable: PlayableGame<MinesParams, MinesState, MinesAction> =
@@ -20,4 +46,99 @@ val minesweeperPlayable: PlayableGame<MinesParams, MinesState, MinesAction> =
 fun MinesScreen(
     state: MinesState,
     onAction: (MinesAction) -> Unit,
-): Unit = TODO()
+) {
+    val firstOpening = remember(state.board, state.start) { MinesRules.reveal(state.board, state.start, emptySet()) }
+    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = stringResource(R.string.mines_left, state.board.mines.size - state.flags.size),
+                style = MaterialTheme.typography.titleMedium,
+            )
+            OutlinedButton(onClick = { onAction(MinesAction.GiveUp) }) {
+                Text(stringResource(R.string.mines_give_up))
+            }
+        }
+        Column(
+            modifier =
+                Modifier
+                    .verticalScroll(rememberScrollState())
+                    .horizontalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(CELL_GAP.dp),
+        ) {
+            for (row in 0 until state.board.rows) {
+                Row(horizontalArrangement = Arrangement.spacedBy(CELL_GAP.dp)) {
+                    for (col in 0 until state.board.cols) {
+                        val cell = Cell(row, col)
+                        MineCell(state, cell, highlighted = cell in firstOpening, onAction = onAction)
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun MineCell(
+    state: MinesState,
+    cell: Cell,
+    highlighted: Boolean,
+    onAction: (MinesAction) -> Unit,
+) {
+    val open = cell in state.open
+    val count = state.board.count(cell)
+    val label =
+        when {
+            cell == state.exploded -> stringResource(R.string.mines_mine)
+            cell in state.flags -> stringResource(R.string.mines_flag)
+            !open -> stringResource(R.string.mines_closed)
+            count == 0 -> stringResource(R.string.mines_empty)
+            else -> count.toString()
+        }
+    val description = stringResource(R.string.mines_cell, cell.row + 1, cell.col + 1, label)
+    val colors = MaterialTheme.colorScheme
+    val background =
+        when {
+            cell == state.exploded -> colors.error
+            !open -> colors.primaryContainer
+            highlighted -> colors.tertiaryContainer
+            else -> colors.surfaceVariant
+        }
+    val tap = { onAction(if (open) MinesAction.Chord(cell) else MinesAction.Open(cell)) }
+    val longPress = { onAction(MinesAction.Flag(cell)) }
+    Box(
+        modifier =
+            Modifier
+                .size(CELL_SIZE.dp)
+                .background(background)
+                .combinedClickable(onClick = tap, onLongClick = longPress)
+                .semantics { contentDescription = description }
+                .padding(2.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        when {
+            cell == state.exploded -> Text("✹", color = colors.onError)
+            cell in state.flags -> Text("⚑", color = colors.error, fontWeight = FontWeight.Bold)
+            open && count > 0 -> Text(count.toString(), color = NUMBER_COLORS[count - 1], fontWeight = FontWeight.Bold)
+        }
+    }
+}
+
+private const val CELL_SIZE = 34
+private const val CELL_GAP = 2
+
+/** One distinct colour per number, 1 to 8. */
+private val NUMBER_COLORS =
+    listOf(
+        Color(0xFF1565C0),
+        Color(0xFF2E7D32),
+        Color(0xFFC62828),
+        Color(0xFF4527A0),
+        Color(0xFF6D4C41),
+        Color(0xFF00838F),
+        Color(0xFF212121),
+        Color(0xFF757575),
+    )
