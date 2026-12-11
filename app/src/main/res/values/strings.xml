@@ -79,4 +79,12 @@
     <string name="pattern_done">Pronto</string>
     <string name="pattern_continue">Continuar</string>
     <string name="pattern_errors">Erros: %1$d</string>
+    <string name="nback_level">N = %1$d</string>
+    <string name="nback_step">Passo %1$d de %2$d</string>
+    <string name="nback_position">Posição</string>
+    <string name="nback_digit">Dígito</string>
+    <string name="nback_marked">Marcado</string>
+    <string name="nback_unmarked">Não marcado</string>
+    <string name="nback_lit">Acesa, dígito %1$d</string>
+    <string name="nback_dark">Apagada</string>
 </resources>
