@@ -113,6 +113,15 @@ class MainActivityTest {
     }
 
     @Test
+    fun `main activity lists latin blocks under logic`() {
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Lógica"))
+        compose.onNodeWithText("Lógica").assertIsDisplayed()
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Quadrado latino"))
+
+        compose.onNodeWithText("Quadrado latino").assertIsDisplayed()
+    }
+
+    @Test
     fun `legacy options of an installed game follow its level`() {
         assertEquals(mapOf("side" to 4), legacyOptionsOf("lights-out", level = 2))
     }

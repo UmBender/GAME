@@ -109,4 +109,15 @@
     <string name="nonogram_clue_met">Certa</string>
     <string name="nonogram_clue_open">Pendente</string>
     <string name="nonogram_reveal">Solução (· = vazia):\n%1$s</string>
+    <string name="latin_blocks_counter">Jogadas: %1$d</string>
+    <string name="latin_blocks_give_up">Desistir</string>
+    <string name="latin_blocks_empty">Vazia</string>
+    <string name="latin_blocks_notes">Notas %1$s</string>
+    <string name="latin_blocks_value">Valor %1$d</string>
+    <string name="latin_blocks_given">Valor %1$d, dada</string>
+    <string name="latin_blocks_repeated">%1$s, repetido</string>
+    <string name="latin_blocks_reveal">Gabarito:\n%1$s</string>
+    <string name="digit_pad_digit">Dígito %1$d</string>
+    <string name="digit_pad_notes">Notas</string>
+    <string name="digit_pad_erase">Apagar</string>
 </resources>
