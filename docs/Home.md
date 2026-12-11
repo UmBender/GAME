@@ -61,7 +61,7 @@ lógica, escolhidos pelo menor custo de implementação). Segunda leva em
 | T32 | [[T32 Sequência transformada]] (memória) | 4 | T22 | todo |
 | T33 | [[T33 Rainha no canto]] (lógica) | 4 | T22 | todo |
 | T34 | [[T34 Campo minado sem chute]] (lógica) | 4 | T22 | done |
-| T35 | [[T35 Rotação não perde a partida]] (correção) | 4 | T02 | in-progress |
+| T35 | [[T35 Rotação não perde a partida]] (correção) | 4 | T02 | review |
 
 Ordem de implementação, com a justificativa de cada posição:
 [[Primeira leva de jogos#Ordem de implementação]]. Resumo da onda 3: T10,

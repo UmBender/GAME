@@ -1,7 +1,7 @@
 ---
 id: T35
 title: Rotação não perde a partida
-status: in-progress
+status: review
 wave: 4
 branch: fix/rotation-keeps-match
 depends_on: ["[[T02 Catálogo de jogos e partida comum]]"]
@@ -63,11 +63,28 @@ Decisão em [[ADR-T35-1 Phones stand upright and rotation keeps the activity]].
 
 ## Subtasks (one commit each)
 
-- [ ] spec — `docs(T35): specify rotation acceptance criteria`
-- [ ] tests — `test(T35): add regression test for rotation losing the match`
-- [ ] models — `feat(T35): add orientation rule signature`
-- [ ] behaviour — `fix(T35): keep the activity on rotation and lock phones upright`
-- [ ] quality — `chore(T35): pass lint and format`
-- [ ] docs — `docs(T35): record rotation fix log`
+- [x] spec — `docs(T35): specify rotation acceptance criteria`
+- [x] tests — `test(T35): add regression test for rotation losing the match`
+- [x] models — `feat(T35): add orientation rule signature`
+- [x] behaviour — `fix(T35): keep the activity on rotation and lock phones upright`
+- [x] quality (pulado, ver *Log*) — `chore(T35): pass lint and format`
+- [x] docs — `docs(T35): record rotation fix log`
 
 ## Log
+
+- **2026-12-10/11.** Pedido do dono: celular trava em retrato, tablet
+  gira, e girar nunca volta ao menu (ADR-T35-1, `proposed` até o dono
+  aprovar).
+- **Teste vermelho.** Antes da correção, o
+  `T35RotationKeepsMatchRegressionTest` falha na asserção depois da rotação
+  (linha 39): o `configurationChange` do Robolectric recria a activity, e
+  a partida aberta some (a nova activity nem chega a ter hierarquia Compose
+  no teste). Com `configChanges`, a mesma activity recebe
+  `onConfigurationChanged` e a partida continua.
+- **Commit `fix` no lugar de `feat`** no passo de comportamento, por ser
+  correção de bug (AGENTS.md, *Testes de regressão*).
+- **Qualidade pulada:** `./gradlew check` e `./gradlew koverVerify` verdes
+  no commit da correção, sem nada a formatar nem `TODO()` restante. Sem
+  mudança em `core`, então o `-Pfuzz` não se aplica.
+- **Não verificado no aparelho:** não há teste instrumentado; vale girar um
+  celular e, se houver, um tablet depois do `installDebug`.
