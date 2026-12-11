@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Game icon (ADR-T21-1): a lamp with rays in a cross, between two walls. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:fillColor="#FF1A237E"
+        android:pathData="M10,0h28a10,10 0,0 1,10 10v28a10,10 0,0 1,-10 10h-28a10,10 0,0 1,-10 -10v-28a10,10 0,0 1,10 -10z" />
+    <!-- The lamp and its four rays. -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M17,24a7,7 0,1 0,14,0a7,7 0,1 0,-14,0zM22,6h4v8h-4zM22,34h4v8h-4zM13,22h2v4h-2zM33,22h2v4h-2z" />
+    <!-- The two walls that stop the light. -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M5,17h6v14h-6zM37,17h6v14h-6z" />
+</vector>
