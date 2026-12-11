@@ -1,7 +1,7 @@
 ---
 id: T31
 title: Pares ocultos
-status: todo
+status: review
 wave: 4
 branch: task/T31-hidden-pairs
 depends_on: ["[[T22 Opções de partida]]"]
@@ -55,13 +55,30 @@ abertas. Se não, as duas ficam visíveis por 800 ms (pelo relógio) e
 voltam, contando um erro. Vence quando todos os pares estão abertos.
 Perde quando os erros passam do permitido. "Desistir" é `Lost`.
 
+Contrato (`core`): `HiddenPairsGame` (`levelRow(level)` devolve a linha da
+tabela, `PairsLevel`; `FLIP_BACK_MILLIS = 800`), `PairsParams`, `PairsState`
+e `PairsAction` (`Flip(cell)`, `FlipBack`, `GiveUp`). As cartas são uma lista
+por linhas de símbolos `0 until pares`. `FlipBack` é enviada pela tela
+quando o relógio da partida passa 800 ms; enquanto há duas cartas erradas
+abertas, `Flip` não muda nada. A partida acaba no erro que passa do
+permitido, sem esperar a virada.
+
+Símbolos: o símbolo `i` tem a forma `i % 6` (círculo, quadrado, triângulo,
+losango, estrela, cruz) e a cor `(i / 6 + i % 6) % 3` (azul, laranja,
+verde). São 18 combinações distintas, e até o nível 1 usa as seis formas.
+O leitor de tela diz "<forma> <cor>" na carta aberta e "Virada para baixo"
+na fechada.
+
 - **AC-1** — Gerador: cada símbolo aparece exatamente duas vezes; pares e
   grade pelo nível; mesma seed → mesma disposição. Nível fora de `1..6` é
   erro.
   *Testes:*
   `PairsGeneratorPropTest > every symbol appears exactly twice for any seed and level`,
   `PairsGeneratorPropTest > same seed yields same layout for any seed and level`,
-  `PairsGameTest > generate rejects a level outside the game`.
+  `PairsGameTest > generate rejects a level outside the game`,
+  `PairsGeneratorPropTest > layout and limits follow the level table for any seed and level`,
+  `PairsGeneratorPropTest > opening the pairs of the layout wins for any seed and level`,
+  `PairsGameTest > pairs is a hidden option following the level table`.
 - **AC-2** — Jogadas: par certo fica aberto; par errado conta erro e volta
   depois de 800 ms; tocar uma carta aberta ou uma terceira carta durante os
   800 ms não faz nada; todos os pares vencem; erros acima do permitido
@@ -71,17 +88,21 @@ Perde quando os erros passam do permitido. "Desistir" é `Lost`.
   `PairsGameTest > taps during the flip back are ignored`,
   `PairsGameTest > opening every pair wins`,
   `PairsGameTest > too many mistakes lose`,
-  `PairsGameTest > giving up loses`.
+  `PairsGameTest > giving up loses`,
+  `PairsScreenTest > wrong pair flips back after 800 ms`,
+  `PairsScreenTest > giving up loses`.
 - **AC-3** — Espiada: as cartas ficam abertas pelo tempo do nível e não
   aceitam toque; depois viram.
   *Testes:* `PairsScreenTest > cards show during the peek and hide after it`,
   `PairsScreenTest > taps during the peek are ignored`.
-- **AC-4** — Métricas: `Pares`, `Erros`, `Viradas`.
+- **AC-4** — Métricas: `Pares` (pares na mesa), `Erros`, `Viradas` (cartas
+  viradas pelo jogador; toques ignorados não contam).
   *Testes:* `PairsGameTest > record carries pairs mistakes and flips`.
 - **AC-5** — Tela: grade de cartas com o verso liso e a frente com o
   símbolo, contador "Erros: 2 / 6"; o leitor de tela diz o símbolo da
   carta aberta.
-  *Testes:* `PairsScreenTest > finding every pair wins`.
+  *Testes:* `PairsScreenTest > finding every pair wins`,
+  `PairsCardTest > every symbol and the back of a card look different`.
 - **AC-6** — Ícone `ic_game_hidden_pairs.xml`
   ([[ADR-T21-1 Every game has its own icon]]): ameixa `#6A1B4D`, duas
   cartas abertas com o mesmo símbolo e uma virada. Cor e desenho podem
@@ -107,13 +128,35 @@ Perde quando os erros passam do permitido. "Desistir" é `Lost`.
 
 ## Subtasks (one commit each)
 
-- [ ] spec — `docs(T31): specify hidden pairs acceptance criteria`
-- [ ] tests — `test(T31): add failing tests for hidden pairs`
-- [ ] models — `feat(T31): add hidden pairs types`
-- [ ] behaviour — `feat(T31): implement hidden pairs`
-- [ ] quality — `chore(T31): pass check`
-- [ ] docs — `docs(T31): record hidden pairs log`
+- [x] spec — `docs(T31): specify hidden pairs acceptance criteria`
+- [x] tests — `test(T31): add failing tests for hidden pairs`
+- [x] models — `feat(T31): add hidden pairs types`
+- [x] behaviour — `feat(T31): implement hidden pairs`
+- [x] quality — `chore(T31): pass check`
+- [x] docs — `docs(T31): record hidden pairs log`
 
 ## Log
 
 - 2026-12-10 — Aceita pelo dono em [[Segunda leva de jogos]] (N5).
+- 2026-12-10 — DECISÃO PENDENTE DO DONO: a métrica `Pares` é o número de
+  pares na mesa (como `Lado` e `Células` em outros jogos), não os pares
+  achados. Opções: tamanho ou achados; fica o tamanho, e os achados são
+  todos numa vitória.
+- 2026-12-10 — DECISÃO PENDENTE DO DONO: a opção `pairs` fica oculta (plano
+  do batch). Expor exigirá definir a grade e o limite de erros por número de
+  pares.
+- 2026-12-10 — Implementada. Gerador por Fisher–Yates com o `Rng` da seed;
+  a espiada usa `FlashPhases` e a virada de volta segue o relógio da
+  partida. O jogo entra no `GameRegistry` por `installedGames`.
+- 2026-12-10 — As cores das cartas ficam em `PairsCard.kt`, não em
+  `colors.xml` (fora de *Files owned*).
+- 2026-12-10 — Teste a mais no passo 6 (`PairsCardTest`, commit próprio):
+  o Robolectric sem gráficos nativos não executa o `Canvas`, e a cobertura
+  do `app` caía para 95,99% (mínimo 97). O teste desenha as 18 cartas e o
+  verso e exige que todas sejam diferentes. Cobertura final do `app`:
+  97,58%; o limiar fica em 97. `core` segue em 100%.
+- 2026-12-10 — `./gradlew check koverVerify` verde.
+- 2026-12-10 — PENDENTE: `./gradlew connectedDebugAndroidTest` (sem
+  aparelho no batch).
+- *Manual checks:* no celular, conferir se as formas e cores se distinguem
+  no nível 6 (6 × 6), se o tempo de espiada é confortável e o ícone na Home.

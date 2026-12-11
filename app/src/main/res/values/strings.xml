@@ -171,4 +171,27 @@
     <string name="lamps_wall_number">Parede %1$d</string>
     <string name="lamps_wall_overfilled">Parede %1$d, com lâmpadas demais</string>
     <string name="lamps_reveal">Uma solução (linha: colunas) %1$s</string>
+    <string name="pairs_mistakes">Erros: %1$d / %2$d</string>
+    <string name="pairs_face_down">Virada para baixo</string>
+    <string name="pairs_give_up">Desistir</string>
+    <string-array name="pairs_symbols">
+        <item>círculo azul</item>
+        <item>quadrado laranja</item>
+        <item>triângulo verde</item>
+        <item>losango azul</item>
+        <item>estrela laranja</item>
+        <item>cruz verde</item>
+        <item>círculo laranja</item>
+        <item>quadrado verde</item>
+        <item>triângulo azul</item>
+        <item>losango laranja</item>
+        <item>estrela verde</item>
+        <item>cruz azul</item>
+        <item>círculo verde</item>
+        <item>quadrado azul</item>
+        <item>triângulo laranja</item>
+        <item>losango verde</item>
+        <item>estrela azul</item>
+        <item>cruz laranja</item>
+    </string-array>
 </resources>
