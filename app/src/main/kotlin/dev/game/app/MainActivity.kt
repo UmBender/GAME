@@ -8,13 +8,13 @@ import androidx.compose.material3.MaterialTheme
 import dev.game.app.storage.ProgressStore
 import dev.game.app.ui.GameApp
 import dev.game.app.ui.games.binary.binaryBlitzPlayable
-import dev.game.app.ui.games.cages.cagesPlayable
 import dev.game.app.ui.games.bridges.bridgesPlayable
+import dev.game.app.ui.games.cages.cagesPlayable
 import dev.game.app.ui.games.chimp.chimpPlayable
 import dev.game.app.ui.games.digitspan.digitSpanPlayable
 import dev.game.app.ui.games.hiddencode.hiddenCodePlayable
-import dev.game.app.ui.games.latinblocks.latinBlocksPlayable
 import dev.game.app.ui.games.lamps.lampsPlayable
+import dev.game.app.ui.games.latinblocks.latinBlocksPlayable
 import dev.game.app.ui.games.lightsout.lightsOutPlayable
 import dev.game.app.ui.games.minesweeper.minesweeperPlayable
 import dev.game.app.ui.games.nback.nBackPlayable
@@ -25,8 +25,8 @@ import dev.game.app.ui.games.pattern.visualPatternPlayable
 import dev.game.app.ui.games.robots.robotsPlayable
 import dev.game.app.ui.games.sliding.slidingPlayable
 import dev.game.app.ui.games.sums.sumsPlayable
-import dev.game.app.ui.games.twentyfour.twentyFourPlayable
 import dev.game.app.ui.games.trios.triosPlayable
+import dev.game.app.ui.games.twentyfour.twentyFourPlayable
 import dev.game.app.ui.match.PlayableGame
 import dev.game.core.Rng
 import dev.game.core.game.resolveOptions
