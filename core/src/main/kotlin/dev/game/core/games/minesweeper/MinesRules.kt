@@ -115,8 +115,8 @@ private class SolverRun(
     ): List<Constraint> {
         val constraints = ArrayList<Constraint>()
         for (i in 0 until size) {
-            if (!open[i] || mine[i] || counts[i] == 0) continue
-            val cells = neighbours[i].filter { unknown(it) }.toIntArray()
+            val clue = open[i] && !mine[i] && counts[i] > 0
+            val cells = if (clue) neighbours[i].filter { unknown(it) }.toIntArray() else IntArray(0)
             if (cells.isEmpty()) continue
             val need = counts[i] - neighbours[i].count { known[it] }
             when (need) {

@@ -12,12 +12,12 @@ data class MinesSize(
     companion object {
         /** The size of `board` option [value]: 1 → 9 × 9, 2 → 16 × 16, 3 → 16 × 30. */
         fun of(value: Int): MinesSize =
-            when (value) {
-                1 -> MinesSize(9, 9, 10)
-                2 -> MinesSize(16, 16, 40)
-                3 -> MinesSize(16, 30, 99)
-                else -> throw IllegalArgumentException("board option $value must be 1, 2 or 3")
-            }
+            requireNotNull(SIZES.getOrNull(value - 1)) { "board option $value must be 1, 2 or 3" }
+
+        private val SIZES = listOf(MinesSize(9, 9, 10), MinesSize(16, 16, 40), MinesSize(16, 30, 99))
+
+        /** The values of the `board` option. */
+        val OPTIONS: List<Int> = SIZES.indices.map { it + 1 }
     }
 }
 
@@ -32,9 +32,10 @@ data class MinesBoard(
 
     /** The up to eight cells around [cell]. */
     fun neighbours(cell: Cell): List<Cell> =
-        (cell.row - 1..cell.row + 1).flatMap { r ->
-            (cell.col - 1..cell.col + 1).map { Cell(r, it) }
-        }.filter { it != cell && it.row in 0 until rows && it.col in 0 until cols }
+        (cell.row - 1..cell.row + 1)
+            .flatMap { r ->
+                (cell.col - 1..cell.col + 1).map { Cell(r, it) }
+            }.filter { it != cell && it.row in 0 until rows && it.col in 0 until cols }
 
     /** How many mines touch [cell]. */
     fun count(cell: Cell): Int = neighbours(cell).count { it in mines }

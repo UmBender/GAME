@@ -81,7 +81,8 @@ class MinesScreenTest {
 
         closedSafe.forEach { safe ->
             if (records.isEmpty()) {
-                compose.onNodeWithContentDescription("Linha ${safe.row + 1}, coluna ${safe.col + 1}", substring = true)
+                compose
+                    .onNodeWithContentDescription("Linha ${safe.row + 1}, coluna ${safe.col + 1}", substring = true)
                     .performScrollTo()
                     .performClick()
             }

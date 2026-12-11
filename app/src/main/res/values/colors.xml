@@ -12,4 +12,12 @@
     <color name="hidden_code_symbol_8">#FFD81B60</color>
     <color name="hidden_code_symbol_9">#FF6D4C41</color>
     <color name="hidden_code_symbol_0">#FF546E7A</color>
+    <color name="mines_number_1">#FF1565C0</color>
+    <color name="mines_number_2">#FF2E7D32</color>
+    <color name="mines_number_3">#FFC62828</color>
+    <color name="mines_number_4">#FF4527A0</color>
+    <color name="mines_number_5">#FF6D4C41</color>
+    <color name="mines_number_6">#FF00838F</color>
+    <color name="mines_number_7">#FF212121</color>
+    <color name="mines_number_8">#FF757575</color>
 </resources>

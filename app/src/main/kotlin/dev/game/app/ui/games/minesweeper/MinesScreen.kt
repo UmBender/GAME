@@ -20,6 +20,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -63,17 +64,18 @@ fun MinesScreen(
             }
         }
         Column(
-            modifier =
-                Modifier
-                    .verticalScroll(rememberScrollState())
-                    .horizontalScroll(rememberScrollState()),
-            verticalArrangement = Arrangement.spacedBy(CELL_GAP.dp),
+            modifier = Modifier.verticalScroll(rememberScrollState()),
         ) {
-            for (row in 0 until state.board.rows) {
-                Row(horizontalArrangement = Arrangement.spacedBy(CELL_GAP.dp)) {
-                    for (col in 0 until state.board.cols) {
-                        val cell = Cell(row, col)
-                        MineCell(state, cell, highlighted = cell in firstOpening, onAction = onAction)
+            Column(
+                modifier = Modifier.horizontalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(CELL_GAP.dp),
+            ) {
+                for (row in 0 until state.board.rows) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(CELL_GAP.dp)) {
+                        for (col in 0 until state.board.cols) {
+                            val cell = Cell(row, col)
+                            MineCell(state, cell, highlighted = cell in firstOpening, onAction = onAction)
+                        }
                     }
                 }
             }
@@ -90,23 +92,10 @@ private fun MineCell(
 ) {
     val open = cell in state.open
     val count = state.board.count(cell)
-    val label =
-        when {
-            cell == state.exploded -> stringResource(R.string.mines_mine)
-            cell in state.flags -> stringResource(R.string.mines_flag)
-            !open -> stringResource(R.string.mines_closed)
-            count == 0 -> stringResource(R.string.mines_empty)
-            else -> count.toString()
-        }
+    val label = cellLabel(state, cell, open, count)
     val description = stringResource(R.string.mines_cell, cell.row + 1, cell.col + 1, label)
     val colors = MaterialTheme.colorScheme
-    val background =
-        when {
-            cell == state.exploded -> colors.error
-            !open -> colors.primaryContainer
-            highlighted -> colors.tertiaryContainer
-            else -> colors.surfaceVariant
-        }
+    val background = cellBackground(state, cell, open, highlighted)
     val tap = { onAction(if (open) MinesAction.Chord(cell) else MinesAction.Open(cell)) }
     val longPress = { onAction(MinesAction.Flag(cell)) }
     Box(
@@ -120,10 +109,53 @@ private fun MineCell(
         contentAlignment = Alignment.Center,
     ) {
         when {
-            cell == state.exploded -> Text("✹", color = colors.onError)
-            cell in state.flags -> Text("⚑", color = colors.error, fontWeight = FontWeight.Bold)
-            open && count > 0 -> Text(count.toString(), color = NUMBER_COLORS[count - 1], fontWeight = FontWeight.Bold)
+            cell == state.exploded -> {
+                Text("✹", color = colors.onError)
+            }
+
+            cell in state.flags -> {
+                Text("⚑", color = colors.error, fontWeight = FontWeight.Bold)
+            }
+
+            open && count > 0 -> {
+                Text(
+                    count.toString(),
+                    color = colorResource(NUMBER_COLORS[count - 1]),
+                    fontWeight = FontWeight.Bold,
+                )
+            }
         }
+    }
+}
+
+@Composable
+private fun cellLabel(
+    state: MinesState,
+    cell: Cell,
+    open: Boolean,
+    count: Int,
+): String =
+    when {
+        cell == state.exploded -> stringResource(R.string.mines_mine)
+        cell in state.flags -> stringResource(R.string.mines_flag)
+        !open -> stringResource(R.string.mines_closed)
+        count == 0 -> stringResource(R.string.mines_empty)
+        else -> count.toString()
+    }
+
+@Composable
+private fun cellBackground(
+    state: MinesState,
+    cell: Cell,
+    open: Boolean,
+    highlighted: Boolean,
+): Color {
+    val colors = MaterialTheme.colorScheme
+    return when {
+        cell == state.exploded -> colors.error
+        !open -> colors.primaryContainer
+        highlighted -> colors.tertiaryContainer
+        else -> colors.surfaceVariant
     }
 }
 
@@ -133,12 +165,12 @@ private const val CELL_GAP = 2
 /** One distinct colour per number, 1 to 8. */
 private val NUMBER_COLORS =
     listOf(
-        Color(0xFF1565C0),
-        Color(0xFF2E7D32),
-        Color(0xFFC62828),
-        Color(0xFF4527A0),
-        Color(0xFF6D4C41),
-        Color(0xFF00838F),
-        Color(0xFF212121),
-        Color(0xFF757575),
+        R.color.mines_number_1,
+        R.color.mines_number_2,
+        R.color.mines_number_3,
+        R.color.mines_number_4,
+        R.color.mines_number_5,
+        R.color.mines_number_6,
+        R.color.mines_number_7,
+        R.color.mines_number_8,
     )

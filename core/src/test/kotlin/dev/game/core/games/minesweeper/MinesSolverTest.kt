@@ -6,7 +6,11 @@ import org.junit.jupiter.api.Test
 
 class MinesSolverTest {
     private fun allSafe(board: MinesBoard): Set<Cell> =
-        (0 until board.rows).flatMap { r -> (0 until board.cols).map { Cell(r, it) } }.filter { it !in board.mines }.toSet()
+        (0 until board.rows)
+            .flatMap { r ->
+                (0 until board.cols).map { Cell(r, it) }
+            }.filter { it !in board.mines }
+            .toSet()
 
     @Test
     fun `solver applies the single cell rule`() {

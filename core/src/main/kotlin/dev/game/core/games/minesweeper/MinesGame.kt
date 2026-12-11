@@ -21,8 +21,11 @@ class MinesGame : Game<MinesParams, MinesState, MinesAction> {
                     GameOption(
                         id = BOARD,
                         label = "Campo",
-                        values = listOf(1, 2, 3),
-                        valueTexts = mapOf(1 to "9 × 9, 10 minas", 2 to "16 × 16, 40 minas", 3 to "16 × 30, 99 minas"),
+                        values = MinesSize.OPTIONS,
+                        valueTexts =
+                            MinesSize.OPTIONS.associateWith { value ->
+                                MinesSize.of(value).let { "${it.rows} × ${it.cols}, ${it.mines} minas" }
+                            },
                         exposed = true,
                         fromLevel = { 1 },
                     ),
@@ -70,7 +73,11 @@ class MinesGame : Game<MinesParams, MinesState, MinesAction> {
         state: MinesState,
         cell: Cell,
     ): MinesState =
-        if (cell in state.open || cell in state.flags) state else uncover(state, listOf(cell)).copy(openings = state.openings + 1)
+        if (cell in state.open || cell in state.flags) {
+            state
+        } else {
+            uncover(state, listOf(cell)).copy(openings = state.openings + 1)
+        }
 
     private fun flag(
         state: MinesState,
@@ -99,7 +106,7 @@ class MinesGame : Game<MinesParams, MinesState, MinesAction> {
         cells: List<Cell>,
     ): MinesState {
         cells.firstOrNull { it in state.board.mines }?.let { return state.copy(exploded = it) }
-        val open = cells.fold(state.open) { acc, it -> MinesRules.reveal(state.board, it, acc) }
+        val open = cells.fold(state.open) { acc, cell -> MinesRules.reveal(state.board, cell, acc) }
         return state.copy(open = open, flags = state.flags - open)
     }
 

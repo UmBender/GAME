@@ -16,7 +16,8 @@ class MinesGameTest {
     private val region = (0..3).flatMap { r -> (0..2).map { Cell(r, it) } }.toSet()
     private val start = MinesState.opening(board, Cell(0, 0), boardOption = 2)
 
-    private fun MinesState.play(vararg actions: MinesAction): MinesState = actions.fold(this) { s, a -> game.apply(s, a) }
+    private fun MinesState.play(vararg actions: MinesAction): MinesState =
+        actions.fold(this) { s, a -> game.apply(s, a) }
 
     @Test
     fun `game is a logic game with a visible board option`() {
@@ -48,6 +49,22 @@ class MinesGameTest {
 
         after.open shouldBe region + Cell(1, 3)
         board.count(Cell(1, 3)) shouldBe 1
+    }
+
+    @Test
+    fun `opening an open or flagged cell changes nothing`() {
+        val flagged = start.play(MinesAction.Flag(Cell(1, 3)))
+
+        start.play(MinesAction.Open(Cell(0, 0))) shouldBe start
+        flagged.play(MinesAction.Open(Cell(1, 3))) shouldBe flagged
+    }
+
+    @Test
+    fun `generate without options uses the small board`() {
+        val params = game.generate(level = 1, seed = 7L)
+
+        params.boardOption shouldBe 1
+        params shouldBe game.generate(level = 1, seed = 7L, options = mapOf(MinesGame.BOARD to 1))
     }
 
     @Test
