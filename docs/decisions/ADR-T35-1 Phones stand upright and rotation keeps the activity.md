@@ -1,7 +1,7 @@
 ---
 id: ADR-T35-1
 title: Phones stand upright and rotation keeps the activity
-status: proposed
+status: accepted
 kind: decision
 date: 2026-12-10
 task: T35

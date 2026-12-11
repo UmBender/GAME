@@ -1,7 +1,7 @@
 ---
 id: T35
 title: Rotação não perde a partida
-status: review
+status: done
 wave: 4
 branch: fix/rotation-keeps-match
 depends_on: ["[[T02 Catálogo de jogos e partida comum]]"]
@@ -73,8 +73,7 @@ Decisão em [[ADR-T35-1 Phones stand upright and rotation keeps the activity]].
 ## Log
 
 - **2026-12-10/11.** Pedido do dono: celular trava em retrato, tablet
-  gira, e girar nunca volta ao menu (ADR-T35-1, `proposed` até o dono
-  aprovar).
+  gira, e girar nunca volta ao menu (ADR-T35-1, aceito pelo dono em 2026-12-11).
 - **Teste vermelho.** Antes da correção, o
   `T35RotationKeepsMatchRegressionTest` falha na asserção depois da rotação
   (linha 39): o `configurationChange` do Robolectric recria a activity, e
