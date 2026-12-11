@@ -140,4 +140,23 @@
     <string name="bridges_single">Ponte simples</string>
     <string name="bridges_double">Ponte dupla</string>
     <string name="bridges_reveal">Uma solução (linha.coluna; - simples, = dupla):\n%1$s</string>
+    <string name="robots_counter">Movimentos: %1$d / par %2$d</string>
+    <string name="robots_empty">Vazia</string>
+    <string name="robots_target">Alvo</string>
+    <string name="robots_robot">Robô %1$s</string>
+    <string name="robots_on_target">, alvo</string>
+    <string name="robots_selected">, selecionado</string>
+    <string name="robots_red">vermelho</string>
+    <string name="robots_blue">azul</string>
+    <string name="robots_green">verde</string>
+    <string name="robots_move">Mover %1$s</string>
+    <string name="robots_up">para cima</string>
+    <string name="robots_down">para baixo</string>
+    <string name="robots_left">para a esquerda</string>
+    <string name="robots_right">para a direita</string>
+    <string name="robots_undo">Desfazer</string>
+    <string name="robots_restart">Recomeçar</string>
+    <string name="robots_give_up">Desistir</string>
+    <string name="robots_solution">Uma solução mínima:\n%1$s</string>
+    <string name="robots_solution_step">%1$d. %2$s %3$s</string>
 </resources>

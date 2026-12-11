@@ -159,4 +159,12 @@ class MainActivityTest {
 
         compose.onNodeWithText("Pontes").assertIsDisplayed()
     }
+
+    @Test
+    fun `main activity lists sliding robots under logic`() {
+        // The home list is longer than the default Robolectric screen; Lógica is asserted above.
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Robôs deslizantes"))
+
+        compose.onNodeWithText("Robôs deslizantes").assertIsDisplayed()
+    }
 }
