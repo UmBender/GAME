@@ -1,7 +1,7 @@
 ---
 id: T31
 title: Pares ocultos
-status: review
+status: done
 wave: 4
 branch: task/T31-hidden-pairs
 depends_on: ["[[T22 Opções de partida]]"]
@@ -160,3 +160,6 @@ na fechada.
   aparelho no batch).
 - *Manual checks:* no celular, conferir se as formas e cores se distinguem
   no nível 6 (6 × 6), se o tempo de espiada é confortável e o ícone na Home.
+- 2026-12-10 — O dono pediu a integração da onda 4: status `done`,
+  integrada na `main`. As decisões pendentes e checagens manuais acima
+  continuam abertas para o dono conferir no celular.

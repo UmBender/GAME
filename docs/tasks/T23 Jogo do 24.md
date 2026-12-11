@@ -1,7 +1,7 @@
 ---
 id: T23
 title: Jogo do 24
-status: review
+status: done
 wave: 4
 branch: task/T23-twenty-four
 depends_on: ["[[T22 Opções de partida]]"]
@@ -200,3 +200,6 @@ carta sem operador escolhe a outra.
 - 2026-12-10 — *Manual checks*, com o app instalado no celular: aparência
   das cartas, dos operadores e do ícone; no nível 5, se a troca de rodada e
   a tela de resultado com 15 rodadas respondem sem engasgo.
+- 2026-12-10 — O dono pediu a integração da onda 4: status `done`,
+  integrada na `main`. As decisões pendentes e checagens manuais acima
+  continuam abertas para o dono conferir no celular.

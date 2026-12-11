@@ -1,7 +1,7 @@
 ---
 id: T27
 title: Trincas
-status: review
+status: done
 wave: 4
 branch: task/T27-trios
 depends_on: ["[[T22 Opções de partida]]"]
@@ -180,3 +180,6 @@ onAction)`, `cardDescription(card)` (ex.: "2 quadrados azuis listrados",
   cartas e a diferença entre listrado, contorno e cheio são legíveis;
   azul, laranja e preto se distinguem; a seleção é visível; o ícone
   aparece na Home.
+- 2026-12-10 — O dono pediu a integração da onda 4: status `done`,
+  integrada na `main`. As decisões pendentes e checagens manuais acima
+  continuam abertas para o dono conferir no celular.

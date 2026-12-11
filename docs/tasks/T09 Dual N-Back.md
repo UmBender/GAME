@@ -1,7 +1,7 @@
 ---
 id: T09
 title: Dual N-Back
-status: review
+status: done
 wave: 3
 branch: task/T09-dual-n-back
 depends_on: ["[[T03 Progressão de nível e histórico]]", "[[T04 Fases de exibição e recordação]]", "[[T05 Grade e tabuleiro comum]]"]
@@ -113,3 +113,6 @@ o próprio N.
 - 2026-12-10 — *Manual checks* (no celular): ritmo de 2,5 s com a casa
   acesa por 0,5 s, legibilidade do dígito, marca dos botões "Posição" e
   "Dígito" e o ícone na lista de memória.
+- 2026-12-10 — O dono pediu a integração da onda 4: status `done`,
+  integrada na `main`. As decisões pendentes e checagens manuais acima
+  continuam abertas para o dono conferir no celular.

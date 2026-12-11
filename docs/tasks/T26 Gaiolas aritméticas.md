@@ -1,7 +1,7 @@
 ---
 id: T26
 title: Gaiolas aritméticas
-status: review
+status: done
 wave: 4
 branch: task/T26-cages
 depends_on: ["[[T22 Opções de partida]]", "[[T25 Quadrado latino com blocos]]"]
@@ -179,3 +179,6 @@ gaiola de uma casa, só o número. O resultado mostra o gabarito.
   tabuleiro 7 × 7, conferir se o rótulo não cobre o dígito nem as notas, se
   as bordas grossas separam bem as gaiolas, se os destaques de erro se
   distinguem e como ficou o ícone.
+- 2026-12-10 — O dono pediu a integração da onda 4: status `done`,
+  integrada na `main`. As decisões pendentes e checagens manuais acima
+  continuam abertas para o dono conferir no celular.

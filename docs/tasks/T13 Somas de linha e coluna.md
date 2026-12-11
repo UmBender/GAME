@@ -1,7 +1,7 @@
 ---
 id: T13
 title: Somas de linha e coluna
-status: review
+status: done
 wave: 3
 branch: task/T13-row-column-sums
 depends_on: ["[[T03 Progressão de nível e histórico]]", "[[T05 Grade e tabuleiro comum]]"]
@@ -120,3 +120,6 @@ Tipos: `SumsLevel(side, maxNumber, negatives)`;
   legibilidade da grade 8 × 8 do nível 5 (números negativos, alvo e soma);
   contraste entre célula ligada e desligada e do alvo atingido; ícone na
   tela inicial.
+- 2026-12-10 — O dono pediu a integração da onda 4: status `done`,
+  integrada na `main`. As decisões pendentes e checagens manuais acima
+  continuam abertas para o dono conferir no celular.

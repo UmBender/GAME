@@ -1,7 +1,7 @@
 ---
 id: T34
 title: Campo minado sem chute
-status: review
+status: done
 wave: 4
 branch: task/T34-minesweeper
 depends_on: ["[[T22 Opções de partida]]"]
@@ -202,3 +202,6 @@ o campo. Vence quando todas as casas seguras estão abertas. "Desistir" é
   roda `./gradlew connectedDebugAndroidTest` com o aparelho plugado.
 - Checagens manuais: no aparelho, ver a rolagem nos dois sentidos no
   16 × 30, o toque longo para bandeira e as cores dos números.
+- 2026-12-10 — O dono pediu a integração da onda 4: status `done`,
+  integrada na `main`. As decisões pendentes e checagens manuais acima
+  continuam abertas para o dono conferir no celular.

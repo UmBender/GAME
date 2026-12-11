@@ -1,7 +1,7 @@
 ---
 id: T22
 title: Opções de partida
-status: review
+status: done
 wave: 4
 branch: task/T22-match-options
 depends_on: ["[[T08 Padrão visual]]", "[[T09 Dual N-Back]]", "[[T13 Somas de linha e coluna]]"]
@@ -185,3 +185,6 @@ Depois da T03 (progressão) e dos dez jogos da primeira leva.
 - 2026-12-10 — DECISÃO PENDENTE DO DONO: a tela do Blitz binário (`ui/games/binary/BinaryScreen.kt`, `BinaryTexts.kt`, fora dos *Files owned*) passou a ler `state.roundMillis`/`state.target`; sem isso a opção `minutes` acabaria a rodada em 60 s. O botão "Opções" fica no topo da partida; abrir as opções descarta a partida em curso sem registro, e "Voltar" começa uma partida nova com a escolha. As opções ocultas (Deslizante, Somas, Padrão, N-Back, Nim) só são declaradas: o gerador ainda lê a tabela de níveis, então torná-las visíveis exige ler a opção no gerador.
 - 2026-12-10 — Passo 6: `koverVerify` do `:app` estava em 95,67 % (< 97 %). Cobertura nova: `GameAppTest > options chosen during a match are saved and start a new match` (Partida → Opções → nova partida, escolha salva) e `MainActivityTest > legacy options …` (a migração da versão 1 saiu de um lambda do `MainActivity` para `legacyOptionsOf`, sem mudar o comportamento). `@Suppress("LongParameterList")` no `MatchScreen`, com o motivo no KDoc; constantes no lugar dos números mágicos das opções do Blitz binário e do N-Back (detekt). `./gradlew check koverVerify` e `./gradlew :core:test -Pfuzz` verdes.
 - 2026-12-10 — Passo 7: status `review`. Commits: `5e5f1a3` spec, `db659b6` testes, `eeb9b8a` modelos, `58027e0` reparo de teste, `d6487a2` comportamento, `6cf51bf` qualidade. A task não mudou testes instrumentados. Verificação manual pendente no aparelho: abrir "Opções" numa partida do Apaga-luzes e do Blitz binário, escolher outro valor, voltar e conferir que a partida nova usa a escolha e que ela continua depois de reabrir o app; conferir que um `progress.json` antigo (versão 1) carrega com as opções do nível.
+- 2026-12-10 — O dono pediu a integração da onda 4: status `done`,
+  integrada na `main`. As decisões pendentes e checagens manuais acima
+  continuam abertas para o dono conferir no celular.

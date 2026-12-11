@@ -1,7 +1,7 @@
 ---
 id: T08
 title: Padrão visual
-status: review
+status: done
 wave: 3
 branch: task/T08-visual-pattern
 depends_on: ["[[T03 Progressão de nível e histórico]]", "[[T04 Fases de exibição e recordação]]", "[[T05 Grade e tabuleiro comum]]"]
@@ -108,3 +108,6 @@ categoria 2 (M5 em [[Primeira leva de jogos]]).
 - 2026-12-10 — *Manual checks:* o tempo de exposição parece certo no
   celular; as marcas da revisão (✓ certa, ○ faltou, ✕ sobrando) são
   legíveis na grade 8 × 8. Confirmar o ADR-T08-1 (`proposed`).
+- 2026-12-10 — O dono pediu a integração da onda 4: status `done`,
+  integrada na `main`. As decisões pendentes e checagens manuais acima
+  continuam abertas para o dono conferir no celular.

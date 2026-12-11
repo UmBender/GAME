@@ -34,12 +34,12 @@ lógica, escolhidos pelo menor custo de implementação). Segunda leva em
 | T05 | [[T05 Grade e tabuleiro comum]] | 2 | T02 | done |
 | T06 | [[T06 Span de dígitos]] (memória) | 3 | T03, T04 | done |
 | T07 | [[T07 Teste do chimpanzé]] (memória) | 3 | T03, T04, T05 | done |
-| T08 | [[T08 Padrão visual]] (memória) | 3 | T03, T04, T05 | ready |
-| T09 | [[T09 Dual N-Back]] (memória) | 3 | T03, T04, T05 | ready |
+| T08 | [[T08 Padrão visual]] (memória) | 3 | T03, T04, T05 | done |
+| T09 | [[T09 Dual N-Back]] (memória) | 3 | T03, T04, T05 | done |
 | T10 | [[T10 Senha oculta]] (memória) | 3 | T03 | done |
 | T11 | [[T11 Apaga-luzes]] (lógica) | 3 | T03, T05 | done |
 | T12 | [[T12 Deslizante]] (lógica) | 3 | T03, T05 | done |
-| T13 | [[T13 Somas de linha e coluna]] (lógica) | 3 | T03, T05 | ready |
+| T13 | [[T13 Somas de linha e coluna]] (lógica) | 3 | T03, T05 | done |
 | T14 | [[T14 Nim contra o app]] (lógica) | 3 | T03 | done |
 | T15 | [[T15 Blitz binário]] (lógica) | 3 | T03 | done |
 | T16 | [[T16 Batch de tasks sem acompanhamento]] (ferramenta) | 0 | T01 | done |
@@ -48,19 +48,19 @@ lógica, escolhidos pelo menor custo de implementação). Segunda leva em
 | T19 | [[T19 Dependências em wikilink no batch]] (correção) | 0 | T16 | done |
 | T20 | [[T20 Teste do runner herda BATCH_ROOT]] (correção) | 0 | T16 | done |
 | T21 | [[T21 Ícones dos jogos]] (feature) | 3 | T06, T07, T10, T11, T12, T14, T15 | done |
-| T22 | [[T22 Opções de partida]] (feature) | 4 | T08, T09, T13 | todo |
-| T23 | [[T23 Jogo do 24]] (lógica) | 4 | T22 | todo |
-| T24 | [[T24 Nonograma]] (lógica) | 4 | T22 | todo |
-| T25 | [[T25 Quadrado latino com blocos]] (lógica) | 4 | T22 | todo |
-| T26 | [[T26 Gaiolas aritméticas]] (lógica) | 4 | T22, T25 | todo |
-| T27 | [[T27 Trincas]] (lógica) | 4 | T22 | todo |
-| T28 | [[T28 Pontes]] (lógica) | 4 | T22 | todo |
-| T29 | [[T29 Robôs deslizantes]] (lógica) | 4 | T22 | todo |
-| T30 | [[T30 Lâmpadas]] (lógica) | 4 | T22 | todo |
-| T31 | [[T31 Pares ocultos]] (memória) | 4 | T22 | todo |
+| T22 | [[T22 Opções de partida]] (feature) | 4 | T08, T09, T13 | done |
+| T23 | [[T23 Jogo do 24]] (lógica) | 4 | T22 | done |
+| T24 | [[T24 Nonograma]] (lógica) | 4 | T22 | done |
+| T25 | [[T25 Quadrado latino com blocos]] (lógica) | 4 | T22 | done |
+| T26 | [[T26 Gaiolas aritméticas]] (lógica) | 4 | T22, T25 | done |
+| T27 | [[T27 Trincas]] (lógica) | 4 | T22 | done |
+| T28 | [[T28 Pontes]] (lógica) | 4 | T22 | done |
+| T29 | [[T29 Robôs deslizantes]] (lógica) | 4 | T22 | done |
+| T30 | [[T30 Lâmpadas]] (lógica) | 4 | T22 | done |
+| T31 | [[T31 Pares ocultos]] (memória) | 4 | T22 | done |
 | T32 | [[T32 Sequência transformada]] (memória) | 4 | T22 | todo |
 | T33 | [[T33 Rainha no canto]] (lógica) | 4 | T22 | todo |
-| T34 | [[T34 Campo minado sem chute]] (lógica) | 4 | T22 | todo |
+| T34 | [[T34 Campo minado sem chute]] (lógica) | 4 | T22 | done |
 
 Ordem de implementação, com a justificativa de cada posição:
 [[Primeira leva de jogos#Ordem de implementação]]. Resumo da onda 3: T10,

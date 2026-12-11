@@ -1,7 +1,7 @@
 ---
 id: T30
 title: Lâmpadas
-status: review
+status: done
 wave: 4
 branch: task/T30-lamps
 depends_on: ["[[T22 Opções de partida]]"]
@@ -160,3 +160,6 @@ válido. "Desistir" é `Lost` e mostra o gabarito.
   14, conferir se as casas são tocáveis e os números das paredes
   legíveis; conferir as cores (amarela, cinza, vermelha) nos temas claro
   e escuro.
+- 2026-12-10 — O dono pediu a integração da onda 4: status `done`,
+  integrada na `main`. As decisões pendentes e checagens manuais acima
+  continuam abertas para o dono conferir no celular.

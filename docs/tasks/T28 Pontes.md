@@ -1,7 +1,7 @@
 ---
 id: T28
 title: Pontes
-status: review
+status: done
 wave: 4
 branch: task/T28-bridges
 depends_on: ["[[T22 Opções de partida]]"]
@@ -196,3 +196,6 @@ ou `Ilha N, pontes: M, a mais`; casa atravessada `Ponte simples` ou
 - 2026-12-10 — Verificações manuais, no celular com o APK novo:
   legibilidade das ilhas no lado 13, pontes encostando nos círculos, e os
   destaques de ilha selecionada, completa e a mais nos temas claro e escuro.
+- 2026-12-10 — O dono pediu a integração da onda 4: status `done`,
+  integrada na `main`. As decisões pendentes e checagens manuais acima
+  continuam abertas para o dono conferir no celular.

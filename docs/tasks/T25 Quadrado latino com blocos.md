@@ -1,7 +1,7 @@
 ---
 id: T25
 title: Quadrado latino com blocos
-status: review
+status: done
 wave: 4
 branch: task/T25-latin-blocks
 depends_on: ["[[T22 Opções de partida]]"]
@@ -191,3 +191,6 @@ UNATTENDED CHOICE (regras de borda das jogadas):
   grossas dos blocos (o desenho não roda nos testes), anotações legíveis
   no 9 × 9, tamanho das casas e do teclado, o gabarito 9 × 9 na tela de
   resultado e o ícone na Home.
+- 2026-12-10 — O dono pediu a integração da onda 4: status `done`,
+  integrada na `main`. As decisões pendentes e checagens manuais acima
+  continuam abertas para o dono conferir no celular.

@@ -1,7 +1,7 @@
 ---
 id: T24
 title: Nonograma
-status: review
+status: done
 wave: 4
 branch: task/T24-nonogram
 depends_on: ["[[T22 Opções de partida]]"]
@@ -155,3 +155,6 @@ numa faixa própria à esquerda (em linha) e acima (empilhadas), alinhadas
 - 2026-12-10 — *Manual checks*, no app instalado no celular: no 15 × 15, ver
   se as pistas se leem e se dá para tocar a casa certa; ver o contraste da
   pista esmaecida e das casas pintadas e marcadas.
+- 2026-12-10 — O dono pediu a integração da onda 4: status `done`,
+  integrada na `main`. As decisões pendentes e checagens manuais acima
+  continuam abertas para o dono conferir no celular.
