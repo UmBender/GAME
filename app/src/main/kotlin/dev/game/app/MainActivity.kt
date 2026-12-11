@@ -21,6 +21,7 @@ import dev.game.app.ui.games.pattern.visualPatternPlayable
 import dev.game.app.ui.games.sliding.slidingPlayable
 import dev.game.app.ui.games.sums.sumsPlayable
 import dev.game.app.ui.games.twentyfour.twentyFourPlayable
+import dev.game.app.ui.games.trios.triosPlayable
 import dev.game.app.ui.match.PlayableGame
 import dev.game.core.Rng
 import dev.game.core.game.resolveOptions
@@ -43,6 +44,7 @@ val installedGames: List<PlayableGame<*, *, *>> =
         twentyFourPlayable,
         latinBlocksPlayable,
         cagesPlayable,
+        triosPlayable,
     )
 
 /**

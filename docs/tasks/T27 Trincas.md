@@ -1,11 +1,11 @@
 ---
 id: T27
 title: Trincas
-status: todo
+status: review
 wave: 4
 branch: task/T27-trios
 depends_on: ["[[T22 Opções de partida]]"]
-adrs: []
+adrs: ["[[ADR-T15-1 Timed games read the match clock]]", "[[ADR-T21-1 Every game has its own icon]]"]
 feature:
 tutorial:
 tags: [task, game, logic]
@@ -59,6 +59,42 @@ conta erro e desmarca. A rodada termina na primeira ação com `atMillis ≥
 minutes × 60 000`. Vence com acertos ≥ meta e erros ≤ acertos ÷ 2
 (para baixo). "Desistir" é `Lost`.
 
+Detalhes fechados no spec:
+
+- Cores próprias, distinguíveis também sem visão de vermelho/verde: azul,
+  laranja e preto.
+- Tocar uma carta marcada a desmarca; a terceira marcada decide a jogada.
+- O tempo da última trinca é medido desde o início da rodada, então
+  `Média (ms)` = instante da última trinca ÷ acertos (0 sem acertos).
+- Reposição: se o baralho tem menos de três cartas, as cartas fora da mesa
+  e do baralho (incluída a trinca achada) são embaralhadas e vão para o
+  fim dele. A troca "sem sorte" vale também para a mesa inicial (a carta
+  trocada é a última a entrar). Se nenhuma carta do baralho cria uma
+  trinca, as descartadas são embaralhadas para o fim dele e a busca segue.
+  Uma delas sempre serve: o terceiro elemento de um par que fica na mesa
+  está fora dela.
+
+Tipos (`dev.game.core.games.trios`):
+
+- `enum TrioShape { CIRCLE, SQUARE, TRIANGLE }`,
+  `enum TrioColor { BLUE, ORANGE, BLACK }`,
+  `enum TrioFilling { OUTLINE, STRIPED, SOLID }`
+- `TrioCard(shape, color, count: Int, filling = SOLID)`, `count` em 1..3
+- `TrioChecker.isTrio(first, second, third): Boolean`
+- `Deal(table: List<TrioCard>, pile: List<TrioCard>)`; `object TriosDealer`
+  com `deck(attributes: Int)`, `deal(level, seed): Deal` e
+  `replace(level, seed, deal, positions: Set<Int>, exchange: Int): Deal`
+- `TriosLevel(attributes, tableSize, targetPerMinute)`
+- `TriosAction`: `Pick(index, atMillis)`, `Tick(atMillis)`,
+  `GiveUp(atMillis)`
+- `TriosState(level, seed, deal, minutes, selected, found, mistakes,
+  nowMillis, lastFoundMillis, gaveUp)`; `TriosParams(level, seed, minutes)`
+- `TriosGame`, com `MINUTES` e `levelRules(level)`
+
+App (`dev.game.app.ui.games.trios`): `triosPlayable`, `TriosScreen(state,
+onAction)`, `cardDescription(card)` (ex.: "2 quadrados azuis listrados",
+"1 círculo laranja em contorno", "3 triângulos pretos cheios").
+
 - **AC-1** — Verificador: tabela de trios (todos iguais num atributo e
   diferentes nos outros; todos diferentes em tudo; quase-acertos: dois
   iguais e um diferente num só atributo) para 3 e 4 atributos.
@@ -91,7 +127,9 @@ minutes × 60 000`. Vence com acertos ≥ meta e erros ≤ acertos ÷ 2
   (sem imagens), seleção visível, contador de tempo e "Trincas: 3 / 4";
   cada carta descreve seus atributos ao leitor de tela.
   *Testes:* `TriosScreenTest > picking a trio replaces it`,
-  `TriosScreenTest > card describes its attributes`.
+  `TriosScreenTest > card describes its attributes`,
+  `TriosCardDrawingTest > card draws its color and filling`,
+  `TriosCardDrawingTest > giving up button sends give up`.
 - **AC-7** — Ícone `ic_game_trios.xml`
   ([[ADR-T21-1 Every game has its own icon]]): mostarda-escuro `#7A5C00`,
   três cartas lado a lado com um, dois e três losangos. Cor e desenho
@@ -117,13 +155,28 @@ minutes × 60 000`. Vence com acertos ≥ meta e erros ≤ acertos ÷ 2
 
 ## Subtasks (one commit each)
 
-- [ ] spec — `docs(T27): specify trios acceptance criteria`
-- [ ] tests — `test(T27): add failing tests for trios`
-- [ ] models — `feat(T27): add trios types`
-- [ ] behaviour — `feat(T27): implement trios`
-- [ ] quality — `chore(T27): pass check`
-- [ ] docs — `docs(T27): record trios log`
+- [x] spec — `docs(T27): specify trios acceptance criteria`
+- [x] tests — `test(T27): add failing tests for trios`
+- [x] models — `feat(T27): add trios types`
+- [x] behaviour — `feat(T27): implement trios`
+- [x] quality — `chore(T27): pass check`
+- [x] docs — `docs(T27): record trios log`
 
 ## Log
 
 - 2026-12-10 — Aceita pelo dono em [[Segunda leva de jogos]] (N14).
+- 2026-12-10 — Implementada. `./gradlew check` e `koverVerify` verdes
+  (app 97,5%, limiar 97 mantido; core 100%).
+- 2026-12-10 — Passo 6: `TriosCardDrawingTest` foi adicionado porque o
+  desenho das cartas não rodava nos testes (a cobertura do app cairia para
+  94,8%). Ele mostrou que listras com metade da espessura do contorno
+  sumiam em tela de baixa densidade; ficaram com a mesma espessura (ajuste
+  da própria task, coberto por esse teste). O auxiliar `positions` de
+  `TriosGameTest` foi reescrito sem laços aninhados (detekt), com as
+  mesmas asserções.
+- 2026-12-10 — PENDENTE: testes instrumentados, sem aparelho no batch.
+  Rodar com o celular plugado: `./gradlew connectedDebugAndroidTest`.
+- 2026-12-10 — *Manual checks* (no celular, com o app instalado): as
+  cartas e a diferença entre listrado, contorno e cheio são legíveis;
+  azul, laranja e preto se distinguem; a seleção é visível; o ícone
+  aparece na Home.
