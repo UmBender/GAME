@@ -1,5 +1,7 @@
 package dev.game.app
 
+import android.content.pm.ActivityInfo
+import android.content.res.Configuration
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -72,10 +74,24 @@ internal fun legacyOptionsOf(
         ?.let { info -> resolveOptions(info, level.coerceAtMost(info.maxLevel), emptyMap()) }
         .orEmpty()
 
+/**
+ * The orientation the activity asks for on a screen whose short side is
+ * [smallestWidthDp]: phones stand upright, tablets rotate (ADR-T35-1).
+ */
+internal fun orientationFor(smallestWidthDp: Int): Int =
+    if (smallestWidthDp < TABLET_SMALLEST_WIDTH_DP) {
+        ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+    } else {
+        ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+    }
+
+private const val TABLET_SMALLEST_WIDTH_DP = 600
+
 /** Single activity: hosts the Compose UI. */
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        requestedOrientation = orientationFor(resources.configuration.smallestScreenWidthDp)
         enableEdgeToEdge()
         val seeds = Rng(RealClock.nowMillis())
         setContent {
@@ -88,5 +104,11 @@ class MainActivity : ComponentActivity() {
                 )
             }
         }
+    }
+
+    /** Rotation and resizing reach here instead of recreating the activity (ADR-T35-1). */
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        requestedOrientation = orientationFor(newConfig.smallestScreenWidthDp)
     }
 }
