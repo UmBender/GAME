@@ -72,6 +72,12 @@ internal fun legacyOptionsOf(
         ?.let { info -> resolveOptions(info, level.coerceAtMost(info.maxLevel), emptyMap()) }
         .orEmpty()
 
+/**
+ * The orientation the activity asks for on a screen whose short side is
+ * [smallestWidthDp]: phones stand upright, tablets rotate (ADR-T35-1).
+ */
+internal fun orientationFor(smallestWidthDp: Int): Int = TODO()
+
 /** Single activity: hosts the Compose UI. */
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
