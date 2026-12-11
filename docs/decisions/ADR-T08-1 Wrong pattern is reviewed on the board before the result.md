@@ -1,7 +1,7 @@
 ---
 id: ADR-T08-1
 title: Wrong pattern is reviewed on the board before the result
-status: proposed
+status: accepted
 date: 2026-12-10
 tags: [adr, game]
 ---

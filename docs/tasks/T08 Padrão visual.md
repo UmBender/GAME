@@ -111,3 +111,6 @@ categoria 2 (M5 em [[Primeira leva de jogos]]).
 - 2026-12-10 — O dono pediu a integração da onda 4: status `done`,
   integrada na `main`. As decisões pendentes e checagens manuais acima
   continuam abertas para o dono conferir no celular.
+- 2026-12-10 — O dono aceitou o ADR-T08-1 (revisão no tabuleiro antes do
+  resultado) e a tabela de níveis do AC-1. Decisões pendentes da T08
+  resolvidas.
