@@ -58,6 +58,14 @@ class MainActivityTest {
     }
 
     @Test
+    fun `main activity lists sums under logic`() {
+        // The home list is longer than the default Robolectric screen; Lógica is asserted above.
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Somas de linha e coluna"))
+
+        compose.onNodeWithText("Somas de linha e coluna").assertIsDisplayed()
+    }
+
+    @Test
     fun `main activity lists digit span under memory`() {
         compose.onNodeWithText("Memória").assertIsDisplayed()
         compose.onNodeWithText("Span de dígitos").assertIsDisplayed()

@@ -14,6 +14,7 @@ import dev.game.app.ui.games.hiddencode.hiddenCodePlayable
 import dev.game.app.ui.games.lightsout.lightsOutPlayable
 import dev.game.app.ui.games.nim.nimPlayable
 import dev.game.app.ui.games.sliding.slidingPlayable
+import dev.game.app.ui.games.sums.sumsPlayable
 import dev.game.app.ui.match.PlayableGame
 import dev.game.core.Rng
 import java.io.File
@@ -28,6 +29,7 @@ val installedGames: List<PlayableGame<*, *, *>> =
         nimPlayable,
         lightsOutPlayable,
         slidingPlayable,
+        sumsPlayable,
     )
 
 /** Single activity: hosts the Compose UI. */

@@ -64,4 +64,11 @@
     <string name="sliding_moves">Movimentos: %1$d</string>
     <string name="sliding_give_up">Desistir</string>
     <string name="sliding_empty">Vazia</string>
+    <string name="sums_counter">Toques: %1$d</string>
+    <string name="sums_give_up">Desistir</string>
+    <string name="sums_on">Ligada</string>
+    <string name="sums_off">Desligada</string>
+    <string name="sums_target">Soma %1$d, alvo %2$d</string>
+    <string name="sums_target_met">Soma %1$d, alvo %2$d, certo</string>
+    <string name="sums_reveal">Uma solução (· = desligada):\n%1$s</string>
 </resources>
