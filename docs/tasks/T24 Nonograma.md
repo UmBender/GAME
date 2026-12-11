@@ -1,7 +1,7 @@
 ---
 id: T24
 title: Nonograma
-status: todo
+status: review
 wave: 4
 branch: task/T24-nonogram
 depends_on: ["[[T22 Opções de partida]]"]
@@ -46,6 +46,36 @@ anotação e conta como vazia. Uma pista que já bate fica esmaecida. Vence
 quando todas as linhas e colunas batem. "Desistir" é `Lost` e mostra o
 gabarito ([[ADR-T11-1 Giving up is a game action that loses]]).
 
+Contrato (pacote `dev.game.core.games.nonogram`):
+
+- `Nonogram.kt`: `enum class Mark { EMPTY, FILLED, CROSSED }`;
+  `sealed interface NonogramAction { Tap(cell), GiveUp }`;
+  `NonogramLevel(side, density)` (densidade em %);
+  `NonogramState(marks: Grid<Mark>, rowClues: List<List<Int>>,
+  colClues: List<List<Int>>, taps = 0, gaveUp = false)`;
+  `NonogramParams(level, seed, solution: Grid<Boolean>)`, cujo
+  `initialState` é a grade toda vazia com as pistas do gabarito.
+- `NonogramRules.kt`: `lineClue(line: List<Mark>): List<Int>` (linha sem
+  pintada → `[0]`), `rowClues(marks: Grid<Mark>)`, `colClues(marks)`,
+  `solves(marks, rowClues, colClues): Boolean` (o verificador).
+- `NonogramGame.kt`: `NonogramGame : Game<…>`, com
+  `NonogramGame.levelFor(level)`. `generate(level, seed, options)` usa
+  `options["side"]` (sem a chave, o lado do nível; valor fora de 5/10/15
+  é erro).
+- Tela `NonogramScreen.kt`: `nonogramPlayable` e
+  `NonogramScreen(state, onAction)`. O gabarito aparece no resultado
+  (`reveal`) como texto: `Solução (· = vazia):` e uma linha por linha da
+  grade, `#` pintada e `·` vazia, separadas por espaço.
+- Semântica da tela: casas descritas pelo `GridBoard`, com estado
+  `Vazia`, `Pintada` ou `Marcada`; cada pista é um nó descrito
+  `Pistas da linha N: 2 1` / `Pistas da coluna N: 2 1`, com estado
+  `Certa` ou `Pendente`; contador `Toques: n`.
+
+UNATTENDED CHOICE: as pistas não ocupam uma casa extra do `GridBoard`
+(como as somas da T13), porque uma linha pode ter vários números. Ficam
+numa faixa própria à esquerda (em linha) e acima (empilhadas), alinhadas
+às casas, e o `GridBoard` desenha só a grade.
+
 - **AC-1** — Gerador: lado da opção; quantidade de pintadas pela
   densidade do nível; nenhuma linha ou coluna vazia; as pistas são as do
   gabarito; mesma seed e opções → mesma grade. Nível fora de `1..5` é erro.
@@ -53,7 +83,9 @@ gabarito ([[ADR-T11-1 Giving up is a game action that loses]]).
   `NonogramGeneratorPropTest > answer matches its clues for any seed level and side`,
   `NonogramGeneratorPropTest > filled count follows the level density for any seed level and side`,
   `NonogramGeneratorPropTest > same seed yields same puzzle for any seed level and side`,
-  `NonogramGameTest > generate rejects a level outside the game`.
+  `NonogramGameTest > generate rejects a level outside the game`,
+  `NonogramGameTest > side is a visible option following the level`,
+  `NonogramGameTest > generate rejects a side outside the option`.
 - **AC-2** — Pistas: tabela de linhas → pistas (`..##.#` → `2 1`;
   `......` → `0`; `######` → `6`; X conta como vazia).
   *Testes:* `NonogramCluesTest > clues of a line count its runs`.
@@ -74,7 +106,10 @@ gabarito ([[ADR-T11-1 Giving up is a game action that loses]]).
   à esquerda, pista que bate esmaecida, botão "Desistir". No 15 × 15 a
   grade cabe na largura sem rolar.
   *Testes:* `NonogramScreenTest > tapping cells updates the clue state`,
-  `NonogramScreenTest > solving the grid wins`.
+  `NonogramScreenTest > solving the grid wins`,
+  `NonogramScreenTest > giving up loses the match`,
+  `NonogramScreenTest > fifteen by fifteen grid fits the width`,
+  `NonogramScreenTest > reveal shows the answer row by row`.
 - **AC-7** — Ícone `ic_game_nonogram.xml`
   ([[ADR-T21-1 Every game has its own icon]]): quase preto `#212121`,
   grade 5 × 5 com algumas casas pintadas e pequenos números na borda de
@@ -100,13 +135,23 @@ gabarito ([[ADR-T11-1 Giving up is a game action that loses]]).
 
 ## Subtasks (one commit each)
 
-- [ ] spec — `docs(T24): specify nonogram acceptance criteria`
-- [ ] tests — `test(T24): add failing tests for nonogram`
-- [ ] models — `feat(T24): add nonogram types`
-- [ ] behaviour — `feat(T24): implement nonogram`
-- [ ] quality — `chore(T24): pass check`
-- [ ] docs — `docs(T24): record nonogram log`
+- [x] spec — `docs(T24): specify nonogram acceptance criteria`
+- [x] tests — `test(T24): add failing tests for nonogram`
+- [x] models — `feat(T24): add nonogram types`
+- [x] behaviour — `feat(T24): implement nonogram`
+- [x] quality — `chore(T24): pass check`
+- [x] docs — `docs(T24): record nonogram log`
 
 ## Log
 
 - 2026-12-10 — Aceita pelo dono em [[Segunda leva de jogos]] (N2).
+- 2026-12-10 — Implementada: gerador, regras, jogo e tela. `./gradlew check
+  koverVerify` verde; cobertura `core` 100 % e `app` 97,6 % (limiares 100 e
+  97, sem mudança). Sem ADR novo e sem desvio do spec. A faixa das pistas
+  de linha ocupa 28 % da largura, e o número encolhe com a casa (no máximo
+  14 dp, sem seguir o tamanho de fonte do sistema).
+- 2026-12-10 — PENDENTE: testes instrumentados (tarefa Gradle
+  `connectedDebugAndroidTest`), com o aparelho plugado.
+- 2026-12-10 — *Manual checks*, no app instalado no celular: no 15 × 15, ver
+  se as pistas se leem e se dá para tocar a casa certa; ver o contraste da
+  pista esmaecida e das casas pintadas e marcadas.
