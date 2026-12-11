@@ -9,6 +9,7 @@ import dev.game.app.storage.ProgressStore
 import dev.game.app.ui.GameApp
 import dev.game.app.ui.games.binary.binaryBlitzPlayable
 import dev.game.app.ui.games.cages.cagesPlayable
+import dev.game.app.ui.games.bridges.bridgesPlayable
 import dev.game.app.ui.games.chimp.chimpPlayable
 import dev.game.app.ui.games.digitspan.digitSpanPlayable
 import dev.game.app.ui.games.hiddencode.hiddenCodePlayable
@@ -45,6 +46,7 @@ val installedGames: List<PlayableGame<*, *, *>> =
         latinBlocksPlayable,
         cagesPlayable,
         triosPlayable,
+        bridgesPlayable,
     )
 
 /**

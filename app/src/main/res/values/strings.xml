@@ -132,4 +132,12 @@
     <string name="trios_found">Trincas: %1$d / %2$d</string>
     <string name="trios_time">Tempo: %1$d:%2$02d</string>
     <string name="trios_give_up">Desistir</string>
+    <string name="bridges_counter">Toques: %1$d</string>
+    <string name="bridges_give_up">Desistir</string>
+    <string name="bridges_island">Ilha %1$d, pontes: %2$d</string>
+    <string name="bridges_island_met">Ilha %1$d, completa</string>
+    <string name="bridges_island_over">Ilha %1$d, pontes: %2$d, a mais</string>
+    <string name="bridges_single">Ponte simples</string>
+    <string name="bridges_double">Ponte dupla</string>
+    <string name="bridges_reveal">Uma solução (linha.coluna; - simples, = dupla):\n%1$s</string>
 </resources>
