@@ -9,12 +9,14 @@ import androidx.compose.runtime.setValue
 import dev.game.app.ui.home.HomeScreen
 import dev.game.app.ui.match.MatchScreen
 import dev.game.app.ui.match.PlayableGame
+import dev.game.app.ui.options.OptionsScreen
 import dev.game.app.ui.result.LevelChange
 import dev.game.app.ui.result.ResultScreen
 import dev.game.core.Clock
 import dev.game.core.game.GameRegistry
 import dev.game.core.game.MatchRecord
 import dev.game.core.game.MatchResult
+import dev.game.core.game.resolveOptions
 import dev.game.core.progress.InMemoryProgressStorage
 import dev.game.core.progress.ProgressStorage
 
@@ -26,6 +28,11 @@ private sealed interface Screen {
         val gameId: String,
         val level: Int,
         val seed: Long,
+    ) : Screen
+
+    data class Options(
+        val gameId: String,
+        val level: Int,
     ) : Screen
 
     data class Result(
@@ -83,6 +90,7 @@ fun GameApp(
         }
 
         is Screen.Match -> {
+            val info = playables.getValue(current.gameId).game.info
             key(current) {
                 MatchScreen(
                     playable = playables.getValue(current.gameId),
@@ -90,8 +98,23 @@ fun GameApp(
                     seed = current.seed,
                     clock = clock,
                     onFinished = ::finish,
+                    options = resolveOptions(info, current.level, book.chosenOf(current.gameId)),
+                    onOptions = { screen = Screen.Options(current.gameId, current.level) },
                 )
             }
+        }
+
+        is Screen.Options -> {
+            OptionsScreen(
+                info = playables.getValue(current.gameId).game.info,
+                level = current.level,
+                chosen = book.chosenOf(current.gameId),
+                onChoose = { chosen ->
+                    book = book.choose(current.gameId, chosen)
+                    storage.save(book)
+                },
+                onBack = { start(current.gameId) },
+            )
         }
 
         is Screen.Result -> {
@@ -102,6 +125,7 @@ fun GameApp(
                 levelChange = current.levelChange,
                 reveal = playable.revealOf(current.record),
                 gameIcon = playable.icon,
+                options = playable.game.info.options,
                 onAgain = { start(current.record.gameId) },
                 onBack = { screen = Screen.Home },
             )

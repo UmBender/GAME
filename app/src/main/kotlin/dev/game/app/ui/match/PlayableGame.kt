@@ -22,7 +22,7 @@ class PlayableGame<P : GameParams<S>, S, A>(
     /** What [reveal] says about the match of [record], rebuilt from its level and seed. */
     @Composable
     fun revealOf(record: MatchRecord): String? {
-        val params = remember(record) { game.generate(record.level, record.seed) }
+        val params = remember(record) { game.generate(record.level, record.seed, record.options) }
         return reveal(params)
     }
 }

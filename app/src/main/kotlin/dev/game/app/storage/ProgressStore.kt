@@ -16,6 +16,8 @@ import java.io.IOException
  */
 class ProgressStore(
     private val file: File,
+    /** The options a game gave at a level before T22, to migrate version 1 records (ADR-T22-1). */
+    private val optionsFromLevel: (gameId: String, level: Int) -> Map<String, Int> = { _, _ -> emptyMap() },
 ) : ProgressStorage {
     private val atomic = AtomicFile(file)
     private val badFile = File(file.path + BAD_SUFFIX)
@@ -37,7 +39,7 @@ class ProgressStore(
     }
 
     override fun save(book: ProgressBook) {
-        val bytes = json.encodeToString(StoredFileV1.serializer(), book.toStored()).encodeToByteArray()
+        val bytes = json.encodeToString(StoredFileV2.serializer(), book.toStored()).encodeToByteArray()
         val stream = atomic.startWrite()
         try {
             stream.write(bytes)
@@ -50,8 +52,11 @@ class ProgressStore(
 
     private fun decode(text: String): ProgressBook {
         val version = lenient.decodeFromString(StoredVersion.serializer(), text).version
-        require(version == VERSION) { "unknown progress format version: $version" }
-        return json.decodeFromString(StoredFileV1.serializer(), text).toBook()
+        return when (version) {
+            VERSION -> json.decodeFromString(StoredFileV2.serializer(), text).toBook()
+            VERSION_1 -> json.decodeFromString(StoredFileV1.serializer(), text).toBook(optionsFromLevel)
+            else -> throw IllegalArgumentException("unknown progress format version: $version")
+        }
     }
 
     private companion object {
@@ -61,23 +66,45 @@ class ProgressStore(
     }
 }
 
-private const val VERSION = 1
+private const val VERSION = 2
+private const val VERSION_1 = 1
 
 private fun ProgressBook.toStored() =
-    StoredFileV1(
+    StoredFileV2(
         version = VERSION,
         progress = progress.mapValues { (_, p) -> StoredProgress(p.level, p.best, p.lossStreak) },
         history =
             history.map {
-                StoredRecord(it.gameId, it.level, it.seed, it.durationMillis, it.result.name, it.metrics)
+                StoredRecordV2(it.gameId, it.level, it.seed, it.durationMillis, it.result.name, it.metrics, it.options)
             },
+        chosen = chosen,
     )
 
-private fun StoredFileV1.toBook() =
+private fun StoredFileV2.toBook() =
+    ProgressBook(
+        progress = progress.mapValues { (_, p) -> GameProgress(p.level, p.best, p.lossStreak) },
+        history =
+            history.map {
+                MatchRecord(
+                    it.gameId,
+                    it.level,
+                    it.seed,
+                    it.durationMillis,
+                    MatchResult.valueOf(it.result),
+                    it.metrics,
+                    it.options,
+                )
+            },
+        chosen = chosen,
+    )
+
+/** Migrates version 1: each record gets the options its game gave at its level. */
+private fun StoredFileV1.toBook(optionsFromLevel: (gameId: String, level: Int) -> Map<String, Int>) =
     ProgressBook(
         progress = progress.mapValues { (_, p) -> GameProgress(p.level, p.best, p.lossStreak) },
         history =
             history.map {
                 MatchRecord(it.gameId, it.level, it.seed, it.durationMillis, MatchResult.valueOf(it.result), it.metrics)
+                    .copy(options = optionsFromLevel(it.gameId, it.level))
             },
     )

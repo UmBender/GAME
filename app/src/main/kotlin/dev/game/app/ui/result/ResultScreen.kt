@@ -20,6 +20,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import dev.game.app.R
 import dev.game.app.ui.icon.GameIcon
+import dev.game.core.game.GameOption
 import dev.game.core.game.MatchRecord
 import dev.game.core.game.MatchResult
 
@@ -38,6 +39,7 @@ fun ResultScreen(
     levelChange: LevelChange? = null,
     reveal: String? = null,
     @DrawableRes gameIcon: Int? = null,
+    options: List<GameOption> = emptyList(),
     onAgain: () -> Unit,
     onBack: () -> Unit,
 ) {
@@ -74,6 +76,17 @@ fun ResultScreen(
                 text = stringResource(R.string.result_seed, record.seed),
                 style = MaterialTheme.typography.bodySmall,
             )
+            options.filter { it.id in record.options }.forEach { option ->
+                Text(
+                    text =
+                        stringResource(
+                            R.string.option_value,
+                            option.label,
+                            option.textOf(record.options.getValue(option.id)),
+                        ),
+                    style = MaterialTheme.typography.bodySmall,
+                )
+            }
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Button(onClick = onAgain) { Text(stringResource(R.string.result_again)) }
                 OutlinedButton(onClick = onBack) { Text(stringResource(R.string.result_back)) }

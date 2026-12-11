@@ -52,14 +52,14 @@ fun BinaryScreen(
     val startedAt = remember(state.level, state.seed) { clock.nowMillis() }
     val elapsed = { clock.nowMillis() - startedAt }
     val act by rememberUpdatedState(onAction)
-    var secondsLeft by remember(startedAt) { mutableLongStateOf(secondsLeftAt(elapsed())) }
+    var secondsLeft by remember(startedAt) { mutableLongStateOf(secondsLeftAt(elapsed(), state.roundMillis)) }
 
     // Follows the clock frame by frame while the round runs, then ends it.
     LaunchedEffect(startedAt) {
         var now = elapsed()
-        while (now < BinaryBlitzGame.ROUND_MILLIS) {
+        while (now < state.roundMillis) {
             now = withFrameNanos { elapsed() }
-            secondsLeft = secondsLeftAt(now)
+            secondsLeft = secondsLeftAt(now, state.roundMillis)
         }
         act(BinaryAction.Tick(now))
     }
@@ -70,7 +70,7 @@ fun BinaryScreen(
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             Text(text = stringResource(R.string.binary_time, formatSeconds(secondsLeft)))
-            Text(text = stringResource(R.string.binary_score, state.correct, BinaryBlitzGame.TARGET))
+            Text(text = stringResource(R.string.binary_score, state.correct, state.target))
         }
         Text(text = promptText(state.question), style = MaterialTheme.typography.bodyMedium)
         Text(

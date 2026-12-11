@@ -1,11 +1,11 @@
 ---
 id: T22
 title: Opções de partida
-status: todo
+status: review
 wave: 4
 branch: task/T22-match-options
 depends_on: ["[[T08 Padrão visual]]", "[[T09 Dual N-Back]]", "[[T13 Somas de linha e coluna]]"]
-adrs: []
+adrs: ["[[ADR-T22-1 Match options beside the level]]"]
 feature:
 tutorial:
 tags: [task, feature]
@@ -128,6 +128,17 @@ níveis da task do jogo. Exemplo: Deslizante, nível 3 → `side` 4.
   (ex.: "Lado: 5", "Campo: 9 × 9, 10 minas").
   *Testes:* `ResultScreenTest > result shows the match options next to the seed`.
 
+### Assinaturas
+
+- `core.game.GameOption(id, label, values, valueTexts = emptyMap(), exposed = false, fromLevel)`, com `textOf(value)`.
+- `GameInfo.options: List<GameOption> = emptyList()`.
+- `core.game.resolveOptions(info: GameInfo, level: Int, chosen: Map<String, Int>): Map<String, Int>`.
+- `Game.generate(level, seed, options: Map<String, Int>)`; `generate(level, seed)` vira atalho com `resolveOptions(info, level, emptyMap())`.
+- `MatchRecord.options: Map<String, Int> = emptyMap()`.
+- `ProgressBook.chosen: Map<String, Map<String, Int>>`, `chosenOf(gameId)`, `choose(gameId, options)`, `historyOf(gameId, options)`.
+- `ProgressStore(file, optionsFromLevel: (gameId, level) -> Map<String, Int>)`; formato versão 2 (`StoredFileV2`), versão 1 migrada ao carregar.
+- `app.ui.options.OptionsScreen`: lista as opções visíveis; o `MatchScreen` mostra o botão "Opções" (tag `options-button`) quando há alguma.
+
 ## Out of scope
 
 - Uma tela de histórico. A T22 só deixa o histórico pronto para ser
@@ -144,17 +155,22 @@ níveis da task do jogo. Exemplo: Deslizante, nível 3 → `side` 4.
 - `core/src/main/kotlin/dev/game/core/progress/ProgressBook.kt`
 - Os `*Game.kt` dos dez jogos (declaração das opções e leitura delas)
 - `app/src/main/kotlin/dev/game/app/storage/`
+- `app/src/main/kotlin/dev/game/app/MainActivity.kt` e `GameApp` (ligar o
+  `ProgressStore` às opções dos jogos e a navegação para a tela de opções)
+- `app/src/main/res/values/strings.xml` (textos novos)
 - `app/src/main/kotlin/dev/game/app/ui/match/`,
   `app/src/main/kotlin/dev/game/app/ui/result/` e uma tela nova de opções
+  (`app/src/main/kotlin/dev/game/app/ui/options/`)
+- Os testes nomeados nos ACs (e os que constroem `GameInfo`/`ProgressStore`)
 
 ## Subtasks (one commit each)
 
-- [ ] spec — `docs(T22): specify match options`
-- [ ] tests — `test(T22): add failing tests for match options`
-- [ ] models — `feat(T22): add match option models`
-- [ ] behaviour — `feat(T22): resolve and store match options`
-- [ ] quality — `chore(T22): pass check`
-- [ ] docs — `docs(T22): record match options log`
+- [x] spec — `docs(T22): specify match options`
+- [x] tests — `test(T22): add failing tests for match options`
+- [x] models — `feat(T22): add match option models`
+- [x] behaviour — `feat(T22): resolve and store match options`
+- [x] quality — `chore(T22): pass check`
+- [x] docs — `docs(T22): record match options log`
 
 ## Learning path
 
@@ -165,3 +181,7 @@ Depois da T03 (progressão) e dos dez jogos da primeira leva.
 - 2026-12-10 — Criada a partir da decisão 5 de [[Segunda leva de jogos]].
   Depende de T08, T09 e T13 para migrar os dez jogos de uma vez. Os jogos
   T23–T34 dependem dela.
+- 2026-12-10 — TEST REPAIR: `OptionsScreenTest > options button appears only with an exposed option` chamava `setContent` duas vezes (o Compose não deixa); a segunda configuração virou mudança de estado. Mesmo AC-8, mesmas asserções.
+- 2026-12-10 — DECISÃO PENDENTE DO DONO: a tela do Blitz binário (`ui/games/binary/BinaryScreen.kt`, `BinaryTexts.kt`, fora dos *Files owned*) passou a ler `state.roundMillis`/`state.target`; sem isso a opção `minutes` acabaria a rodada em 60 s. O botão "Opções" fica no topo da partida; abrir as opções descarta a partida em curso sem registro, e "Voltar" começa uma partida nova com a escolha. As opções ocultas (Deslizante, Somas, Padrão, N-Back, Nim) só são declaradas: o gerador ainda lê a tabela de níveis, então torná-las visíveis exige ler a opção no gerador.
+- 2026-12-10 — Passo 6: `koverVerify` do `:app` estava em 95,67 % (< 97 %). Cobertura nova: `GameAppTest > options chosen during a match are saved and start a new match` (Partida → Opções → nova partida, escolha salva) e `MainActivityTest > legacy options …` (a migração da versão 1 saiu de um lambda do `MainActivity` para `legacyOptionsOf`, sem mudar o comportamento). `@Suppress("LongParameterList")` no `MatchScreen`, com o motivo no KDoc; constantes no lugar dos números mágicos das opções do Blitz binário e do N-Back (detekt). `./gradlew check koverVerify` e `./gradlew :core:test -Pfuzz` verdes.
+- 2026-12-10 — Passo 7: status `review`. Commits: `5e5f1a3` spec, `db659b6` testes, `eeb9b8a` modelos, `58027e0` reparo de teste, `d6487a2` comportamento, `6cf51bf` qualidade. A task não mudou testes instrumentados. Verificação manual pendente no aparelho: abrir "Opções" numa partida do Apaga-luzes e do Blitz binário, escolher outro valor, voltar e conferir que a partida nova usa a escolha e que ela continua depois de reabrir o app; conferir que um `progress.json` antigo (versão 1) carrega com as opções do nível.

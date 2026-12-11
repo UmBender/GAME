@@ -24,17 +24,21 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import dev.game.app.R
 import dev.game.app.ui.icon.GameIcon
+import dev.game.app.ui.options.OptionsButton
 import dev.game.core.Clock
 import dev.game.core.game.GameParams
 import dev.game.core.game.MatchRecord
 import dev.game.core.game.MatchSession
+import dev.game.core.game.resolveOptions
 
 /**
  * A match of [playable] at [level] from [seed], timed by [clock], which the
  * game content reads as [LocalMatchClock] (ADR-T15-1). Back asks before
  * abandoning; [onFinished] gets the record once it is won, lost or
- * abandoned.
+ * abandoned. The match [options] and [onOptions] are two more inputs of
+ * the same screen (T22), hence the long parameter list.
  */
+@Suppress("LongParameterList")
 @Composable
 fun <P : GameParams<S>, S, A> MatchScreen(
     playable: PlayableGame<P, S, A>,
@@ -42,10 +46,12 @@ fun <P : GameParams<S>, S, A> MatchScreen(
     seed: Long,
     clock: Clock,
     onFinished: (MatchRecord) -> Unit,
+    options: Map<String, Int> = resolveOptions(playable.game.info, level, emptyMap()),
+    onOptions: () -> Unit = {},
 ) {
     val session =
-        remember(playable, level, seed) {
-            MatchSession(playable.game, playable.game.generate(level, seed), clock)
+        remember(playable, level, seed, options) {
+            MatchSession(playable.game, playable.game.generate(level, seed, options), clock)
         }
     var state by remember(session) { mutableStateOf(session.state) }
     var askingToAbandon by remember(session) { mutableStateOf(false) }
@@ -60,13 +66,14 @@ fun <P : GameParams<S>, S, A> MatchScreen(
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                 GameIcon(playable.icon)
                 Text(text = playable.game.info.name, style = MaterialTheme.typography.headlineSmall)
+                OptionsButton(options = playable.game.info.options, onClick = onOptions)
             }
             Text(text = stringResource(R.string.level, level), style = MaterialTheme.typography.titleMedium)
             CompositionLocalProvider(LocalMatchClock provides clock) {
                 playable.content(state) { action ->
                     if (!session.isOver) {
                         state = session.play(action)
-                        if (session.isOver) onFinished(session.record())
+                        if (session.isOver) onFinished(session.record().copy(options = options))
                     }
                 }
             }
@@ -78,7 +85,7 @@ fun <P : GameParams<S>, S, A> MatchScreen(
             onConfirm = {
                 askingToAbandon = false
                 session.abandon()
-                onFinished(session.record())
+                onFinished(session.record().copy(options = options))
             },
             onDismiss = { askingToAbandon = false },
         )

@@ -7,8 +7,10 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import dev.game.app.ui.icon.hasGameIcon
+import dev.game.app.ui.match.PlayableGame
 import dev.game.core.FakeClock
 import dev.game.core.game.FakeGame
+import dev.game.core.game.GameOption
 import dev.game.core.game.MatchRecord
 import dev.game.core.game.MatchResult
 import dev.game.core.progress.GameProgress
@@ -29,10 +31,10 @@ class GameAppTest {
 
     private val storage = InMemoryProgressStorage()
 
-    private fun launch() {
+    private fun launch(playable: PlayableGame<*, *, *> = fakePlayable()) {
         compose.setContent {
             GameApp(
-                games = listOf(fakePlayable()),
+                games = listOf(playable),
                 clock = FakeClock(),
                 nextSeed = { seeds.removeFirst() },
                 storage = storage,
@@ -40,6 +42,21 @@ class GameAppTest {
             )
         }
         compose.onNodeWithText("Jogo de teste").performClick()
+    }
+
+    @Test
+    fun `options chosen during a match are saved and start a new match`() {
+        val side = GameOption("side", "Lado", listOf(3, 4, 5), exposed = true, fromLevel = { 3 })
+        launch(fakePlayable(FakeGame().info.copy(options = listOf(side))))
+
+        compose.onNodeWithText("Opções").performClick()
+        compose.onNodeWithText("5").performClick()
+        compose.onNodeWithText("Voltar").performClick()
+
+        assertEquals(mapOf("side" to 5), storage.load().chosenOf("fake"))
+        val target = FakeGame().generate(level = 1, seed = 22L).target
+        compose.onNodeWithText("Total 0 de $target").assertIsDisplayed()
+        assertEquals(emptyList<MatchRecord>(), records)
     }
 
     @Test

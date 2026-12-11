@@ -4,12 +4,28 @@ import dev.game.core.Rng
 import dev.game.core.game.Category
 import dev.game.core.game.Game
 import dev.game.core.game.GameInfo
+import dev.game.core.game.GameOption
 import dev.game.core.game.Outcome
 import dev.game.core.progress.LevelRule
 
 /** Dual N-Back: tap when the position or the digit repeats the one N steps back (T09). */
 class NBackGame : Game<NBackParams, NBackState, NBackAction> {
-    override val info: GameInfo = GameInfo("dual-n-back", "Dual N-Back", Category.MEMORY, maxLevel = MAX_LEVEL)
+    override val info: GameInfo =
+        GameInfo(
+            "dual-n-back",
+            "Dual N-Back",
+            Category.MEMORY,
+            maxLevel = MAX_LEVEL,
+            options =
+                listOf(
+                    GameOption(
+                        id = "steps",
+                        label = "Passos",
+                        values = (ELIGIBLE_STEPS..MAX_STEPS step STEPS_STEP).toList(),
+                        fromLevel = { ELIGIBLE_STEPS },
+                    ),
+                ),
+        )
 
     override val levelRule: LevelRule = NBackLadder
 
@@ -103,6 +119,10 @@ class NBackGame : Game<NBackParams, NBackState, NBackAction> {
 
         /** Steps that have something N steps back to repeat. */
         private const val ELIGIBLE_STEPS = 20
+
+        /** The longest match the steps option declares, in [STEPS_STEP] increments. */
+        private const val MAX_STEPS = 40
+        private const val STEPS_STEP = 10
         private const val MIN_TARGETS = 5
         private const val MAX_TARGETS = 7
         private const val LAST_POSITION = 8

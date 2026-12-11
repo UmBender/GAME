@@ -11,6 +11,7 @@ data class MatchRecord(
     val durationMillis: Long,
     val result: MatchResult,
     val metrics: Map<String, Int>,
+    val options: Map<String, Int> = emptyMap(),
 ) {
     init {
         require(level >= 1) { "level must be at least 1: $level" }

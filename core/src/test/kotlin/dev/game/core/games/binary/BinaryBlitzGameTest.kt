@@ -187,4 +187,13 @@ class BinaryBlitzGameTest {
         game.metrics(end) shouldBe
             mapOf("Acertos" to 0, "Média (ms)" to 0, "Mais lenta (ms)" to 0, "Mais lenta (nº)" to 0)
     }
+
+    @Test
+    fun `minutes option scales the round and the target`() {
+        val params = BinaryBlitzGame().generate(level = 1, seed = 5L, options = mapOf("minutes" to 3))
+
+        params.roundMillis shouldBe 180_000L
+        params.target shouldBe 30
+        params.initialState.remainingMillis shouldBe 180_000L
+    }
 }

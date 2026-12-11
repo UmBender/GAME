@@ -7,6 +7,7 @@ import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import dev.game.app.R
 import dev.game.app.ui.icon.hasGameIcon
+import dev.game.core.game.GameOption
 import dev.game.core.game.MatchRecord
 import dev.game.core.game.MatchResult
 import org.junit.Assert.assertEquals
@@ -135,5 +136,23 @@ class ResultScreenTest {
         }
 
         compose.onNode(hasGameIcon(R.drawable.ic_game_nim)).assertIsDisplayed()
+    }
+
+    @Test
+    fun `result shows the match options next to the seed`() {
+        val options =
+            listOf(
+                GameOption("side", "Lado", listOf(3, 4, 5), exposed = true, fromLevel = { 3 }),
+                GameOption("field", "Campo", listOf(1, 2), mapOf(1 to "9 × 9, 10 minas"), fromLevel = { 1 }),
+            )
+        val record = won.copy(options = mapOf("side" to 5, "field" to 1))
+
+        compose.setContent {
+            ResultScreen(record = record, gameName = "Jogo de teste", options = options, onAgain = {}, onBack = {})
+        }
+
+        compose.onNodeWithText("Seed: 12345").assertIsDisplayed()
+        compose.onNodeWithText("Lado: 5").assertIsDisplayed()
+        compose.onNodeWithText("Campo: 9 × 9, 10 minas").assertIsDisplayed()
     }
 }

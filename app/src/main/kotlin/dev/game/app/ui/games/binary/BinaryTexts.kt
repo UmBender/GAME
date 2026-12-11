@@ -12,8 +12,11 @@ import dev.game.core.games.binary.BitOp
 internal fun keysFor(base: Base): List<Char> = ALL_DIGITS.take(base.radix).toList()
 
 /** Whole seconds left at [elapsedMillis], rounded up so the round starts at 1:00. */
-internal fun secondsLeftAt(elapsedMillis: Long): Long {
-    val left = (BinaryBlitzGame.ROUND_MILLIS - elapsedMillis).coerceAtLeast(0L)
+internal fun secondsLeftAt(
+    elapsedMillis: Long,
+    roundMillis: Long = BinaryBlitzGame.ROUND_MILLIS,
+): Long {
+    val left = (roundMillis - elapsedMillis).coerceAtLeast(0L)
     return (left + MILLIS_PER_SECOND - 1) / MILLIS_PER_SECOND
 }
 

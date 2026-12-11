@@ -18,11 +18,20 @@ data class GameInfo(
     val name: String,
     val category: Category,
     val maxLevel: Int,
+    val options: List<GameOption> = emptyList(),
 ) {
     init {
         require(id.isNotBlank()) { "game id must not be blank" }
         require(name.isNotBlank()) { "game name must not be blank: $id" }
         require(maxLevel >= 1) { "max level must be at least 1: $id has $maxLevel" }
+        require(options.map { it.id }.toSet().size == options.size) { "option ids must not repeat: $id" }
+        for (option in options) {
+            for (level in 1..maxLevel) {
+                require(
+                    option.fromLevel(level) in option.values,
+                ) { "option ${option.id} of $id has no allowed value at level $level" }
+            }
+        }
     }
 }
 
@@ -45,6 +54,13 @@ interface Game<P : GameParams<S>, S, A> {
         level: Int,
         seed: Long,
     ): P
+
+    /** Builds a match for [level] and resolved [options] (ADR-T22-1); hidden options reproduce [generate]. */
+    fun generate(
+        level: Int,
+        seed: Long,
+        options: Map<String, Int>,
+    ): P = generate(level, seed)
 
     /** The state after [action]; pure, so the same state and action give the same result. */
     fun apply(

@@ -4,7 +4,9 @@ import dev.game.core.Rng
 import dev.game.core.game.Category
 import dev.game.core.game.Game
 import dev.game.core.game.GameInfo
+import dev.game.core.game.GameOption
 import dev.game.core.game.Outcome
+import dev.game.core.game.resolveOptions
 import dev.game.core.grid.Cell
 
 /**
@@ -13,18 +15,43 @@ import dev.game.core.grid.Cell
  * it always has a solution (T11).
  */
 class LightsOutGame : Game<LightsOutParams, LightsOutState, LightsOutAction> {
-    override val info: GameInfo = GameInfo("lights-out", "Apaga-luzes", Category.LOGIC, maxLevel = LEVELS.size)
+    override val info: GameInfo =
+        GameInfo(
+            "lights-out",
+            "Apaga-luzes",
+            Category.LOGIC,
+            maxLevel = LEVELS.size,
+            options =
+                listOf(
+                    GameOption(
+                        id = SIDE,
+                        label = "Lado",
+                        values = (3..7).toList(),
+                        exposed = true,
+                        fromLevel = { levelFor(it).side },
+                    ),
+                ),
+        )
 
     /** Taps distinct cells drawn from [seed] on a dark board, drawing again while the result is dark. */
     override fun generate(
         level: Int,
         seed: Long,
+    ): LightsOutParams = generate(level, seed, resolveOptions(info, level, emptyMap()))
+
+    /** As [generate], on a board of the `side` option, scrambled by `min(K, side² − 1)` taps (T22). */
+    override fun generate(
+        level: Int,
+        seed: Long,
+        options: Map<String, Int>,
     ): LightsOutParams {
         val rules = levelFor(level)
+        val side = options[SIDE] ?: rules.side
+        val taps = minOf(rules.scramble, side * side - 1)
         val rng = Rng(seed)
         var params: LightsOutParams
         do {
-            params = LightsOutParams(level, seed, rules.side, distinctCells(rng, rules.side, rules.scramble))
+            params = LightsOutParams(level, seed, side, distinctCells(rng, side, taps))
         } while (LightsOutRules.allOff(params.initialState.board))
         return params
     }
@@ -70,6 +97,9 @@ class LightsOutGame : Game<LightsOutParams, LightsOutState, LightsOutAction> {
                 LightsOutLevel(side = 6, scramble = 9),
                 LightsOutLevel(side = 7, scramble = 11),
             )
+
+        /** The id of the side option (ADR-T22-1). */
+        const val SIDE = "side"
 
         /** The board of [level], in `1..5`. */
         fun levelFor(level: Int): LightsOutLevel {

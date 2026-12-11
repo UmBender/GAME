@@ -57,6 +57,10 @@ class ProgressStoreTest {
                 history = listOf(MatchRecord("fake", 2, -7L, 1_500L, MatchResult.Won, mapOf("Jogadas" to 3))),
             )
         val text =
+            """{"version":2,"progress":{"fake":{"level":2,"best":3,"lossStreak":1}},""" +
+                """"history":[{"gameId":"fake","level":2,"seed":-7,"durationMillis":1500,""" +
+                """"result":"Won","metrics":{"Jogadas":3},"options":{}}],"chosen":{}}"""
+        val previous =
             """{"version":1,"progress":{"fake":{"level":2,"best":3,"lossStreak":1}},""" +
                 """"history":[{"gameId":"fake","level":2,"seed":-7,"durationMillis":1500,""" +
                 """"result":"Won","metrics":{"Jogadas":3}}]}"""
@@ -65,6 +69,8 @@ class ProgressStoreTest {
 
         assertEquals(text, file.readText())
         file.writeText(text)
+        assertEquals(small, ProgressStore(file).load())
+        file.writeText(previous)
         assertEquals(small, ProgressStore(file).load())
     }
 
@@ -79,7 +85,7 @@ class ProgressStoreTest {
 
     @Test
     fun `unknown version falls back to defaults`() {
-        for (text in listOf("""{"version":2,"progress":{},"history":[]}""", """{"progress":{},"history":[]}""")) {
+        for (text in listOf("""{"version":3,"progress":{},"history":[]}""", """{"progress":{},"history":[]}""")) {
             file.writeText(text)
 
             assertEquals(text, ProgressBook(), ProgressStore(file).load())
@@ -123,5 +129,57 @@ class ProgressStoreTest {
 
         assertEquals(book, ProgressStore(file).load())
         assertEquals("garbage", badFile.readText())
+    }
+
+    @Test
+    fun `record keeps its options across save and load`() {
+        val withOptions =
+            ProgressBook(
+                history =
+                    listOf(
+                        MatchRecord(
+                            "fake",
+                            2,
+                            4L,
+                            10L,
+                            MatchResult.Won,
+                            emptyMap(),
+                            mapOf(
+                                "side" to 5,
+                                "minutes" to 2,
+                            ),
+                        ),
+                    ),
+            )
+
+        ProgressStore(file).save(withOptions)
+
+        assertEquals(withOptions, ProgressStore(file).load())
+    }
+
+    @Test
+    fun `previous version file loads with options derived from the level`() {
+        file.writeText(
+            """{"version":1,"progress":{},"history":[""" +
+                """{"gameId":"fake","level":2,"seed":1,"durationMillis":5,"result":"Won","metrics":{}},""" +
+                """{"gameId":"gone","level":3,"seed":2,"durationMillis":6,"result":"Lost","metrics":{}}]}""",
+        )
+        val store =
+            ProgressStore(file) { gameId, level -> if (gameId == "fake") mapOf("side" to level + 2) else emptyMap() }
+
+        val history = store.load().history
+
+        assertEquals(listOf(mapOf("side" to 4), emptyMap()), history.map { it.options })
+        assertEquals(listOf("fake", "gone"), history.map { it.gameId })
+    }
+
+    @Test
+    fun `chosen options survive save and load`() {
+        val chosen = book.choose("fake", mapOf("side" to 6)).choose("span", mapOf("minutes" to 3))
+
+        ProgressStore(file).save(chosen)
+
+        assertEquals(mapOf("side" to 6), ProgressStore(file).load().chosenOf("fake"))
+        assertEquals(chosen, ProgressStore(file).load())
     }
 }
