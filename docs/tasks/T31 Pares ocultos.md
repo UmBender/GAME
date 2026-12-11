@@ -163,3 +163,5 @@ na fechada.
 - 2026-12-10 — O dono pediu a integração da onda 4: status `done`,
   integrada na `main`. As decisões pendentes e checagens manuais acima
   continuam abertas para o dono conferir no celular.
+- 2026-12-10 — O dono aceitou as escolhas das decisões pendentes acima,
+  como implementadas. Decisões pendentes da T31 resolvidas.
