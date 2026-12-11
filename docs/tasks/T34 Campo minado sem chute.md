@@ -1,7 +1,7 @@
 ---
 id: T34
 title: Campo minado sem chute
-status: in-progress
+status: review
 wave: 4
 branch: task/T34-minesweeper
 depends_on: ["[[T22 Opções de partida]]"]
@@ -149,12 +149,12 @@ o campo. Vence quando todas as casas seguras estão abertas. "Desistir" é
 
 ## Subtasks (one commit each)
 
-- [ ] spec — `docs(T34): specify minesweeper acceptance criteria`
-- [ ] tests — `test(T34): add failing tests for minesweeper`
-- [ ] models — `feat(T34): add minesweeper types`
-- [ ] behaviour — `feat(T34): implement minesweeper`
-- [ ] quality — `chore(T34): pass check`
-- [ ] docs — `docs(T34): record minesweeper log`
+- [x] spec — `docs(T34): specify minesweeper acceptance criteria`
+- [x] tests — `test(T34): add failing tests for minesweeper`
+- [x] models — `feat(T34): add minesweeper types`
+- [x] behaviour — `feat(T34): implement minesweeper`
+- [x] quality — `chore(T34): pass check`
+- [x] docs — `docs(T34): record minesweeper log`
 
 ## Log
 
@@ -179,3 +179,26 @@ o campo. Vence quando todas as casas seguras estão abertas. "Desistir" é
   `contentDescription` "Linha r, coluna c: fechada|bandeira|vazia|N",
   contador "Minas: N", toque em número = acorde), medir tentativas médias
   no *Log*. Instrumentados: PENDENTE (nenhum novo).
+- 2026-12-10 — Comportamento (batch): core verde (21 testes; o
+  `MinesGeneratorPropTest` leva ~105 s com 1000 iterações).
+- 2026-12-10 — O commit de comportamento deixou o `MinesScreenTest`
+  travado: `verticalScroll` e `horizontalScroll` no mesmo nó faziam o
+  `performScrollTo` não convergir. Correção (não commitada, entra no
+  passo 6): rolagem vertical num `Column` externo e horizontal no
+  interno; os 2 testes da tela passam em 37 s.
+- 2026-12-10 — Qualidade (batch): a correção da rolagem entrou no passo
+  6. O detekt pediu as cores dos números em `colors.xml`
+  (`mines_number_1..8`), `cellLabel`/`cellBackground` fora do `MineCell`,
+  os tamanhos nomeados em `MinesSize` (`OPTIONS`, textos derivados) e um
+  só `continue` no `singleCellRule`. A cobertura do core exigia 100%:
+  novos testes `opening an open or flagged cell changes nothing` e
+  `generate without options uses the small board`. `./gradlew check` e
+  `./gradlew koverVerify` verdes; app em 97,44% de linhas (limiar 97,
+  inteiro, mantido).
+- 2026-12-10 — Tentativas do gerador (seeds 1–100, orçamento 2000):
+  9 × 9 média 1,24 (máx. 3); 16 × 16 média 2,01 (máx. 9); 16 × 30 média
+  21,07 (máx. 97). Nenhuma caiu na reserva.
+- Instrumentados: PENDENTE (nenhum teste novo em `androidTest`); o dono
+  roda `./gradlew connectedDebugAndroidTest` com o aparelho plugado.
+- Checagens manuais: no aparelho, ver a rolagem nos dois sentidos no
+  16 × 30, o toque longo para bandeira e as cores dos números.
