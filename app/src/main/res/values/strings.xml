@@ -120,4 +120,12 @@
     <string name="digit_pad_digit">Dígito %1$d</string>
     <string name="digit_pad_notes">Notas</string>
     <string name="digit_pad_erase">Apagar</string>
+    <string name="cages_counter">Jogadas: %1$d</string>
+    <string name="cages_give_up">Desistir</string>
+    <string name="cages_empty">Vazia</string>
+    <string name="cages_notes">Notas %1$s</string>
+    <string name="cages_value">Valor %1$d</string>
+    <string name="cages_repeated">%1$s, repetido</string>
+    <string name="cages_wrong">%1$s, gaiola errada</string>
+    <string name="cages_reveal">Gabarito:\n%1$s</string>
 </resources>
