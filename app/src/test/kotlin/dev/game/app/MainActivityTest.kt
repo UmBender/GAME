@@ -222,4 +222,12 @@ class MainActivityTest {
 
         compose.onNodeWithText("Labirinto invisível").assertIsDisplayed()
     }
+
+    @Test
+    fun `main activity lists blind jugs under memory`() {
+        compose.onNodeWithText("Memória").assertIsDisplayed()
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Jarras às cegas"))
+
+        compose.onNodeWithText("Jarras às cegas").assertIsDisplayed()
+    }
 }

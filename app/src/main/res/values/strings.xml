@@ -249,4 +249,23 @@
     <string name="blind_maze_wall_west">Oeste</string>
     <string name="blind_maze_wall_east">Leste</string>
     <string name="blind_maze_reveal">Caminho até a saída: %1$s</string>
+    <string name="blind_jugs_target">Alvo: %1$d L</string>
+    <string name="blind_jugs_moves">Jogadas: %1$d / %2$d</string>
+    <string name="blind_jugs_minimum">Mínimo: %1$d</string>
+    <string name="blind_jugs_instruction">Toque numa jarra para selecionar; toque em outra para despejar</string>
+    <string name="blind_jugs_jug_title">Jarra %1$d</string>
+    <string name="blind_jugs_jug_capacity">Capacidade: %1$d L</string>
+    <string name="blind_jugs_jug_volume_hidden">Volume: ?</string>
+    <string name="blind_jugs_jug_volume_shown">Volume: %1$d L</string>
+    <string name="blind_jugs_jug_selected">Selecionada</string>
+    <string name="blind_jugs_jug_unselected">Não selecionada</string>
+    <string name="blind_jugs_jug_description">Jarra %1$d, capacidade %2$d L</string>
+    <string name="blind_jugs_fill">Encher</string>
+    <string name="blind_jugs_empty">Esvaziar</string>
+    <string name="blind_jugs_declare">Declarar alvo</string>
+    <string name="blind_jugs_give_up">Desistir</string>
+    <string name="blind_jugs_reveal">Alvo %1$d L (mínimo %2$d): %3$s</string>
+    <string name="blind_jugs_step_fill">Encher J%1$d</string>
+    <string name="blind_jugs_step_empty">Esvaziar J%1$d</string>
+    <string name="blind_jugs_step_pour">J%1$d → J%2$d</string>
 </resources>

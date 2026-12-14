@@ -1,11 +1,11 @@
 ---
 id: T40
 title: Jarras às cegas
-status: ready
+status: review
 wave: 5
 branch: task/T40-blind-jugs
 depends_on: ["[[T22 Opções de partida]]"]
-adrs: []
+adrs: ["[[ADR-T02-1 Game contract and match flow]]", "[[ADR-T10-1 Games reveal text on the result screen]]", "[[ADR-T11-1 Giving up is a game action that loses]]", "[[ADR-T21-1 Every game has its own icon]]", "[[ADR-T22-1 Match options beside the level]]"]
 feature:
 tutorial:
 tags: [task, game, memory]
@@ -49,46 +49,84 @@ das capacidades individuais).
 **Sem sorte:** todas as operações são determinísticas e o gerador prova
 por BFS que o alvo é alcançável dentro do limite de jogadas.
 
-Partida: todas as jarras começam vazias (`0`). Ações do jogador:
-- `Fill(i)`: enche a jarra `i` até a capacidade;
-- `Empty(i)`: esvazia a jarra `i`;
-- `Pour(from, to)`: despeja da jarra `from` para `to` até `from` esvaziar
-  ou `to` encher;
-- `Declare(i)`: declara que a jarra `i` contém exatamente o alvo;
-- `GiveUp`: desiste (`Lost`).
+Partida: todas as jarras começam vazias (`0`). Ações do jogador
+(`BlindJugsAction`):
+- `Fill(index: Int)`: enche a jarra `index` até `capacities[index]` e
+  incrementa `moves` em 1 (mesmo se já cheia, para não vazar o estado pelo
+  contador de jogadas);
+- `Empty(index: Int)`: esvazia a jarra `index` para `0` e incrementa
+  `moves` em 1 (mesmo se já vazia);
+- `Pour(from: Int, to: Int)`: se `from == to`, é no-op (não altera volumes
+  nem `moves`); caso contrário, despeja da jarra `from` para `to` até
+  `from` esvaziar ou `to` encher e incrementa `moves` em 1;
+- `Declare(index: Int)`: declara que a jarra `index` contém exatamente
+  `target` (não incrementa `moves`);
+- `GiveUp`: desiste (`Outcome.Lost`, [[ADR-T11-1 Giving up is a game action that loses]]).
 
-Durante a partida, a tela mostra apenas a **capacidade** de cada jarra,
-nunca o volume atual. Ao chamar `Declare(i)`: se o volume real da jarra
-`i` for igual ao alvo, vence; caso contrário, perde e revela os volumes
-reais ([[ADR-T10-1 Games reveal text on the result screen]]). Estourar o
-limite de jogadas também perde.
+Índices fora de `capacities.indices` lançam `IllegalArgumentException`.
+Ações recebidas quando `outcome(state) != Outcome.Playing` são ignoradas.
 
-- **AC-1** — Gerador: capacidades válidas, alvo alcançável pelo BFS no
-  intervalo de passos mínimos do nível; mesma seed → mesmo problema.
-  Nível fora de `1..5` é erro.
+Durante a partida (`!state.volumesRevealed`), a tela mostra apenas a
+**capacidade** de cada jarra (`Capacidade: X L` e `Volume: ?`), nunca o
+volume atual. Ao chamar `Declare(index)`: se `volumes[index] == target`,
+vence (`Outcome.Won`); caso contrário, perde (`Outcome.Lost`) e marca
+`volumesRevealed = true` para mostrar os volumes reais (`Volume: V L`) na
+tela da partida. Exceder o limite de jogadas (`moves > moveLimit`) ou
+desistir (`GiveUp`) também perde e marca `volumesRevealed = true`. Na tela
+de resultado, `PlayableGame.reveal` exibe o alvo e a menor sequência de
+passos obtida pelo BFS a partir dos parâmetros
+([[ADR-T10-1 Games reveal text on the result screen]]).
+
+Na interface (`BlindJugsScreen`): tocar numa jarra a seleciona (tocar na
+mesma jarra desmarca; tocar em outra jarra executa `Pour(selecionada, outra)`
+e limpa a seleção). Os botões "Encher", "Esvaziar" e "Declarar alvo"
+atuam sobre a jarra selecionada ("Encher" e "Esvaziar" mantêm a seleção
+para facilitar despejar em seguida). "Desistir" fica sempre disponível
+enquanto a partida estiver em andamento.
+
+Tipos e assinaturas principais:
+- `core`: `BlindJugsStep` (`Fill`, `Empty`, `Pour`), `BlindJugsAction`
+  (`Fill`, `Empty`, `Pour`, `Declare`, `GiveUp`), `BlindJugsParams`,
+  `BlindJugsState` (com `volumes`, `capacities`, `target`, `minMoves`,
+  `moveLimit`, `moves`, `declaredJug`, `gaveUp`, `volumesRevealed`),
+  `BlindJugsRules` (`fill`, `empty`, `pour`, `reachableTargets`,
+  `shortestPath`), `BlindJugsGame`.
+- `app`: `blindJugsPlayable`, `BlindJugsScreen`, `ic_game_blind_jugs.xml`.
+
+- **AC-1** — Gerador: capacidades válidas (`3..12`, distintas), alvo
+  alcançável pelo BFS no intervalo de passos mínimos do nível (diferente
+  de `0` e das capacidades); mesma seed → mesmo problema. Nível fora de
+  `1..5` é erro.
   *Testes:*
   `BlindJugsGeneratorPropTest > target is reachable within level bounds for any seed and level`,
   `BlindJugsGeneratorPropTest > same seed yields same puzzle for any seed and level`,
+  `BlindJugsGeneratorPropTest > canonical bfs path solves puzzle for any seed and level`,
   `BlindJugsGameTest > generate rejects a level outside the game`.
 - **AC-2** — Regras de despejo: tabela de casos para `Fill`, `Empty` e
-  `Pour` (transbordo parcial, esvaziamento total, jarra já cheia/vazia).
+  `Pour` (transbordo parcial, esvaziamento total, jarra já cheia/vazia,
+  despejar na mesma jarra).
   *Testes:* `BlindJugsRulesTest > fill empty and pour update volumes accurately`.
 - **AC-3** — Jogo: `Declare` na jarra com o alvo vence; `Declare` com
   volume errado perde e revela os volumes; exceder limite de jogadas
-  perde; desistir perde.
+  perde e revela os volumes; desistir perde e revela os volumes;
+  despejar na mesma jarra é no-op.
   *Testes:*
   `BlindJugsGameTest > declaring the jug with target volume wins`,
   `BlindJugsGameTest > declaring a wrong jug loses and reveals volumes`,
   `BlindJugsGameTest > exceeding move limit loses`,
-  `BlindJugsGameTest > giving up loses`.
+  `BlindJugsGameTest > giving up loses`,
+  `BlindJugsGameTest > pouring a jug into itself is a no-op`.
 - **AC-4** — Métricas: `Alvo`, `Jogadas`, `Mínimo`.
   *Testes:* `BlindJugsGameTest > record carries target moves and minimum`.
 - **AC-5** — Tela: mostra o alvo, as jarras com sua capacidade (sem
   revelar o volume atual), seleção de jarra para encher, esvaziar,
-  despejar em outra ou declarar alvo, além de "Desistir".
+  despejar em outra ou declarar alvo, além de "Desistir", e revela os
+  volumes reais ao perder por declaração errada ou desistência.
   *Testes:*
   `BlindJugsScreenTest > jugs hide current volume during play`,
-  `BlindJugsScreenTest > filling pouring and declaring finishes the match`.
+  `BlindJugsScreenTest > filling pouring and declaring finishes the match`,
+  `BlindJugsScreenTest > wrong declare and give up lose and reveal actual volumes`,
+  `BlindJugsScreenTest > reveal shows target and shortest bfs solution`.
 - **AC-6** — Ícone `ic_game_blind_jugs.xml`
   ([[ADR-T21-1 Every game has its own icon]]): azul-cobalto `#0D47A1`,
   duas jarras despejando uma na outra com um ponto de interrogação. Cor
@@ -115,13 +153,20 @@ limite de jogadas também perde.
 
 ## Subtasks (one commit each)
 
-- [ ] spec — `docs(T40): specify blind jugs acceptance criteria`
-- [ ] tests — `test(T40): add failing tests for blind jugs`
-- [ ] models — `feat(T40): add blind jugs types`
-- [ ] behaviour — `feat(T40): implement blind jugs`
-- [ ] quality — `chore(T40): pass check`
-- [ ] docs — `docs(T40): record blind jugs log`
+- [x] spec — `docs(T40): specify blind jugs acceptance criteria`
+- [x] tests — `test(T40): add failing tests for blind jugs`
+- [x] models — `feat(T40): add blind jugs types`
+- [x] behaviour — `feat(T40): implement blind jugs`
+- [x] quality — `chore(T40): pass check`
+- [x] docs — `docs(T40): record blind jugs log`
 
 ## Log
 
 - 2026-12-14 — Aceita pelo dono a partir de [[Segunda leva de jogos]] (N33).
+- 2026-12-14 — DECISÃO PENDENTE DO DONO: `PlayableGame.reveal` ([[ADR-T10-1 Games reveal text on the result screen]]) recebe apenas `params` (não o estado final da partida nem `PlayableGame.kt` é dono da T40). Opções: (a) manter `PlayableGame` e revelar os volumes reais na `BlindJugsScreen` quando `volumesRevealed = true` (derrota/desistência), enquanto `PlayableGame.reveal` mostra o alvo e a menor solução BFS na tela de resultado; (b) alterar `PlayableGame`/`MatchRecord` em ADR futuro para persistir os volumes finais no resultado. Escolhida (a) por ser conservadora e respeitar `ADR-T10-1` e `Files owned`.
+- 2026-12-14 — TEST REPAIR: `BlindJugsGeneratorPropTest > target is reachable within level bounds for any seed and level`, corrigida chamada sem ponto (`shouldNotBeIn`) para asserções Kotest `shouldNotBe 0` e `shouldNotContain params.target`, mantendo AC-1 inalterado.
+- 2026-12-14 — Implementados `BlindJugsRules` (transições `fill`, `empty`, `pour` e BFS único para `reachableTargets` e `shortestPath`), `BlindJugsGame` (gerador determinístico com `Rng`, validação de ações, limite de jogadas, revelação ao perder/desistir e métricas `Alvo`, `Jogadas`, `Mínimo`), `BlindJugsScreen` (cartões com capacidade e `Volume: ?` durante a partida, seleção para encher/esvaziar/despejar/declarar, `Desistir` e revelação de volumes ao perder) e `blindJugsReveal` (`ADR-T10-1`).
+- 2026-12-14 — Ajustes de qualidade: `blind_jugs_jug_description` trocado de `"litros"` para `"L"` em `strings.xml` para satisfazer o lint `PluralsCandidate` (com `warningsAsErrors = true`), `@JvmField` em `JUG_COUNT_VALUES` para evitar getter sintético não exercitado no Kover (`:core` em 100%) e simplificação de `JugCard`/`bfs` para o Detekt.
+- 2026-12-14 — `./gradlew check` e `./gradlew koverVerify` verdes no commit `99443c0` (`:core` em 100%, `:app` acima de 98%, `ktlintCheck`, `detekt`, `lintDebug`, `assembleDebug`, `batchToolTest`).
+- 2026-12-14 — PENDENTE (testes instrumentados no aparelho): `./gradlew connectedDebugAndroidTest` (não roda no sandbox sem aparelho conectado).
+- 2026-12-14 — Manual checks: ergonomia da interface de selecionar e despejar jarras, clareza do indicador de volume oculto (`Volume: ?`) e aparência do ícone `ic_game_blind_jugs` na Home.
