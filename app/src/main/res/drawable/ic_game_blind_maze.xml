@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Game icon (ADR-T21-1): a simple maze with dashed interior walls, start dot, and exit dot. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:fillColor="#FF311B92"
+        android:pathData="M10,0h28a10,10 0,0 1,10 10v28a10,10 0,0 1,-10 10h-28a10,10 0,0 1,-10 -10v-28a10,10 0,0 1,10 -10z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M8,8h32v3h-32zM8,37h32v3h-32zM8,8h3v32h-3zM37,8h3v32h-3z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M18,11h3v6h-3zM18,21h3v6h-3zM24,18h6v3h-6zM33,18h4v3h-4zM11,28h6v3h-6zM28,24h3v6h-3zM28,33h3v4h-3z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M14.5,14.5m-2,0a2,2 0,1 1,4 0a2,2 0,1 1,-4 0M34,34m-2.5,0a2.5,2.5 0,1 1,5 0a2.5,2.5 0,1 1,-5 0" />
+</vector>

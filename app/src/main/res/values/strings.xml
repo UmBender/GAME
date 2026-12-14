@@ -235,4 +235,18 @@
     <string name="flash_mines_cell_stepped_mine">Mina pisada</string>
     <string name="flash_mines_cell_hidden">Oculta</string>
     <string name="flash_mines_reveal">Minas (linha, coluna): %1$s</string>
+    <string name="blind_maze_memorize">Memorize o labirinto</string>
+    <string name="blind_maze_steps">Passos: %1$d</string>
+    <string name="blind_maze_bumps_left">Batidas restantes: %1$d</string>
+    <string name="blind_maze_give_up">Desistir</string>
+    <string name="blind_maze_cell_current">Posição atual</string>
+    <string name="blind_maze_cell_start">Entrada</string>
+    <string name="blind_maze_cell_exit">Saída</string>
+    <string name="blind_maze_cell_empty">Vazia</string>
+    <string name="blind_maze_cell_walls">%1$s, paredes: %2$s</string>
+    <string name="blind_maze_wall_north">Norte</string>
+    <string name="blind_maze_wall_south">Sul</string>
+    <string name="blind_maze_wall_west">Oeste</string>
+    <string name="blind_maze_wall_east">Leste</string>
+    <string name="blind_maze_reveal">Caminho até a saída: %1$s</string>
 </resources>
