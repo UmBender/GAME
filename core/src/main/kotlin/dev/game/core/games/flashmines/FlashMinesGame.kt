@@ -49,26 +49,16 @@ class FlashMinesGame : Game<FlashMinesParams, FlashMinesState, FlashMinesAction>
         val rng = Rng(seed)
         val allCells = (0 until side).flatMap { row -> (0 until side).map { col -> Cell(row, col) } }
 
-        repeat(MAX_GENERATION_ATTEMPTS) {
-            val start = Cell(0, rng.nextInt(0, side - 1))
-            val candidates = allCells.filter { it != start }
-            val mines = pickDistinct(candidates, targetMines, rng)
-            if (FlashMinesRules.hasSafePath(side, start, mines)) {
-                return FlashMinesParams(
-                    level = level,
-                    seed = seed,
-                    side = side,
-                    start = start,
-                    mines = mines,
-                    displayMillis = displayMillis,
-                )
-            }
-        }
+        var start: Cell
+        var mines: Set<Cell>
+        var attempts = 0
+        do {
+            start = Cell(0, rng.nextInt(0, side - 1))
+            mines = pickDistinct(allCells.filter { it != start }, targetMines, rng)
+            attempts++
+        } while (attempts < MAX_GENERATION_ATTEMPTS && !FlashMinesRules.hasSafePath(side, start, mines))
 
-        // Deterministic fallback if random sampling hit the attempt cap: keep a direct downward lane safe.
-        val start = Cell(0, rng.nextInt(0, side - 1))
-        val safeLane = (0 until side).map { row -> Cell(row, start.col) }.toSet()
-        val mines = pickDistinct(allCells.filter { it !in safeLane }, targetMines, rng)
+        check(FlashMinesRules.hasSafePath(side, start, mines))
         return FlashMinesParams(
             level = level,
             seed = seed,
@@ -111,17 +101,25 @@ class FlashMinesGame : Game<FlashMinesParams, FlashMinesState, FlashMinesAction>
         require(action.cell.row in 0 until state.side && action.cell.col in 0 until state.side) {
             "cell out of bounds for ${state.side}x${state.side} board: ${action.cell}"
         }
-        if (action.atMillis < state.displayMillis) return state
-        if (!FlashMinesRules.isAdjacent(state.current, action.cell)) return state
-        if (action.cell in state.mines) {
-            return state.copy(steps = state.steps + 1, steppedMine = action.cell)
+        val canMove =
+            action.atMillis >= state.displayMillis &&
+                FlashMinesRules.isAdjacent(state.current, action.cell)
+        return when {
+            !canMove -> state
+            action.cell in state.mines -> state.copy(steps = state.steps + 1, steppedMine = action.cell)
+            else -> moveTo(state, action.cell)
         }
-        return state.copy(
-            current = action.cell,
-            visited = state.visited + action.cell,
+    }
+
+    private fun moveTo(
+        state: FlashMinesState,
+        cell: Cell,
+    ): FlashMinesState =
+        state.copy(
+            current = cell,
+            visited = state.visited + cell,
             steps = state.steps + 1,
         )
-    }
 
     companion object {
         const val SIDE_OPTION = "side"

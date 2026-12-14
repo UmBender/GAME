@@ -23,10 +23,18 @@ object FlashMinesRules {
         side: Int,
         start: Cell,
         mines: Set<Cell>,
-    ): List<Cell>? {
-        if (side <= 0 || !isInside(start, side) || start in mines) return null
-        if (start.row == side - 1) return listOf(start)
+    ): List<Cell>? =
+        when {
+            side <= 0 || !isInside(start, side) || start in mines -> null
+            start.row == side - 1 -> listOf(start)
+            else -> bfsPath(side, start, mines)
+        }
 
+    private fun bfsPath(
+        side: Int,
+        start: Cell,
+        mines: Set<Cell>,
+    ): List<Cell>? {
         val queue = ArrayDeque<Cell>()
         val parent = HashMap<Cell, Cell?>()
         queue.addLast(start)
@@ -34,8 +42,8 @@ object FlashMinesRules {
 
         while (queue.isNotEmpty()) {
             val current = queue.removeFirst()
-            for (next in orthogonalNeighbors(current, side)) {
-                if (next in mines || next in parent) continue
+            val candidates = orthogonalNeighbors(current, side).filter { it !in mines && it !in parent }
+            for (next in candidates) {
                 parent[next] = current
                 if (next.row == side - 1) return reconstructPath(next, parent)
                 queue.addLast(next)

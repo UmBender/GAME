@@ -1,6 +1,7 @@
 package dev.game.core.games.flashmines
 
 import dev.game.core.FakeClock
+import dev.game.core.flash.Exposure
 import dev.game.core.game.Category
 import dev.game.core.game.MatchResult
 import dev.game.core.game.MatchSession
@@ -36,7 +37,9 @@ class FlashMinesGameTest {
         game.info.category shouldBe Category.MEMORY
         game.info.maxLevel shouldBe 5
         game.info.options.map { it.id to it.exposed } shouldBe listOf("side" to true)
-        game.info.options.single().values shouldBe listOf(5, 6, 7)
+        game.info.options
+            .single()
+            .values shouldBe listOf(5, 6, 7)
         (1..5).map { resolveOptions(game.info, it, emptyMap()).getValue("side") } shouldBe listOf(5, 5, 6, 6, 7)
         (1..5).map(FlashMinesGame::densityPercentFor) shouldBe listOf(22, 26, 30, 34, 38)
         (1..5).map(FlashMinesGame::displayMillisFor) shouldBe listOf(3000L, 2600L, 2300L, 2000L, 1700L)
@@ -146,5 +149,23 @@ class FlashMinesGameTest {
                 "Passos" to 6,
                 "Minas" to 5,
             )
+    }
+
+    @Test
+    fun `state exposes whole flash config and ignores actions after match ends`() {
+        val start = literalParams.initialState
+        start.flashConfig.exposure shouldBe Exposure.Whole(literalParams.displayMillis)
+
+        val lost = game.apply(start, FlashMinesAction.GiveUp)
+        game.apply(lost, tap(Cell(1, 1))) shouldBe lost
+    }
+
+    @Test
+    fun `rules handle edge boards and blocked paths`() {
+        FlashMinesRules.findSafePath(0, Cell(0, 0), emptySet()) shouldBe null
+        FlashMinesRules.findSafePath(5, Cell(0, 0), setOf(Cell(0, 0))) shouldBe null
+        FlashMinesRules.findSafePath(1, Cell(0, 0), emptySet()) shouldBe listOf(Cell(0, 0))
+        val wall = (0 until 3).map { Cell(1, it) }.toSet()
+        FlashMinesRules.findSafePath(3, Cell(0, 0), wall) shouldBe null
     }
 }
