@@ -350,12 +350,21 @@ private fun cellDescription(content: CellContent): String {
     val value = content.value
     val base =
         when {
-            value != null && content.given -> stringResource(R.string.skyscrapers_given, value)
-            value != null -> stringResource(R.string.skyscrapers_value, value)
+            value != null && content.given -> {
+                stringResource(R.string.skyscrapers_given, value)
+            }
+
+            value != null -> {
+                stringResource(R.string.skyscrapers_value, value)
+            }
+
             content.notes.isNotEmpty() -> {
                 stringResource(R.string.skyscrapers_notes, content.notes.sorted().joinToString(", "))
             }
-            else -> stringResource(R.string.skyscrapers_empty)
+
+            else -> {
+                stringResource(R.string.skyscrapers_empty)
+            }
         }
     return if (content.repeated) stringResource(R.string.skyscrapers_repeated, base) else base
 }

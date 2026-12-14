@@ -52,16 +52,10 @@ class SkyscrapersGame : Game<SkyscrapersParams, SkyscrapersState, SkyscrapersAct
         val kept = distinctSample(rng, allPositions, clueCount(level, size)).toSet()
         val clues =
             BorderClues(
-                top = all.top.mapIndexed { index, clue -> clue.takeIf { CluePosition(ClueSide.TOP, index) in kept } },
-                bottom =
-                    all.bottom.mapIndexed { index, clue ->
-                        clue.takeIf { CluePosition(ClueSide.BOTTOM, index) in kept }
-                    },
-                left = all.left.mapIndexed { index, clue -> clue.takeIf { CluePosition(ClueSide.LEFT, index) in kept } },
-                right =
-                    all.right.mapIndexed { index, clue ->
-                        clue.takeIf { CluePosition(ClueSide.RIGHT, index) in kept }
-                    },
+                top = keepClues(all.top, ClueSide.TOP, kept),
+                bottom = keepClues(all.bottom, ClueSide.BOTTOM, kept),
+                left = keepClues(all.left, ClueSide.LEFT, kept),
+                right = keepClues(all.right, ClueSide.RIGHT, kept),
             )
         return SkyscrapersParams(
             level = level,
@@ -186,6 +180,12 @@ class SkyscrapersGame : Game<SkyscrapersParams, SkyscrapersState, SkyscrapersAct
         private fun requireSize(size: Int) {
             require(size in SIZES) { "size must be one of $SIZES: $size" }
         }
+
+        private fun keepClues(
+            clues: List<Int?>,
+            side: ClueSide,
+            kept: Set<CluePosition>,
+        ): List<Int?> = clues.mapIndexed { index, clue -> clue.takeIf { CluePosition(side, index) in kept } }
 
         private fun <T> distinctSample(
             rng: Rng,
