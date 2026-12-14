@@ -225,4 +225,14 @@
     <string name="corner_queen_cell_cold">Casa fria</string>
     <string name="corner_queen_cell_empty">Vazia</string>
     <string name="corner_queen_reveal">Da posição (%1$d, %2$d), um lance vencedor era (%3$d, %4$d).</string>
+    <string name="flash_mines_memorize">Memorize as minas</string>
+    <string name="flash_mines_steps">Passos: %1$d</string>
+    <string name="flash_mines_count">Minas: %1$d</string>
+    <string name="flash_mines_give_up">Desistir</string>
+    <string name="flash_mines_cell_current">Posição atual</string>
+    <string name="flash_mines_cell_visited">Visitada</string>
+    <string name="flash_mines_cell_mine">Mina</string>
+    <string name="flash_mines_cell_stepped_mine">Mina pisada</string>
+    <string name="flash_mines_cell_hidden">Oculta</string>
+    <string name="flash_mines_reveal">Minas (linha, coluna): %1$s</string>
 </resources>

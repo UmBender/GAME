@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Game icon (ADR-T21-1): a lightning bolt over a dotted trail detouring around a mine. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:fillColor="#FF880E4F"
+        android:pathData="M10,0h28a10,10 0,0 1,10 10v28a10,10 0,0 1,-10 10h-28a10,10 0,0 1,-10 -10v-28a10,10 0,0 1,10 -10z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M14,33m-5,0a5,5 0,1 1,10 0a5,5 0,1 1,-10 0M13,25h2v16h-2zM6,32h16v2h-16zM8.3,27.3l1.4,-1.4l10,10l-1.4,1.4zM8.3,38.7l10,-10l1.4,1.4l-10,10z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M10,8m-2,0a2,2 0,1 1,4 0a2,2 0,1 1,-4 0M16,13m-2,0a2,2 0,1 1,4 0a2,2 0,1 1,-4 0M21,19m-2,0a2,2 0,1 1,4 0a2,2 0,1 1,-4 0M25,26m-2,0a2,2 0,1 1,4 0a2,2 0,1 1,-4 0M26,34m-2,0a2,2 0,1 1,4 0a2,2 0,1 1,-4 0M24,41m-2,0a2,2 0,1 1,4 0a2,2 0,1 1,-4 0" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M36,6L28,20h7l-4,13l12,-16h-7z" />
+</vector>
