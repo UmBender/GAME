@@ -78,32 +78,32 @@ O dono preenche *Verdict* com `accepted`, `later` ou `rejected`.
 |---|------|------|-------|------|------|------|-------|--------|------------|---------|
 | 1 | N1 Fatoração rápida | L | 4 | S | low | 1 | 4.00 | ✓ | I1 | later |
 | 2 | N26 Rainha no canto contra o app | L | 4 | S | low | 1 | 4.00 |  | — | accepted (T33) |
-| 3 | N3 N-back aritmético | M | 4 | S | low | 1 | 4.00 |  | T09 | pending |
+| 3 | N3 N-back aritmético | M | 4 | S | low | 1 | 4.00 |  | T09 | accepted (T37) |
 | 4 | N4 Matriz de Corsi | M | 3 | S | low | 1 | 3.00 |  | — | pending |
 | 5 | N5 Pares ocultos com espiada | M | 3 | S | low | 1 | 3.00 |  | — | accepted (T31) |
 | 6 | N6 Quadrado mágico | L | 3 | S | low | 1 | 3.00 | ✓ | I1 | pending |
-| 7 | N7 Passeio do cavalo | L | 3 | S | low | 1 | 3.00 | ✓ | I1 | pending |
+| 7 | N7 Passeio do cavalo | L | 3 | S | low | 1 | 3.00 | ✓ | I1 | accepted (T41) |
 | 8 | N8 Segunda aparição | M | 3 | S | low | 1 | 3.00 | ✓ | I1 | pending |
 | 9 | N28 Tabela de números embaralhada | M | 3 | S | low | 1 | 3.00 | ✓ | I1 | pending |
 | 10 | N29 Objeto sumido | M | 3 | S | low | 1 | 3.00 |  | — | pending |
 | 11 | N30 Sequência transformada | M | 3 | S | low | 1 | 3.00 |  | — | accepted (T32) |
-| 12 | N31 Campo minado relâmpago | M | 3 | S | low | 1 | 3.00 | ✓ | I1 | pending |
+| 12 | N31 Campo minado relâmpago | M | 3 | S | low | 1 | 3.00 | ✓ | I1 | accepted (T38) |
 | 13 | N10 Jogo do 24 | L | 5 | M | low | 2 | 2.50 | ✓ | I1 | accepted (T23) |
-| 14 | N11 Desigualdades | L | 4 | M | low | 2 | 2.00 | ✓ | I1 | pending |
+| 14 | N11 Desigualdades | L | 4 | M | low | 2 | 2.00 | ✓ | I1 | accepted (T42) |
 | 15 | N18 Gaiolas aritméticas | L | 5 | M | low | 2 | 2.50 | ✓ | I1, N11 | accepted (T26) |
-| 16 | N12 Arranha-céus | L | 4 | M | low | 2 | 2.00 | ✓ | I1, N11 | pending |
+| 16 | N12 Arranha-céus | L | 4 | M | low | 2 | 2.00 | ✓ | I1, N11 | accepted (T43) |
 | 17 | N27 Quadrado latino com blocos | L | 4 | M | low | 2 | 2.00 | ✓ | I1, N11 | accepted (T25) |
 | 18 | N2 Nonograma | L | 4 | M | low | 2 | 2.00 | ✓ | I1 | accepted (T24) |
 | 19 | N20 Lâmpadas | L | 4 | M | low | 2 | 2.00 | ✓ | I1 | accepted (T30) |
-| 20 | N21 Barracas e árvores | L | 4 | M | low | 2 | 2.00 | ✓ | I1 | pending |
+| 20 | N21 Barracas e árvores | L | 4 | M | low | 2 | 2.00 | ✓ | I1 | accepted (T44) |
 | 21 | N22 Frota oculta | L | 4 | M | low | 2 | 2.00 | ✓ | I1 | pending |
 | 22 | N13 Caminho numerado | L | 4 | M | low | 2 | 2.00 | ✓ | I1 | pending |
-| 23 | N15 Retângulos de área | L | 4 | M | low | 2 | 2.00 | ✓ | I1 | pending |
+| 23 | N15 Retângulos de área | L | 4 | M | low | 2 | 2.00 | ✓ | I1 | accepted (T45) |
 | 24 | N24 Pontes | L | 4 | M | low | 2 | 2.00 | ✓ | I1 | accepted (T28) |
 | 25 | N14 Trincas de cartas (F₃⁴) | L | 4 | M | low | 2 | 2.00 | ✓ | I1 | accepted (T27) |
 | 26 | N25 Robôs deslizantes | L | 4 | M | low | 2 | 2.00 |  | — | accepted (T29) |
-| 27 | N32 Labirinto invisível | M | 4 | M | low | 2 | 2.00 | ✓ | I1 | pending |
-| 28 | N33 Jarras às cegas | M | 4 | M | low | 2 | 2.00 |  | — | pending |
+| 27 | N32 Labirinto invisível | M | 4 | M | low | 2 | 2.00 | ✓ | I1 | accepted (T39) |
+| 28 | N33 Jarras às cegas | M | 4 | M | low | 2 | 2.00 |  | — | accepted (T40) |
 | 29 | N23 Rede girada | L | 3 | M | low | 2 | 1.50 | ✓ | I1 | pending |
 | 30 | N9 Campo minado sem chute | L | 4 | M | medium | 3 | 1.33 | ✓ | I1, I2 | accepted (T34) |
 | 31 | N16 Caixa-preta de raios | L | 4 | M | medium | 3 | 1.33 | ✓ | I1, I2 | pending |
@@ -119,6 +119,12 @@ O dono aceitou 12 jogos, que viraram as tasks T23–T34, todas depois da
 T22. A I2 nasce dentro da T34 (Campo minado sem chute). A Fatoração
 rápida ficou `later` (já existe um site que faz isso). Os outros
 candidatos continuam `pending` para uma próxima leva.
+
+## Decided (2026-12-14)
+
+O dono aceitou mais 9 jogos equilibrados entre Memória e Lógica (onda 5):
+T37 (N3), T38 (N31), T39 (N32), T40 (N33), T41 (N7), T42 (N11),
+T43 (N12), T44 (N21) e T45 (N15). Os demais seguem `pending`.
 
 ## Recommended short list (antes da decisão)
 
