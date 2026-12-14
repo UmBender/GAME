@@ -58,7 +58,7 @@ lógica, escolhidos pelo menor custo de implementação). Segunda leva em
 | T29 | [[T29 Robôs deslizantes]] (lógica) | 4 | T22 | done |
 | T30 | [[T30 Lâmpadas]] (lógica) | 4 | T22 | done |
 | T31 | [[T31 Pares ocultos]] (memória) | 4 | T22 | done |
-| T32 | [[T32 Sequência transformada]] (memória) | 4 | T22 | todo |
+| T32 | [[T32 Sequência transformada]] (memória) | 4 | T22 | review |
 | T33 | [[T33 Rainha no canto]] (lógica) | 4 | T22 | todo |
 | T34 | [[T34 Campo minado sem chute]] (lógica) | 4 | T22 | done |
 | T35 | [[T35 Rotação não perde a partida]] (correção) | 4 | T02 | done |

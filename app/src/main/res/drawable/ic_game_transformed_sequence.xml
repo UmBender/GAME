@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Game icon (ADR-T21-1): a 3 × 3 grid with three numbered cells and a curved rotation arrow. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:fillColor="#FF7B3F00"
+        android:pathData="M10,0h28a10,10 0,0 1,10 10v28a10,10 0,0 1,-10 10h-28a10,10 0,0 1,-10 -10v-28a10,10 0,0 1,10 -10z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillAlpha="0.35"
+        android:pathData="M14.5,5h8v8h-8zM5,14.5h8v8h-8zM24,14.5h8v8h-8zM5,24h8v8h-8zM14.5,24h8v8h-8zM24,24h8v8h-8z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M5,5h8v8h-8zM8.2,6.5h1.6v4h1v1h-3.6v-1h1zM24,5h8v8h-8zM26,6.5h4v2.7h-2.7v1.1h2.7v1.2h-4v-2.7h2.7v-1.1h-2.7zM14.5,14.5h8v8h-8zM16.5,16h4v5h-4v-1.1h2.6v-0.9h-2v-1h2v-0.9h-2.6z" />
+    <path
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M37,16a18,18 0,0 1,-19 24M22,36l-4,4l5,3" />
+</vector>

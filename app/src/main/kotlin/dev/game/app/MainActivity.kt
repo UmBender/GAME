@@ -25,6 +25,7 @@ import dev.game.app.ui.games.nonogram.nonogramPlayable
 import dev.game.app.ui.games.pairs.hiddenPairsPlayable
 import dev.game.app.ui.games.pattern.visualPatternPlayable
 import dev.game.app.ui.games.robots.robotsPlayable
+import dev.game.app.ui.games.sequence.transformedSequencePlayable
 import dev.game.app.ui.games.sliding.slidingPlayable
 import dev.game.app.ui.games.sums.sumsPlayable
 import dev.game.app.ui.games.trios.triosPlayable
@@ -57,6 +58,7 @@ val installedGames: List<PlayableGame<*, *, *>> =
         bridgesPlayable,
         robotsPlayable,
         hiddenPairsPlayable,
+        transformedSequencePlayable,
     )
 
 /**
