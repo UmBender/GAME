@@ -197,3 +197,4 @@ UNATTENDED CHOICE (espelhando T25 e T42 conforme `.batch/plan.md`):
 ## Log
 
 - 2026-12-14 — Aceita pelo dono a partir de [[Segunda leva de jogos]] (N12).
+- 2026-12-14 — TEST REPAIR: `SkyscrapersGameTest > valid full grid wins`, a fixture `clues` tinha `bottom = [1, 2, 3, 2]` e `right = [1, 2, 3, 3]` em vez de `[1, 2, 2, 4]` para o quadrado `1234/2143/3412/4321`, contradizendo AC-1 (máximos estritos acumulados), AC-3 (`solves`) e AC-4 (grade completa válida vence).

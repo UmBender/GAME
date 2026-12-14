@@ -23,9 +23,9 @@ class SkyscrapersGameTest {
     private val clues =
         BorderClues(
             top = listOf(4, 2, 2, 1),
-            bottom = listOf(1, 2, 3, 2),
+            bottom = listOf(1, 2, 2, 4),
             left = listOf(4, 2, 2, 1),
-            right = listOf(1, 2, 3, 3),
+            right = listOf(1, 2, 2, 4),
         )
     private val start =
         SkyscrapersState(
