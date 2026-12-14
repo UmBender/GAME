@@ -39,7 +39,10 @@ class InequalitiesGeneratorPropTest {
                     dist shouldBe 1
                     (params.solution[clue.smaller] < params.solution[clue.larger]) shouldBe true
                 }
-                params.clues.map { setOf(it.smaller, it.larger) }.toSet().size shouldBe params.clues.size
+                params.clues
+                    .map { setOf(it.smaller, it.larger) }
+                    .toSet()
+                    .size shouldBe params.clues.size
                 start.givens shouldBe params.givens
                 start.values shouldBe params.givens
                 start.clues shouldBe params.clues

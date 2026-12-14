@@ -22,10 +22,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.PointMode
 import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
@@ -65,9 +66,6 @@ fun InequalitiesScreen(
     onAction: (InequalitiesAction) -> Unit,
 ) {
     var selection by remember { mutableStateOf<Cell?>(null) }
-    val conflicts = LatinRules.conflicts(state.values)
-    val violatedClues = InequalitiesRules.violatedClues(state.values, state.clues).toSet()
-    val violatedCells = violatedClues.flatMap { listOf(it.smaller, it.larger) }.toSet()
 
     Column(verticalArrangement = Arrangement.spacedBy(SECTION_GAP_DP.dp)) {
         Row(
@@ -85,9 +83,6 @@ fun InequalitiesScreen(
         }
         BoardWithClues(
             state = state,
-            conflicts = conflicts,
-            violatedClues = violatedClues,
-            violatedCells = violatedCells,
             selection = selection,
             onSelect = { selection = it },
             modifier = Modifier.weight(1f, fill = false).fillMaxWidth(),
@@ -104,20 +99,15 @@ fun InequalitiesScreen(
 @Composable
 private fun BoardWithClues(
     state: InequalitiesState,
-    conflicts: Set<Cell>,
-    violatedClues: Set<InequalityClue>,
-    violatedCells: Set<Cell>,
     selection: Cell?,
     onSelect: (Cell) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val conflicts = LatinRules.conflicts(state.values)
+    val violatedClues = InequalitiesRules.violatedClues(state.values, state.clues).toSet()
+    val violatedCells = violatedClues.flatMap { listOf(it.smaller, it.larger) }.toSet()
     BoxWithConstraints(modifier = modifier) {
-        val side =
-            if (maxHeight == Dp.Infinity) {
-                maxWidth / state.size
-            } else {
-                minOf(maxWidth / state.size, maxHeight / state.size)
-            }
+        val side = minOf(maxWidth, maxHeight) / state.size
         Box(modifier = Modifier.size(side * state.size)) {
             GridBoard(
                 grid = state.values,
@@ -198,7 +188,11 @@ private fun SquareCell(
             )
         } else if (content.notes.isNotEmpty()) {
             Text(
-                text = content.notes.sorted().chunked(NOTES_PER_LINE).joinToString("\n") { it.joinToString(" ") },
+                text =
+                    content.notes
+                        .sorted()
+                        .chunked(NOTES_PER_LINE)
+                        .joinToString("\n") { it.joinToString(" ") },
                 fontSize = NOTE_SIZE_SP.sp,
                 lineHeight = NOTE_SIZE_SP.sp,
                 textAlign = TextAlign.Center,
@@ -212,11 +206,21 @@ private fun cellDescription(content: CellContent): String {
     val value = content.value
     val base =
         when {
-            value != null && content.given -> stringResource(R.string.inequalities_given, value)
-            value != null -> stringResource(R.string.inequalities_value, value)
-            content.notes.isNotEmpty() ->
+            value != null && content.given -> {
+                stringResource(R.string.inequalities_given, value)
+            }
+
+            value != null -> {
+                stringResource(R.string.inequalities_value, value)
+            }
+
+            content.notes.isNotEmpty() -> {
                 stringResource(R.string.inequalities_notes, content.notes.sorted().joinToString(", "))
-            else -> stringResource(R.string.inequalities_empty)
+            }
+
+            else -> {
+                stringResource(R.string.inequalities_empty)
+            }
         }
     val withRepeated = if (content.repeated) stringResource(R.string.inequalities_repeated, base) else base
     return if (content.violated) stringResource(R.string.inequalities_violated, withRepeated) else withRepeated
@@ -276,6 +280,11 @@ private fun ClueMarker(
     val badgeColor = if (violated) colors.errorContainer else colors.surface
     val borderColor = if (violated) colors.error else colors.outline
     val signColor = if (violated) colors.onErrorContainer else colors.onSurface
+    val density = LocalDensity.current
+    val diameterPx = with(density) { markerSize.toPx() }
+    val borderPx = diameterPx * BADGE_BORDER_RATIO
+    val strokePx = (diameterPx * CHEVRON_STROKE_RATIO).coerceAtLeast(with(density) { MIN_STROKE_DP.dp.toPx() })
+    val offsets = CHEVRON_POINTS.getValue(geometry.symbol).map { it * diameterPx }
 
     Canvas(
         modifier =
@@ -288,46 +297,10 @@ private fun ClueMarker(
                 },
     ) {
         drawCircle(color = badgeColor)
-        drawCircle(color = borderColor, style = Stroke(width = (size.minDimension * BADGE_BORDER_RATIO)))
-        val strokeWidth = (size.minDimension * CHEVRON_STROKE_RATIO).coerceAtLeast(MIN_STROKE_DP.dp.toPx())
-        drawPath(
-            path = chevronPath(geometry.symbol, size.width / 2f, size.height / 2f, size.minDimension * CHEVRON_ARM_RATIO),
-            color = signColor,
-            style = Stroke(width = strokeWidth, cap = StrokeCap.Round, join = StrokeJoin.Round),
-        )
+        drawCircle(color = borderColor, style = Stroke(width = borderPx))
+        drawPoints(offsets.map { center + it }, PointMode.Polygon, signColor, strokePx, StrokeCap.Round)
     }
 }
-
-private fun chevronPath(
-    symbol: String,
-    cx: Float,
-    cy: Float,
-    arm: Float,
-): Path =
-    Path().apply {
-        when (symbol) {
-            "<" -> {
-                moveTo(cx + arm, cy - arm)
-                lineTo(cx - arm, cy)
-                lineTo(cx + arm, cy + arm)
-            }
-            ">" -> {
-                moveTo(cx - arm, cy - arm)
-                lineTo(cx + arm, cy)
-                lineTo(cx - arm, cy + arm)
-            }
-            "^" -> {
-                moveTo(cx - arm, cy + arm)
-                lineTo(cx, cy - arm)
-                lineTo(cx + arm, cy + arm)
-            }
-            else -> {
-                moveTo(cx - arm, cy - arm)
-                lineTo(cx, cy + arm)
-                lineTo(cx + arm, cy - arm)
-            }
-        }
-    }
 
 /** The solution of [params] as text, one line per row. */
 @Composable
@@ -346,3 +319,31 @@ private const val BADGE_BORDER_RATIO = 0.08f
 private const val CHEVRON_STROKE_RATIO = 0.14f
 private const val CHEVRON_ARM_RATIO = 0.22f
 private const val MIN_STROKE_DP = 1.5f
+
+private val CHEVRON_POINTS =
+    mapOf(
+        "<" to
+            listOf(
+                Offset(CHEVRON_ARM_RATIO, -CHEVRON_ARM_RATIO),
+                Offset(-CHEVRON_ARM_RATIO, 0f),
+                Offset(CHEVRON_ARM_RATIO, CHEVRON_ARM_RATIO),
+            ),
+        ">" to
+            listOf(
+                Offset(-CHEVRON_ARM_RATIO, -CHEVRON_ARM_RATIO),
+                Offset(CHEVRON_ARM_RATIO, 0f),
+                Offset(-CHEVRON_ARM_RATIO, CHEVRON_ARM_RATIO),
+            ),
+        "^" to
+            listOf(
+                Offset(-CHEVRON_ARM_RATIO, CHEVRON_ARM_RATIO),
+                Offset(0f, -CHEVRON_ARM_RATIO),
+                Offset(CHEVRON_ARM_RATIO, CHEVRON_ARM_RATIO),
+            ),
+        "v" to
+            listOf(
+                Offset(-CHEVRON_ARM_RATIO, -CHEVRON_ARM_RATIO),
+                Offset(0f, CHEVRON_ARM_RATIO),
+                Offset(CHEVRON_ARM_RATIO, -CHEVRON_ARM_RATIO),
+            ),
+    )
