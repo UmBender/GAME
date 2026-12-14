@@ -1,7 +1,7 @@
 ---
 id: T45
 title: Retângulos de área
-status: in-progress
+status: review
 wave: 5
 branch: task/T45-area-rectangles
 depends_on: ["[[T05 Grade e tabuleiro comum]]", "[[T22 Opções de partida]]"]
@@ -153,13 +153,17 @@ UNATTENDED CHOICE (conforme `.batch/plan.md`):
 ## Subtasks (one commit each)
 
 - [x] spec — `docs(T45): specify area rectangles acceptance criteria`
-- [ ] tests — `test(T45): add failing tests for area rectangles`
-- [ ] models — `feat(T45): add area rectangles types`
-- [ ] behaviour — `feat(T45): implement area rectangles`
-- [ ] quality — `chore(T45): pass check`
-- [ ] docs — `docs(T45): record area rectangles log`
+- [x] tests — `test(T45): add failing tests for area rectangles`
+- [x] models — `feat(T45): add area rectangles types`
+- [x] behaviour — `feat(T45): implement area rectangles`
+- [x] quality — `chore(T45): pass check`
+- [x] docs — `docs(T45): record area rectangles log`
 
 ## Log
 
 - 2026-12-14 — Aceita pelo dono a partir de [[Segunda leva de jogos]] (N15).
 - 2026-12-14 — Início da T45 na branch `task/T45-area-rectangles`: spec e contrato de assinaturas detalhados conforme decisões do plano.
+- 2026-12-14 — Implementados `Rect` (`overlaps`, `cells`, `fromCorners`), `AreaRectRules` (`isInside`, `clueCellsIn`, `isValidRectangle`, `solves`), `AreaRectGame` (partição recursiva determinística preferindo cortes com áreas ≥ 2 dentro de `2..maxArea`, aplicação de `Place`/`Remove`/`Undo`/`GiveUp`, métricas `Lado`, `Jogadas`, `Retângulos`) e `AreaRectScreen` (seleção de dois cantos, remoção por toque, desfazer, desistir, bordas externas e preenchimento translúcido dos retângulos, revelação do gabarito com letras).
+- 2026-12-14 — Qualidade (`dac3a17`): extração de `AreaRectHeader`, `handleCellTap` e constantes de paleta em `AreaRectScreen`, simplificação de `solves` em `AreaRectRules` (`ReturnCount`) e reuso de `Grid.requireInside` em `AreaRectGame`; `./gradlew check` e `./gradlew koverVerify` verdes (100% em `:core`, 98,17% em `:app`).
+- 2026-12-14 — PENDENTE (testes instrumentados no aparelho): `./gradlew connectedDebugAndroidTest` (não roda no sandbox sem aparelho conectado).
+- 2026-12-14 — Manual checks: legibilidade das bordas, preenchimento translúcido dos retângulos sobre a grade 8 × 8 e aparência do ícone `ic_game_area_rectangles` na Home.
