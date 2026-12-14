@@ -33,13 +33,9 @@ object AreaRectRules {
         clues: Grid<Int?>,
         rectangles: List<Rect>,
     ): Boolean {
-        if (!rectangles.all { isValidRectangle(it, clues) }) return false
         val covered = HashSet<Cell>(clues.rows * clues.cols)
-        for (rect in rectangles) {
-            for (cell in rect.cells()) {
-                if (!covered.add(cell)) return false
-            }
-        }
-        return covered.size == clues.rows * clues.cols
+        return rectangles.all { isValidRectangle(it, clues) } &&
+            rectangles.all { rect -> rect.cells().all { covered.add(it) } } &&
+            covered.size == clues.rows * clues.cols
     }
 }

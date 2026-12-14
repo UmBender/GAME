@@ -69,50 +69,21 @@ fun AreaRectScreen(
             state.rectangles.associateWith { AreaRectRules.isValidRectangle(it, state.clues) }
         }
     Column(verticalArrangement = Arrangement.spacedBy(SECTION_GAP_DP.dp)) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(
-                text = stringResource(R.string.area_rect_counter, state.moves),
-                style = MaterialTheme.typography.titleMedium,
-            )
-            Row(horizontalArrangement = Arrangement.spacedBy(BUTTON_GAP_DP.dp)) {
-                OutlinedButton(
-                    onClick = {
-                        anchor = null
-                        onAction(AreaRectAction.Undo)
-                    },
-                ) {
-                    Text(stringResource(R.string.area_rect_undo))
-                }
-                OutlinedButton(
-                    onClick = {
-                        anchor = null
-                        onAction(AreaRectAction.GiveUp)
-                    },
-                ) {
-                    Text(stringResource(R.string.area_rect_give_up))
-                }
-            }
-        }
+        AreaRectHeader(
+            moves = state.moves,
+            onUndo = {
+                anchor = null
+                onAction(AreaRectAction.Undo)
+            },
+            onGiveUp = {
+                anchor = null
+                onAction(AreaRectAction.GiveUp)
+            },
+        )
         GridBoard(
             grid = state.clues,
             onTap = { cell ->
-                val currentAnchor = anchor
-                if (currentAnchor == null) {
-                    if (cell in rectByCell) {
-                        onAction(AreaRectAction.Remove(cell))
-                    } else {
-                        anchor = cell
-                    }
-                } else if (currentAnchor == cell) {
-                    anchor = null
-                } else {
-                    anchor = null
-                    onAction(AreaRectAction.Place(currentAnchor, cell))
-                }
+                anchor = handleCellTap(cell, anchor, cell in rectByCell, onAction)
             },
             modifier = Modifier.weight(1f, fill = false).fillMaxWidth(),
         ) { cell, clue ->
@@ -128,6 +99,58 @@ fun AreaRectScreen(
         }
     }
 }
+
+@Composable
+private fun AreaRectHeader(
+    moves: Int,
+    onUndo: () -> Unit,
+    onGiveUp: () -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = stringResource(R.string.area_rect_counter, moves),
+            style = MaterialTheme.typography.titleMedium,
+        )
+        Row(horizontalArrangement = Arrangement.spacedBy(BUTTON_GAP_DP.dp)) {
+            OutlinedButton(onClick = onUndo) {
+                Text(stringResource(R.string.area_rect_undo))
+            }
+            OutlinedButton(onClick = onGiveUp) {
+                Text(stringResource(R.string.area_rect_give_up))
+            }
+        }
+    }
+}
+
+private fun handleCellTap(
+    cell: Cell,
+    anchor: Cell?,
+    insideRectangle: Boolean,
+    onAction: (AreaRectAction) -> Unit,
+): Cell? =
+    when {
+        anchor == null && insideRectangle -> {
+            onAction(AreaRectAction.Remove(cell))
+            null
+        }
+
+        anchor == null -> {
+            cell
+        }
+
+        anchor == cell -> {
+            null
+        }
+
+        else -> {
+            onAction(AreaRectAction.Place(anchor, cell))
+            null
+        }
+    }
 
 @Composable
 private fun AreaRectCell(
@@ -261,12 +284,19 @@ private const val BORDER_GAP_DP = 2
 private const val RECT_BORDER_DP = 3
 private const val RECT_ALPHA = 0.28f
 
+private const val RECT_BLUE = 0xFF1E88E5
+private const val RECT_GREEN = 0xFF43A047
+private const val RECT_ORANGE = 0xFFFB8C00
+private const val RECT_PURPLE = 0xFF8E24AA
+private const val RECT_CYAN = 0xFF00ACC1
+private const val RECT_PINK = 0xFFD81B60
+
 private val RECT_PALETTE =
     listOf(
-        Color(0xFF1E88E5),
-        Color(0xFF43A047),
-        Color(0xFFFB8C00),
-        Color(0xFF8E24AA),
-        Color(0xFF00ACC1),
-        Color(0xFFD81B60),
+        Color(RECT_BLUE),
+        Color(RECT_GREEN),
+        Color(RECT_ORANGE),
+        Color(RECT_PURPLE),
+        Color(RECT_CYAN),
+        Color(RECT_PINK),
     )

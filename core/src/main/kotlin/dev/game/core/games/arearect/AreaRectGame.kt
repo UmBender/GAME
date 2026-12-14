@@ -9,6 +9,7 @@ import dev.game.core.game.Outcome
 import dev.game.core.game.resolveOptions
 import dev.game.core.grid.Cell
 import dev.game.core.grid.Grid
+import dev.game.core.grid.requireInside
 
 /** Area Rectangles (Shikaku): partition the grid into rectangles whose areas match their single clue (T45). */
 class AreaRectGame : Game<AreaRectParams, AreaRectState, AreaRectAction> {
@@ -63,9 +64,8 @@ class AreaRectGame : Game<AreaRectParams, AreaRectState, AreaRectAction> {
         require(outcome(state) == Outcome.Playing) { "match has already ended" }
         return when (action) {
             is AreaRectAction.Place -> {
-                require(action.a in state.clues && action.b in state.clues) {
-                    "corners (${action.a}, ${action.b}) must be inside ${state.side} × ${state.side}"
-                }
+                state.clues.requireInside(action.a)
+                state.clues.requireInside(action.b)
                 val placed = Rect.fromCorners(action.a, action.b)
                 val kept = state.rectangles.filterNot { it.overlaps(placed) }
                 state.copy(rectangles = kept + placed, moves = state.moves + 1)
