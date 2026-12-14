@@ -34,6 +34,7 @@ import dev.game.app.ui.games.sequence.transformedSequencePlayable
 import dev.game.app.ui.games.skyscrapers.skyscrapersPlayable
 import dev.game.app.ui.games.sliding.slidingPlayable
 import dev.game.app.ui.games.sums.sumsPlayable
+import dev.game.app.ui.games.tents.tentsPlayable
 import dev.game.app.ui.games.trios.triosPlayable
 import dev.game.app.ui.games.twentyfour.twentyFourPlayable
 import dev.game.app.ui.match.PlayableGame
@@ -71,6 +72,7 @@ val installedGames: List<PlayableGame<*, *, *>> =
         blindJugsPlayable,
         inequalitiesPlayable,
         skyscrapersPlayable,
+        tentsPlayable,
     )
 
 /**

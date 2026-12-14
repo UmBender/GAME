@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Game icon (ADR-T21-1): stylized pine tree next to a triangular tent on moss green. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:fillColor="#FF33691E"
+        android:pathData="M10,0h28a10,10 0,0 1,10 10v28a10,10 0,0 1,-10 10h-28a10,10 0,0 1,-10 -10v-28a10,10 0,0 1,10 -10z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M15,8l-6,12h12zM15,16l-8,13h16zM13.5,29h3v8h-3z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M33,18l9,19h-6l-3,-8l-3,8h-6z" />
+</vector>
