@@ -1,7 +1,7 @@
 ---
 id: T32
 title: Sequência transformada
-status: todo
+status: in-progress
 wave: 4
 branch: task/T32-transformed-sequence
 depends_on: ["[[T22 Opções de partida]]"]
@@ -46,17 +46,21 @@ Gerador: a sequência inteira (comprimento `target`) é sorteada no início
 com o `Rng` da seed, e a rodada `r` mostra os `r + 1` primeiros passos
 (começa com 2 casas na rodada 1). A mesma casa pode repetir, mas não duas
 vezes seguidas. No nível 6, a transformação de cada rodada também vem da
-seed.
+seed, sorteada uniformemente entre as cinco transformações dos níveis 1–5.
 
 **Sem sorte:** a sequência e a transformação são mostradas inteiras antes
 da resposta.
 
 Partida: rodada = exibição → resposta. O jogador toca as casas da
 sequência transformada, e cada toque é conferido na hora. O primeiro
-toque errado perde a partida e mostra a resposta esperada. Completar a
-rodada passa à seguinte, mais longa. Vence ao completar a rodada de
-comprimento `target`. A transformação vigente fica escrita na tela
-durante a exibição e a resposta.
+toque errado perde a partida e revela a resposta esperada na tela de
+resultado via `PlayableGame.reveal` ([[ADR-T10-1 Games reveal text on the result screen]]).
+Completar a rodada passa à seguinte, mais longa. Vence ao completar a
+rodada de comprimento `target`. A transformação vigente fica escrita na
+tela durante a exibição e a resposta ("Repita na ordem", "Repita
+invertido", "Repita espelhado", "Repita girado 90°" ou "Repita
+espelhado e invertido"). Ao tocar durante a resposta, a casa acende
+brevemente pelo relógio da partida (200 ms) como retorno visual.
 
 - **AC-1** — Transformações: tabela por transformação numa grade 3 × 3 e
   4 × 4 (casa e ordem esperadas para uma sequência conhecida).
@@ -67,6 +71,7 @@ durante a exibição e a resposta.
   *Testes:*
   `SequenceGeneratorPropTest > sequence fits the grid without immediate repeats for any seed and level`,
   `SequenceGeneratorPropTest > same seed yields same sequence for any seed and level`,
+  `SequenceGeneratorPropTest > canonical answer wins for any seed and level`,
   `SequenceGameTest > generate rejects a level outside the game`.
 - **AC-3** — Jogo: a resposta certa passa de rodada; um toque errado
   perde; completar `target` vence; toque durante a exibição é ignorado;
@@ -119,3 +124,4 @@ durante a exibição e a resposta.
 ## Log
 
 - 2026-12-10 — Aceita pelo dono em [[Segunda leva de jogos]] (N30).
+- 2026-12-14 — Spec refinado para a implementação: revelação via `PlayableGame.reveal` ([[ADR-T10-1 Games reveal text on the result screen]]), sorteio uniforme das 5 transformações no nível 6 e retorno visual do toque de 200 ms pelo relógio da partida.
