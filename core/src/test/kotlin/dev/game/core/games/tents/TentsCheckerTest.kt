@@ -34,7 +34,10 @@ class TentsCheckerTest {
 
         TentsRules.solves(trees, firstPlacement, rowTargets, colTargets) shouldBe true
         TentsRules.solves(trees, secondPlacement, rowTargets, colTargets) shouldBe true
-        TentsRules.solves(trees, marksGrid(4, Cell(0, 0), Cell(2, 2)), rowTargets, colTargets) shouldBe true
+        val marks = marksGrid(4, Cell(0, 0), Cell(2, 2))
+        TentsRules.rowTentCounts(marks) shouldBe listOf(1, 0, 1, 0)
+        TentsRules.colTentCounts(marks) shouldBe listOf(1, 0, 1, 0)
+        TentsRules.solves(trees, marks, rowTargets, colTargets) shouldBe true
         TentsRules.solves(
             trees,
             secondPlacement,

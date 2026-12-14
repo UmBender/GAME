@@ -155,43 +155,17 @@ private fun ClueCell(
         Box(modifier = modifier)
         return
     }
-    val colors = MaterialTheme.colorScheme
-    val background =
-        when (status) {
-            ClueStatus.OPEN -> colors.surfaceVariant
-            ClueStatus.SATISFIED -> colors.secondaryContainer
-            ClueStatus.VIOLATED -> colors.errorContainer
-        }
-    val borderColor =
-        when (status) {
-            ClueStatus.OPEN -> colors.outlineVariant
-            ClueStatus.SATISFIED -> colors.secondary
-            ClueStatus.VIOLATED -> colors.error
-        }
-    val textColor =
-        when (status) {
-            ClueStatus.OPEN -> colors.onSurfaceVariant
-            ClueStatus.SATISFIED -> colors.onSecondaryContainer
-            ClueStatus.VIOLATED -> colors.onErrorContainer
-        }
-    val stateText =
-        stringResource(
-            when (status) {
-                ClueStatus.OPEN -> R.string.tents_clue_open
-                ClueStatus.SATISFIED -> R.string.tents_clue_satisfied
-                ClueStatus.VIOLATED -> R.string.tents_clue_violated
-            },
-        )
+    val style = clueStyle(status)
     val shape = RoundedCornerShape(CLUE_CORNER_DP.dp)
     Box(
         modifier =
             modifier
                 .padding(CLUE_PAD_DP.dp)
-                .background(background, shape)
-                .border(CELL_BORDER_DP.dp, borderColor, shape)
+                .background(style.background, shape)
+                .border(CELL_BORDER_DP.dp, style.border, shape)
                 .semantics(mergeDescendants = true) {
                     contentDescription = label
-                    stateDescription = stateText
+                    stateDescription = style.stateText
                 },
         contentAlignment = Alignment.Center,
     ) {
@@ -199,8 +173,48 @@ private fun ClueCell(
             text = target.toString(),
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.SemiBold,
-            color = textColor,
+            color = style.textColor,
         )
+    }
+}
+
+private data class ClueStyle(
+    val background: Color,
+    val border: Color,
+    val textColor: Color,
+    val stateText: String,
+)
+
+@Composable
+private fun clueStyle(status: ClueStatus): ClueStyle {
+    val colors = MaterialTheme.colorScheme
+    return when (status) {
+        ClueStatus.OPEN -> {
+            ClueStyle(
+                background = colors.surfaceVariant,
+                border = colors.outlineVariant,
+                textColor = colors.onSurfaceVariant,
+                stateText = stringResource(R.string.tents_clue_open),
+            )
+        }
+
+        ClueStatus.SATISFIED -> {
+            ClueStyle(
+                background = colors.secondaryContainer,
+                border = colors.secondary,
+                textColor = colors.onSecondaryContainer,
+                stateText = stringResource(R.string.tents_clue_satisfied),
+            )
+        }
+
+        ClueStatus.VIOLATED -> {
+            ClueStyle(
+                background = colors.errorContainer,
+                border = colors.error,
+                textColor = colors.onErrorContainer,
+                stateText = stringResource(R.string.tents_clue_violated),
+            )
+        }
     }
 }
 
@@ -211,16 +225,7 @@ private fun TentsCell(
     conflict: Boolean,
 ) {
     val colors = MaterialTheme.colorScheme
-    val description =
-        stringResource(
-            when {
-                hasTree -> R.string.tents_tree
-                mark == CellMark.TENT && conflict -> R.string.tents_tent_conflict
-                mark == CellMark.TENT -> R.string.tents_tent
-                mark == CellMark.GRASS -> R.string.tents_grass
-                else -> R.string.tents_empty
-            },
-        )
+    val description = cellDescription(hasTree, mark, conflict)
     val background =
         when {
             conflict -> colors.errorContainer
@@ -256,6 +261,22 @@ private fun TentsCell(
         }
     }
 }
+
+@Composable
+private fun cellDescription(
+    hasTree: Boolean,
+    mark: CellMark,
+    conflict: Boolean,
+): String =
+    stringResource(
+        when {
+            hasTree -> R.string.tents_tree
+            mark == CellMark.TENT && conflict -> R.string.tents_tent_conflict
+            mark == CellMark.TENT -> R.string.tents_tent
+            mark == CellMark.GRASS -> R.string.tents_grass
+            else -> R.string.tents_empty
+        },
+    )
 
 private fun DrawScope.drawTree() {
     val w = size.width
@@ -341,13 +362,13 @@ private fun tentsSolution(params: TentsParams): String {
     return stringResource(R.string.tents_reveal, rows)
 }
 
-private val PineGreen = Color(0xFF2E7D32)
-private val TrunkBrown = Color(0xFF6D4C41)
-private val TreeField = Color(0xFFE8F5E9)
-private val TentBrown = Color(0xFFD84315)
-private val TentDoor = Color(0xFF3E2723)
-private val GrassGreen = Color(0xFF558B2F)
-private val GrassField = Color(0xFFF1F8E9)
+private val PineGreen = Color(color = 0xFF2E7D32)
+private val TrunkBrown = Color(color = 0xFF6D4C41)
+private val TreeField = Color(color = 0xFFE8F5E9)
+private val TentBrown = Color(color = 0xFFD84315)
+private val TentDoor = Color(color = 0xFF3E2723)
+private val GrassGreen = Color(color = 0xFF558B2F)
+private val GrassField = Color(color = 0xFFF1F8E9)
 
 private const val SECTION_GAP_DP = 12
 private const val CELL_BORDER_DP = 1

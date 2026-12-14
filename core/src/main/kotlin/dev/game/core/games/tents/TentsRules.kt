@@ -7,12 +7,10 @@ import dev.game.core.grid.neighbors8
 /** Rule checking and bipartite matching for Tents and Trees. */
 object TentsRules {
     /** Cells currently marked as tents in [marks]. */
-    fun tentsIn(marks: Grid<CellMark>): Set<Cell> =
-        marks.cells.filterTo(mutableSetOf()) { marks[it] == CellMark.TENT }
+    fun tentsIn(marks: Grid<CellMark>): Set<Cell> = marks.cells.filterTo(mutableSetOf()) { marks[it] == CellMark.TENT }
 
     /** Cells containing a tree in [trees]. */
-    fun treesIn(trees: Grid<Boolean>): Set<Cell> =
-        trees.cells.filterTo(mutableSetOf()) { trees[it] }
+    fun treesIn(trees: Grid<Boolean>): Set<Cell> = trees.cells.filterTo(mutableSetOf()) { trees[it] }
 
     /** Tents in [marks] that touch at least one other tent in 8-neighborhood. */
     fun touchingTents(marks: Grid<CellMark>): Set<Cell> {
@@ -88,29 +86,29 @@ object TentsRules {
         rowTargets: List<Int?>,
         colTargets: List<Int?>,
     ): Boolean = solves(trees, tentsIn(marks), rowTargets, colTargets)
+}
 
-    private fun orthogonalNeighbors(cell: Cell): List<Cell> =
-        listOf(
-            Cell(cell.row - 1, cell.col),
-            Cell(cell.row + 1, cell.col),
-            Cell(cell.row, cell.col - 1),
-            Cell(cell.row, cell.col + 1),
-        )
+private fun orthogonalNeighbors(cell: Cell): List<Cell> =
+    listOf(
+        Cell(cell.row - 1, cell.col),
+        Cell(cell.row + 1, cell.col),
+        Cell(cell.row, cell.col - 1),
+        Cell(cell.row, cell.col + 1),
+    )
 
-    private fun augment(
-        tent: Cell,
-        adj: Map<Cell, List<Cell>>,
-        matchedTreeToTent: MutableMap<Cell, Cell>,
-        visited: MutableSet<Cell>,
-    ): Boolean {
-        for (tree in adj.getValue(tent)) {
-            if (!visited.add(tree)) continue
-            val owner = matchedTreeToTent[tree]
-            if (owner == null || augment(owner, adj, matchedTreeToTent, visited)) {
-                matchedTreeToTent[tree] = tent
-                return true
-            }
+private fun augment(
+    tent: Cell,
+    adj: Map<Cell, List<Cell>>,
+    matchedTreeToTent: MutableMap<Cell, Cell>,
+    visited: MutableSet<Cell>,
+): Boolean {
+    for (tree in adj.getValue(tent)) {
+        if (!visited.add(tree)) continue
+        val owner = matchedTreeToTent[tree]
+        if (owner == null || augment(owner, adj, matchedTreeToTent, visited)) {
+            matchedTreeToTent[tree] = tent
+            return true
         }
-        return false
     }
+    return false
 }

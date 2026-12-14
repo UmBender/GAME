@@ -105,6 +105,19 @@ class TentsGameTest {
         val oneTent = tap(start, tentA)
         val grassAndTent = tap(tap(oneTent, other), other)
 
+        start.treeCount shouldBe 2
         game.metrics(grassAndTent) shouldBe mapOf("Lado" to 4, "Jogadas" to 3, "Barracas" to 1)
+    }
+
+    @Test
+    fun `state rejects mismatched dimensions`() {
+        shouldThrow<IllegalArgumentException> {
+            TentsState(
+                trees = Grid.of(4, 4) { false },
+                marks = Grid.of(3, 3) { CellMark.EMPTY },
+                rowTargets = listOf(null, null, null, null),
+                colTargets = listOf(null, null, null, null),
+            )
+        }
     }
 }
