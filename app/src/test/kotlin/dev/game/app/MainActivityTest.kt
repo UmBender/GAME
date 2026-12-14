@@ -251,4 +251,11 @@ class MainActivityTest {
 
         compose.onNodeWithText("Barracas e árvores").assertIsDisplayed()
     }
+
+    @Test
+    fun `main activity lists area rectangles under logic`() {
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Retângulos de área"))
+
+        compose.onNodeWithText("Retângulos de área").assertIsDisplayed()
+    }
 }

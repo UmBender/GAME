@@ -310,4 +310,16 @@
     <string name="tents_clue_satisfied">Satisfeita</string>
     <string name="tents_clue_violated">Violada</string>
     <string name="tents_reveal">Gabarito:\n%1$s</string>
+    <string name="area_rect_counter">Jogadas: %1$d</string>
+    <string name="area_rect_undo">Desfazer</string>
+    <string name="area_rect_give_up">Desistir</string>
+    <string name="area_rect_anchor">Canto selecionado</string>
+    <string name="area_rect_anchor_clue">Canto selecionado, pista %1$d</string>
+    <string name="area_rect_rect">Retângulo de área %1$d</string>
+    <string name="area_rect_rect_clue">Retângulo de área %1$d, pista %2$d</string>
+    <string name="area_rect_invalid">Retângulo inválido</string>
+    <string name="area_rect_invalid_clue">Retângulo inválido, pista %1$d</string>
+    <string name="area_rect_clue">Pista %1$d</string>
+    <string name="area_rect_free">Livre</string>
+    <string name="area_rect_reveal">Gabarito:\n%1$s</string>
 </resources>

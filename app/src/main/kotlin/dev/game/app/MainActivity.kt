@@ -9,6 +9,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.material3.MaterialTheme
 import dev.game.app.storage.ProgressStore
 import dev.game.app.ui.GameApp
+import dev.game.app.ui.games.arearect.areaRectanglesPlayable
 import dev.game.app.ui.games.binary.binaryBlitzPlayable
 import dev.game.app.ui.games.blindjugs.blindJugsPlayable
 import dev.game.app.ui.games.blindmaze.blindMazePlayable
@@ -73,6 +74,7 @@ val installedGames: List<PlayableGame<*, *, *>> =
         inequalitiesPlayable,
         skyscrapersPlayable,
         tentsPlayable,
+        areaRectanglesPlayable,
     )
 
 /**
