@@ -66,7 +66,7 @@ lógica, escolhidos pelo menor custo de implementação). Segunda leva em
 | T37 | [[T37 N-back aritmético]] (memória) | 5 | T09, T22 | ready |
 | T38 | [[T38 Campo minado relâmpago]] (memória) | 5 | T04, T05, T22 | review |
 | T39 | [[T39 Labirinto invisível]] (memória) | 5 | T04, T05, T22 | review |
-| T40 | [[T40 Jarras às cegas]] (memória) | 5 | T22 | ready |
+| T40 | [[T40 Jarras às cegas]] (memória) | 5 | T22 | review |
 | T41 | [[T41 Passeio do cavalo]] (lógica) | 5 | T05, T22 | ready |
 | T42 | [[T42 Desigualdades]] (lógica) | 5 | T22, T25 | ready |
 | T43 | [[T43 Arranha-céus]] (lógica) | 5 | T22, T25 | ready |

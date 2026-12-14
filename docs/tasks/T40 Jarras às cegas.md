@@ -1,7 +1,7 @@
 ---
 id: T40
 title: Jarras às cegas
-status: in-progress
+status: review
 wave: 5
 branch: task/T40-blind-jugs
 depends_on: ["[[T22 Opções de partida]]"]
@@ -154,14 +154,19 @@ Tipos e assinaturas principais:
 ## Subtasks (one commit each)
 
 - [x] spec — `docs(T40): specify blind jugs acceptance criteria`
-- [ ] tests — `test(T40): add failing tests for blind jugs`
-- [ ] models — `feat(T40): add blind jugs types`
-- [ ] behaviour — `feat(T40): implement blind jugs`
-- [ ] quality — `chore(T40): pass check`
-- [ ] docs — `docs(T40): record blind jugs log`
+- [x] tests — `test(T40): add failing tests for blind jugs`
+- [x] models — `feat(T40): add blind jugs types`
+- [x] behaviour — `feat(T40): implement blind jugs`
+- [x] quality — `chore(T40): pass check`
+- [x] docs — `docs(T40): record blind jugs log`
 
 ## Log
 
 - 2026-12-14 — Aceita pelo dono a partir de [[Segunda leva de jogos]] (N33).
 - 2026-12-14 — DECISÃO PENDENTE DO DONO: `PlayableGame.reveal` ([[ADR-T10-1 Games reveal text on the result screen]]) recebe apenas `params` (não o estado final da partida nem `PlayableGame.kt` é dono da T40). Opções: (a) manter `PlayableGame` e revelar os volumes reais na `BlindJugsScreen` quando `volumesRevealed = true` (derrota/desistência), enquanto `PlayableGame.reveal` mostra o alvo e a menor solução BFS na tela de resultado; (b) alterar `PlayableGame`/`MatchRecord` em ADR futuro para persistir os volumes finais no resultado. Escolhida (a) por ser conservadora e respeitar `ADR-T10-1` e `Files owned`.
 - 2026-12-14 — TEST REPAIR: `BlindJugsGeneratorPropTest > target is reachable within level bounds for any seed and level`, corrigida chamada sem ponto (`shouldNotBeIn`) para asserções Kotest `shouldNotBe 0` e `shouldNotContain params.target`, mantendo AC-1 inalterado.
+- 2026-12-14 — Implementados `BlindJugsRules` (transições `fill`, `empty`, `pour` e BFS único para `reachableTargets` e `shortestPath`), `BlindJugsGame` (gerador determinístico com `Rng`, validação de ações, limite de jogadas, revelação ao perder/desistir e métricas `Alvo`, `Jogadas`, `Mínimo`), `BlindJugsScreen` (cartões com capacidade e `Volume: ?` durante a partida, seleção para encher/esvaziar/despejar/declarar, `Desistir` e revelação de volumes ao perder) e `blindJugsReveal` (`ADR-T10-1`).
+- 2026-12-14 — Ajustes de qualidade: `blind_jugs_jug_description` trocado de `"litros"` para `"L"` em `strings.xml` para satisfazer o lint `PluralsCandidate` (com `warningsAsErrors = true`), `@JvmField` em `JUG_COUNT_VALUES` para evitar getter sintético não exercitado no Kover (`:core` em 100%) e simplificação de `JugCard`/`bfs` para o Detekt.
+- 2026-12-14 — `./gradlew check` e `./gradlew koverVerify` verdes no commit `99443c0` (`:core` em 100%, `:app` acima de 98%, `ktlintCheck`, `detekt`, `lintDebug`, `assembleDebug`, `batchToolTest`).
+- 2026-12-14 — PENDENTE (testes instrumentados no aparelho): `./gradlew connectedDebugAndroidTest` (não roda no sandbox sem aparelho conectado).
+- 2026-12-14 — Manual checks: ergonomia da interface de selecionar e despejar jarras, clareza do indicador de volume oculto (`Volume: ?`) e aparência do ícone `ic_game_blind_jugs` na Home.
