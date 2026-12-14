@@ -72,11 +72,13 @@ class BlindJugsGame : Game<BlindJugsParams, BlindJugsState, BlindJugsAction> {
     ): BlindJugsState {
         if (outcome(state) != Outcome.Playing) return state
         return when (action) {
-            is BlindJugsAction.Fill ->
+            is BlindJugsAction.Fill -> {
                 advanceMove(state, BlindJugsRules.fill(state.volumes, state.capacities, action.index))
+            }
 
-            is BlindJugsAction.Empty ->
+            is BlindJugsAction.Empty -> {
                 advanceMove(state, BlindJugsRules.empty(state.volumes, action.index))
+            }
 
             is BlindJugsAction.Pour -> {
                 val nextVolumes = BlindJugsRules.pour(state.volumes, state.capacities, action.from, action.to)
@@ -84,24 +86,30 @@ class BlindJugsGame : Game<BlindJugsParams, BlindJugsState, BlindJugsAction> {
             }
 
             is BlindJugsAction.Declare -> {
-                require(action.index in state.capacities.indices) {
-                    "jug index out of bounds: ${action.index}"
-                }
+                require(action.index in state.capacities.indices)
                 val won = state.volumes[action.index] == state.target
                 state.copy(declaredJug = action.index, volumesRevealed = !won)
             }
 
-            BlindJugsAction.GiveUp ->
+            BlindJugsAction.GiveUp -> {
                 state.copy(gaveUp = true, volumesRevealed = true)
+            }
         }
     }
 
     override fun outcome(state: BlindJugsState): Outcome =
         when {
-            state.gaveUp || state.moves > state.moveLimit -> Outcome.Lost
-            state.declaredJug != null ->
+            state.gaveUp || state.moves > state.moveLimit -> {
+                Outcome.Lost
+            }
+
+            state.declaredJug != null -> {
                 if (state.volumes[state.declaredJug] == state.target) Outcome.Won else Outcome.Lost
-            else -> Outcome.Playing
+            }
+
+            else -> {
+                Outcome.Playing
+            }
         }
 
     override fun metrics(state: BlindJugsState): Map<String, Int> =
@@ -142,6 +150,8 @@ class BlindJugsGame : Game<BlindJugsParams, BlindJugsState, BlindJugsAction> {
         const val MAX_LEVEL = 5
         const val MIN_CAPACITY = 3
         const val MAX_CAPACITY = 12
+
+        @JvmField
         val JUG_COUNT_VALUES = listOf(2, 3)
 
         private val LEVEL_JUG_COUNTS = listOf(2, 2, 2, 3, 3)

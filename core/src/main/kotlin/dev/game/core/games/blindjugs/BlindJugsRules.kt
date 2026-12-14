@@ -78,20 +78,28 @@ object BlindJugsRules {
             }
             for (step in steps) {
                 val next = applyStep(current, capacities, step)
-                if (visited.add(next)) {
-                    val nextDist = currentDist + 1
-                    depth[next] = nextDist
-                    parent[next] = current to step
-                    for (volume in next) {
-                        if (volume > 0 && volume !in capacities) {
-                            minDistances.putIfAbsent(volume, nextDist)
-                        }
-                    }
-                    queue.addLast(next)
-                }
+                if (!visited.add(next)) continue
+                val nextDist = currentDist + 1
+                depth[next] = nextDist
+                parent[next] = current to step
+                recordVolumes(next, capacities, nextDist, minDistances)
+                queue.addLast(next)
             }
         }
         return BfsResult(minDistances, null)
+    }
+
+    private fun recordVolumes(
+        volumes: List<Int>,
+        capacities: List<Int>,
+        distance: Int,
+        minDistances: MutableMap<Int, Int>,
+    ) {
+        for (volume in volumes) {
+            if (volume > 0 && volume !in capacities) {
+                minDistances.putIfAbsent(volume, distance)
+            }
+        }
     }
 
     private fun stepsFor(jugCount: Int): List<BlindJugsStep> =

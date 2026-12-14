@@ -9,6 +9,7 @@ class BlindJugsRulesTest {
     @Test
     fun `fill empty and pour update volumes accurately`() {
         val capacities = listOf(5, 3, 8)
+
         data class Case(
             val name: String,
             val start: List<Int>,
@@ -18,15 +19,50 @@ class BlindJugsRulesTest {
 
         val cases =
             listOf(
-                Case("fill empty jug", listOf(0, 0, 0), { v -> BlindJugsRules.fill(v, capacities, 0) }, listOf(5, 0, 0)),
-                Case("fill already full jug", listOf(5, 2, 0), { v -> BlindJugsRules.fill(v, capacities, 0) }, listOf(5, 2, 0)),
+                Case(
+                    "fill empty jug",
+                    listOf(0, 0, 0),
+                    { v -> BlindJugsRules.fill(v, capacities, 0) },
+                    listOf(5, 0, 0),
+                ),
+                Case(
+                    "fill already full jug",
+                    listOf(5, 2, 0),
+                    { v -> BlindJugsRules.fill(v, capacities, 0) },
+                    listOf(5, 2, 0),
+                ),
                 Case("empty filled jug", listOf(5, 2, 0), { v -> BlindJugsRules.empty(v, 0) }, listOf(0, 2, 0)),
                 Case("empty already empty jug", listOf(0, 2, 0), { v -> BlindJugsRules.empty(v, 0) }, listOf(0, 2, 0)),
-                Case("pour partial overflow into target", listOf(5, 0, 0), { v -> BlindJugsRules.pour(v, capacities, 0, 1) }, listOf(2, 3, 0)),
-                Case("pour total drain into larger jug", listOf(0, 3, 4), { v -> BlindJugsRules.pour(v, capacities, 1, 2) }, listOf(0, 0, 7)),
-                Case("pour from empty jug", listOf(0, 2, 0), { v -> BlindJugsRules.pour(v, capacities, 0, 1) }, listOf(0, 2, 0)),
-                Case("pour into already full jug", listOf(4, 3, 0), { v -> BlindJugsRules.pour(v, capacities, 0, 1) }, listOf(4, 3, 0)),
-                Case("pour jug into itself", listOf(4, 2, 0), { v -> BlindJugsRules.pour(v, capacities, 0, 0) }, listOf(4, 2, 0)),
+                Case(
+                    "pour partial overflow into target",
+                    listOf(5, 0, 0),
+                    { v -> BlindJugsRules.pour(v, capacities, 0, 1) },
+                    listOf(2, 3, 0),
+                ),
+                Case(
+                    "pour total drain into larger jug",
+                    listOf(0, 3, 4),
+                    { v -> BlindJugsRules.pour(v, capacities, 1, 2) },
+                    listOf(0, 0, 7),
+                ),
+                Case(
+                    "pour from empty jug",
+                    listOf(0, 2, 0),
+                    { v -> BlindJugsRules.pour(v, capacities, 0, 1) },
+                    listOf(0, 2, 0),
+                ),
+                Case(
+                    "pour into already full jug",
+                    listOf(4, 3, 0),
+                    { v -> BlindJugsRules.pour(v, capacities, 0, 1) },
+                    listOf(4, 3, 0),
+                ),
+                Case(
+                    "pour jug into itself",
+                    listOf(4, 2, 0),
+                    { v -> BlindJugsRules.pour(v, capacities, 0, 0) },
+                    listOf(4, 2, 0),
+                ),
             )
 
         cases.forEach { case ->

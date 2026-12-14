@@ -75,20 +75,24 @@ fun BlindJugsScreen(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Column(verticalArrangement = Arrangement.spacedBy(CARD_SPACING_DP.dp)) {
-            state.capacities.forEachIndexed { index, capacity ->
+            state.capacities.indices.forEach { index ->
                 JugCard(
+                    state = state,
                     index = index,
-                    capacity = capacity,
-                    volume = state.volumes[index],
-                    volumeRevealed = state.volumesRevealed,
                     selected = selectedJug == index,
                     enabled = !finished,
                     onClick = {
                         val current = selectedJug
                         selectedJug =
                             when (current) {
-                                null -> index
-                                index -> null
+                                null -> {
+                                    index
+                                }
+
+                                index -> {
+                                    null
+                                }
+
                                 else -> {
                                     onAction(BlindJugsAction.Pour(from = current, to = index))
                                     null
@@ -143,31 +147,19 @@ private fun Header(
 
 @Composable
 private fun JugCard(
+    state: BlindJugsState,
     index: Int,
-    capacity: Int,
-    volume: Int,
-    volumeRevealed: Boolean,
     selected: Boolean,
     enabled: Boolean,
     onClick: () -> Unit,
 ) {
+    val capacity = state.capacities[index]
     val selectedText =
-        stringResource(
-            if (selected) R.string.blind_jugs_jug_selected else R.string.blind_jugs_jug_unselected,
-        )
+        stringResource(if (selected) R.string.blind_jugs_jug_selected else R.string.blind_jugs_jug_unselected)
     val cardDescription = stringResource(R.string.blind_jugs_jug_description, index + 1, capacity)
-    val containerColor =
-        if (selected) {
-            MaterialTheme.colorScheme.primaryContainer
-        } else {
-            MaterialTheme.colorScheme.surfaceVariant
-        }
-    val borderColor =
-        if (selected) {
-            MaterialTheme.colorScheme.primary
-        } else {
-            MaterialTheme.colorScheme.outlineVariant
-        }
+    val colors = MaterialTheme.colorScheme
+    val containerColor = if (selected) colors.primaryContainer else colors.surfaceVariant
+    val borderColor = if (selected) colors.primary else colors.outlineVariant
     val borderWidth = if (selected) SELECTED_BORDER_DP.dp else UNSELECTED_BORDER_DP.dp
 
     Surface(
@@ -177,12 +169,10 @@ private fun JugCard(
         color = containerColor,
         border = BorderStroke(borderWidth, borderColor),
         modifier =
-            Modifier
-                .fillMaxWidth()
-                .semantics {
-                    contentDescription = cardDescription
-                    stateDescription = selectedText
-                },
+            Modifier.fillMaxWidth().semantics {
+                contentDescription = cardDescription
+                stateDescription = selectedText
+            },
     ) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(CARD_PADDING_DP.dp),
@@ -200,16 +190,13 @@ private fun JugCard(
                     style = MaterialTheme.typography.bodyMedium,
                 )
             }
-            Text(
-                text =
-                    if (volumeRevealed) {
-                        stringResource(R.string.blind_jugs_jug_volume_shown, volume)
-                    } else {
-                        stringResource(R.string.blind_jugs_jug_volume_hidden)
-                    },
-                style = MaterialTheme.typography.bodyLarge,
-                fontWeight = FontWeight.Medium,
-            )
+            val volumeText =
+                if (state.volumesRevealed) {
+                    stringResource(R.string.blind_jugs_jug_volume_shown, state.volumes[index])
+                } else {
+                    stringResource(R.string.blind_jugs_jug_volume_hidden)
+                }
+            Text(text = volumeText, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
         }
     }
 }
@@ -259,10 +246,17 @@ internal fun blindJugsReveal(params: BlindJugsParams): String? {
     val stepLabels =
         path.map { step ->
             when (step) {
-                is BlindJugsStep.Fill -> stringResource(R.string.blind_jugs_step_fill, step.index + 1)
-                is BlindJugsStep.Empty -> stringResource(R.string.blind_jugs_step_empty, step.index + 1)
-                is BlindJugsStep.Pour ->
+                is BlindJugsStep.Fill -> {
+                    stringResource(R.string.blind_jugs_step_fill, step.index + 1)
+                }
+
+                is BlindJugsStep.Empty -> {
+                    stringResource(R.string.blind_jugs_step_empty, step.index + 1)
+                }
+
+                is BlindJugsStep.Pour -> {
                     stringResource(R.string.blind_jugs_step_pour, step.from + 1, step.to + 1)
+                }
             }
         }
     return stringResource(

@@ -259,7 +259,7 @@
     <string name="blind_jugs_jug_volume_shown">Volume: %1$d L</string>
     <string name="blind_jugs_jug_selected">Selecionada</string>
     <string name="blind_jugs_jug_unselected">Não selecionada</string>
-    <string name="blind_jugs_jug_description">Jarra %1$d, capacidade %2$d litros</string>
+    <string name="blind_jugs_jug_description">Jarra %1$d, capacidade %2$d L</string>
     <string name="blind_jugs_fill">Encher</string>
     <string name="blind_jugs_empty">Esvaziar</string>
     <string name="blind_jugs_declare">Declarar alvo</string>
