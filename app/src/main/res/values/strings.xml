@@ -268,4 +268,16 @@
     <string name="blind_jugs_step_fill">Encher J%1$d</string>
     <string name="blind_jugs_step_empty">Esvaziar J%1$d</string>
     <string name="blind_jugs_step_pour">J%1$d → J%2$d</string>
+    <string name="inequalities_counter">Jogadas: %1$d</string>
+    <string name="inequalities_give_up">Desistir</string>
+    <string name="inequalities_empty">Vazia</string>
+    <string name="inequalities_notes">Notas %1$s</string>
+    <string name="inequalities_value">Valor %1$d</string>
+    <string name="inequalities_given">Valor %1$d, dada</string>
+    <string name="inequalities_repeated">%1$s, repetido</string>
+    <string name="inequalities_violated">%1$s, desigualdade violada</string>
+    <string name="inequalities_clue_desc">Desigualdade %1$s entre linha %2$d, coluna %3$d e linha %4$d, coluna %5$d</string>
+    <string name="inequalities_clue_violated">Violada</string>
+    <string name="inequalities_clue_open">Aberta</string>
+    <string name="inequalities_reveal">Gabarito:\n%1$s</string>
 </resources>

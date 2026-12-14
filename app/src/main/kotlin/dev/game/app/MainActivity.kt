@@ -19,6 +19,7 @@ import dev.game.app.ui.games.cornerqueen.cornerQueenPlayable
 import dev.game.app.ui.games.digitspan.digitSpanPlayable
 import dev.game.app.ui.games.flashmines.flashMinesPlayable
 import dev.game.app.ui.games.hiddencode.hiddenCodePlayable
+import dev.game.app.ui.games.inequalities.inequalitiesPlayable
 import dev.game.app.ui.games.lamps.lampsPlayable
 import dev.game.app.ui.games.latinblocks.latinBlocksPlayable
 import dev.game.app.ui.games.lightsout.lightsOutPlayable
@@ -67,6 +68,7 @@ val installedGames: List<PlayableGame<*, *, *>> =
         flashMinesPlayable,
         blindMazePlayable,
         blindJugsPlayable,
+        inequalitiesPlayable,
     )
 
 /**
