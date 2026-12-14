@@ -1,7 +1,7 @@
 ---
 id: T39
 title: Labirinto invisível
-status: in-progress
+status: review
 wave: 5
 branch: task/T39-blind-maze
 depends_on: ["[[T04 Fases de exibição e recordação]]", "[[T05 Grade e tabuleiro comum]]", "[[T22 Opções de partida]]"]
@@ -121,13 +121,17 @@ revela o labirinto inteiro. "Desistir" é `Lost`.
 ## Subtasks (one commit each)
 
 - [x] spec — `docs(T39): specify blind maze acceptance criteria`
-- [ ] tests — `test(T39): add failing tests for blind maze`
-- [ ] models — `feat(T39): add blind maze types`
-- [ ] behaviour — `feat(T39): implement blind maze`
-- [ ] quality — `chore(T39): pass check`
-- [ ] docs — `docs(T39): record blind maze log`
+- [x] tests — `test(T39): add failing tests for blind maze`
+- [x] models — `feat(T39): add blind maze types`
+- [x] behaviour — `feat(T39): implement blind maze`
+- [x] quality — `chore(T39): pass check`
+- [x] docs — `docs(T39): record blind maze log`
 
 ## Log
 
 - 2026-12-14 — Aceita pelo dono a partir de [[Segunda leva de jogos]] (N32).
 - 2026-12-14 — Spec refinado na fase 1: movimento por toque em casa ortogonal adjacente no `GridBoard` (sem D-pad separado), batida em parede já revelada ainda conta erro e perda ao exceder o limite revela o labirinto inteiro (`.batch/plan.md`).
+- 2026-12-14 — Implementados `BlindMazeRules` (adjacência ortogonal, consulta de paredes, validação de árvore geradora e caminho mínimo por BFS), `BlindMazeGame` (labirinto perfeito por DFS randomizada com `Rng`, regras de batidas e métricas `Lado`, `Passos`, `Batidas`), `BlindMazeScreen` (`FlashHost` + `GridBoard` com fase de memorização, borda externa, paredes batidas reveladas em destaque e revelação completa ao perder) e `blindMazeReveal` (`ADR-T10-1`).
+- 2026-12-14 — `./gradlew check` e `./gradlew koverVerify` verdes (`:core` em 100% e `:app` acima do limiar 98% — 98,03% de linhas no relatório XML — mantendo os limiares atuais). Adicionados dois testes em `BlindMazeScreenTest` (`Desistir` e `reveal`) e um caso desconexo em `BlindMazeGameTest` para cobrir os caminhos da tela e de busca.
+- 2026-12-14 — PENDENTE (testes instrumentados no aparelho): `./gradlew connectedDebugAndroidTest` (não roda no sandbox sem aparelho conectado).
+- 2026-12-14 — Manual checks: espessura do traço das paredes durante a exibição e após batida, e aparência do ícone `ic_game_blind_maze` na Home.
