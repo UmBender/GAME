@@ -1,7 +1,7 @@
 ---
 id: T43
 title: Arranha-céus
-status: in-progress
+status: review
 wave: 5
 branch: task/T43-skyscrapers
 depends_on: ["[[T22 Opções de partida]]", "[[T25 Quadrado latino com blocos]]"]
@@ -187,14 +187,18 @@ UNATTENDED CHOICE (espelhando T25 e T42 conforme `.batch/plan.md`):
 
 ## Subtasks (one commit each)
 
-- [ ] spec — `docs(T43): specify skyscrapers acceptance criteria`
-- [ ] tests — `test(T43): add failing tests for skyscrapers`
-- [ ] models — `feat(T43): add skyscrapers types`
-- [ ] behaviour — `feat(T43): implement skyscrapers`
-- [ ] quality — `chore(T43): pass check`
-- [ ] docs — `docs(T43): record skyscrapers log`
+- [x] spec — `docs(T43): specify skyscrapers acceptance criteria`
+- [x] tests — `test(T43): add failing tests for skyscrapers`
+- [x] models — `feat(T43): add skyscrapers types`
+- [x] behaviour — `feat(T43): implement skyscrapers`
+- [x] quality — `chore(T43): pass check`
+- [x] docs — `docs(T43): record skyscrapers log`
 
 ## Log
 
 - 2026-12-14 — Aceita pelo dono a partir de [[Segunda leva de jogos]] (N12).
 - 2026-12-14 — TEST REPAIR: `SkyscrapersGameTest > valid full grid wins`, a fixture `clues` tinha `bottom = [1, 2, 3, 2]` e `right = [1, 2, 3, 3]` em vez de `[1, 2, 2, 4]` para o quadrado `1234/2143/3412/4321`, contradizendo AC-1 (máximos estritos acumulados), AC-3 (`solves`) e AC-4 (grade completa válida vence).
+- 2026-12-14 — Implementados `SkyscrapersRules` (`visibleCount`, `allClues`, `clueStatus`, `violatedClues`, `solves`), `SkyscrapersGame` (gerador determinístico sobre `LatinSquare.generate`, dadas e pistas nas 4 bordas por nível, ações `Place`/`Note`/`Erase`/`GiveUp`, métricas `Tamanho`, `Jogadas`, `Conflitos`), `SkyscrapersScreen` (grade com pistas nas quatro bordas alinhadas a `GridBoard`, destaque de pistas `Aberta`/`Satisfeita`/`Violada` e conflitos latinos, `DigitPad` da T25) e `skyscrapersSolution` (`ADR-T10-1`).
+- 2026-12-14 — Qualidade (`ced2d1b`): extraído `keepClues` em `SkyscrapersGame` e ajustada formatação de `SkyscrapersScreen`; `./gradlew check koverVerify` (incluindo `:core:koverVerify`, `:app:koverVerify`, `ktlintCheck`, `detekt`, `lintDebug`, `assembleDebug` e `batchToolTest`) verde.
+- 2026-12-14 — PENDENTE (testes instrumentados no aparelho): `./gradlew connectedDebugAndroidTest` (não roda no sandbox sem aparelho conectado).
+- 2026-12-14 — Manual checks: alinhamento das pistas nas 4 bordas no 6 × 6 e aparência do ícone `ic_game_skyscrapers` na Home.
