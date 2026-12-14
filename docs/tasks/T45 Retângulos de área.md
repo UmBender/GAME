@@ -1,7 +1,7 @@
 ---
 id: T45
 title: Retângulos de área
-status: review
+status: done
 wave: 5
 branch: task/T45-area-rectangles
 depends_on: ["[[T05 Grade e tabuleiro comum]]", "[[T22 Opções de partida]]"]
@@ -167,3 +167,6 @@ UNATTENDED CHOICE (conforme `.batch/plan.md`):
 - 2026-12-14 — Qualidade (`dac3a17`): extração de `AreaRectHeader`, `handleCellTap` e constantes de paleta em `AreaRectScreen`, simplificação de `solves` em `AreaRectRules` (`ReturnCount`) e reuso de `Grid.requireInside` em `AreaRectGame`; `./gradlew check` e `./gradlew koverVerify` verdes (100% em `:core`, 98,17% em `:app`).
 - 2026-12-14 — PENDENTE (testes instrumentados no aparelho): `./gradlew connectedDebugAndroidTest` (não roda no sandbox sem aparelho conectado).
 - 2026-12-14 — Manual checks: legibilidade das bordas, preenchimento translúcido dos retângulos sobre a grade 8 × 8 e aparência do ícone `ic_game_area_rectangles` na Home.
+- 2026-12-14 — O dono pediu a integração das tasks do batch: status `done`,
+  integrada na `main`. As checagens manuais acima continuam abertas para
+  o dono conferir no celular.

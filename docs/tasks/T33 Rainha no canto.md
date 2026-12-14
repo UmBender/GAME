@@ -1,7 +1,7 @@
 ---
 id: T33
 title: Rainha no canto
-status: review
+status: done
 wave: 4
 branch: task/T33-corner-queen
 depends_on: ["[[T22 Opções de partida]]"]
@@ -163,3 +163,6 @@ resposta certa daquela posição para eventual extensão futura do contrato.
 - 2026-12-14 — `./gradlew check` e `koverVerify` verdes (`:core` em 100% e `:app` em 98,36% de cobertura de linhas, mantendo limiar 98 em `app/build.gradle.kts`).
 - 2026-12-14 — PENDENTE (testes instrumentados no aparelho): `./gradlew connectedDebugAndroidTest` (não roda no sandbox sem aparelho conectado).
 - 2026-12-14 — Manual checks: legibilidade do tabuleiro 25 × 25 no aparelho, sensação de tempo da dica de 3 s e aparência do ícone `ic_game_corner_queen` na Home.
+- 2026-12-14 — O dono pediu a integração das tasks do batch: status `done`,
+  integrada na `main`. A decisão pendente e as checagens manuais acima
+  continuam abertas para o dono conferir no celular.

@@ -1,7 +1,7 @@
 ---
 id: T40
 title: Jarras às cegas
-status: review
+status: done
 wave: 5
 branch: task/T40-blind-jugs
 depends_on: ["[[T22 Opções de partida]]"]
@@ -170,3 +170,6 @@ Tipos e assinaturas principais:
 - 2026-12-14 — `./gradlew check` e `./gradlew koverVerify` verdes no commit `99443c0` (`:core` em 100%, `:app` acima de 98%, `ktlintCheck`, `detekt`, `lintDebug`, `assembleDebug`, `batchToolTest`).
 - 2026-12-14 — PENDENTE (testes instrumentados no aparelho): `./gradlew connectedDebugAndroidTest` (não roda no sandbox sem aparelho conectado).
 - 2026-12-14 — Manual checks: ergonomia da interface de selecionar e despejar jarras, clareza do indicador de volume oculto (`Volume: ?`) e aparência do ícone `ic_game_blind_jugs` na Home.
+- 2026-12-14 — O dono pediu a integração das tasks do batch: status `done`,
+  integrada na `main`. A decisão pendente e as checagens manuais acima
+  continuam abertas para o dono conferir no celular.

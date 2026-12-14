@@ -1,7 +1,7 @@
 ---
 id: T32
 title: Sequência transformada
-status: review
+status: done
 wave: 4
 branch: task/T32-transformed-sequence
 depends_on: ["[[T22 Opções de partida]]"]
@@ -131,3 +131,6 @@ brevemente pelo relógio da partida (200 ms) como retorno visual.
 - 2026-12-14 — `./gradlew check` e `./gradlew koverVerify` verdes: `:core` em 100% de cobertura de linhas e `:app` em 98,26% (limiar em `app/build.gradle.kts` elevado de 97 para 98).
 - 2026-12-14 — PENDENTE (testes instrumentados no aparelho): `./gradlew connectedDebugAndroidTest` (não roda no sandbox sem aparelho conectado).
 - 2026-12-14 — Manual checks: sensação de tempo dos flashes (600/250 ms e 500/200 ms), legibilidade do enunciado de transformação acima da grade e aparência do ícone `ic_game_transformed_sequence` na Home.
+- 2026-12-14 — O dono pediu a integração das tasks do batch: status `done`,
+  integrada na `main`. As checagens manuais acima continuam abertas para
+  o dono conferir no celular.

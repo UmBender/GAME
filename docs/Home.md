@@ -58,20 +58,20 @@ lógica, escolhidos pelo menor custo de implementação). Segunda leva em
 | T29 | [[T29 Robôs deslizantes]] (lógica) | 4 | T22 | done |
 | T30 | [[T30 Lâmpadas]] (lógica) | 4 | T22 | done |
 | T31 | [[T31 Pares ocultos]] (memória) | 4 | T22 | done |
-| T32 | [[T32 Sequência transformada]] (memória) | 4 | T22 | review |
-| T33 | [[T33 Rainha no canto]] (lógica) | 4 | T22 | review |
+| T32 | [[T32 Sequência transformada]] (memória) | 4 | T22 | done |
+| T33 | [[T33 Rainha no canto]] (lógica) | 4 | T22 | done |
 | T34 | [[T34 Campo minado sem chute]] (lógica) | 4 | T22 | done |
 | T35 | [[T35 Rotação não perde a partida]] (correção) | 4 | T02 | done |
 | T36 | [[T36 Layout dos jogos em tablet]] (correção) | 4 | T35 | ready |
 | T37 | [[T37 N-back aritmético]] (memória) | 5 | T09, T22 | ready |
-| T38 | [[T38 Campo minado relâmpago]] (memória) | 5 | T04, T05, T22 | review |
-| T39 | [[T39 Labirinto invisível]] (memória) | 5 | T04, T05, T22 | review |
-| T40 | [[T40 Jarras às cegas]] (memória) | 5 | T22 | review |
+| T38 | [[T38 Campo minado relâmpago]] (memória) | 5 | T04, T05, T22 | done |
+| T39 | [[T39 Labirinto invisível]] (memória) | 5 | T04, T05, T22 | done |
+| T40 | [[T40 Jarras às cegas]] (memória) | 5 | T22 | done |
 | T41 | [[T41 Passeio do cavalo]] (lógica) | 5 | T05, T22 | ready |
-| T42 | [[T42 Desigualdades]] (lógica) | 5 | T22, T25 | review |
-| T43 | [[T43 Arranha-céus]] (lógica) | 5 | T22, T25 | review |
-| T44 | [[T44 Barracas e árvores]] (lógica) | 5 | T05, T22 | review |
-| T45 | [[T45 Retângulos de área]] (lógica) | 5 | T05, T22 | review |
+| T42 | [[T42 Desigualdades]] (lógica) | 5 | T22, T25 | done |
+| T43 | [[T43 Arranha-céus]] (lógica) | 5 | T22, T25 | done |
+| T44 | [[T44 Barracas e árvores]] (lógica) | 5 | T05, T22 | done |
+| T45 | [[T45 Retângulos de área]] (lógica) | 5 | T05, T22 | done |
 
 Ordem de implementação, com a justificativa de cada posição:
 [[Primeira leva de jogos#Ordem de implementação]]. Resumo da onda 3: T10,

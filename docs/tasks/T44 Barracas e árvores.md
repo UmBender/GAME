@@ -1,7 +1,7 @@
 ---
 id: T44
 title: Barracas e árvores
-status: review
+status: done
 wave: 5
 branch: task/T44-tents
 depends_on: ["[[T05 Grade e tabuleiro comum]]", "[[T22 Opções de partida]]"]
@@ -181,3 +181,6 @@ UNATTENDED CHOICE (conforme `.batch/plan.md`):
 - 2026-12-14 — Qualidade (`a498670`): refatoração de `clueStyle` e `cellDescription` em `TentsScreen`, movimentação de `orthogonalNeighbors` e `augment` para funções privadas de arquivo em `TentsRules` (`TooManyFunctions` do detekt), adição de `TentsDrawingTest` (cobertura de desenho nativo e pistas ocultas em `:app`, 98,25%) e cobertura complementar de `rowTentCounts`/`colTentCounts`/`treeCount`/validação de dimensões em `:core` (100%); `./gradlew check koverVerify` verde.
 - 2026-12-14 — PENDENTE (testes instrumentados no aparelho): `./gradlew connectedDebugAndroidTest` (não roda no sandbox sem aparelho conectado).
 - 2026-12-14 — Manual checks: alinhamento das pistas nas bordas esquerda/topo no 10 × 10, legibilidade dos desenhos de árvore/barraca/grama e aparência do ícone `ic_game_tents` na Home.
+- 2026-12-14 — O dono pediu a integração das tasks do batch: status `done`,
+  integrada na `main`. As checagens manuais acima continuam abertas para
+  o dono conferir no celular.

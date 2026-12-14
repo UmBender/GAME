@@ -1,7 +1,7 @@
 ---
 id: T42
 title: Desigualdades
-status: review
+status: done
 wave: 5
 branch: task/T42-inequalities
 depends_on: ["[[T22 Opções de partida]]", "[[T25 Quadrado latino com blocos]]"]
@@ -181,3 +181,6 @@ UNATTENDED CHOICE (espelhando T25 e T26 conforme `.batch/plan.md`):
 - 2026-12-14 — `./gradlew check` (incluindo `:app:koverVerify` e `:core:koverVerify`, `ktlintCheck`, `detekt`, `lintDebug`, `assembleDebug` e `batchToolTest`) verde no commit `ac598b1`.
 - 2026-12-14 — PENDENTE (testes instrumentados no aparelho): `./gradlew connectedDebugAndroidTest` (não roda no sandbox sem aparelho conectado).
 - 2026-12-14 — Manual checks: legibilidade dos sinais de desigualdade entre casas no 7 × 7, destaque de conflitos e desigualdades violadas e aparência do ícone `ic_game_inequalities` na Home.
+- 2026-12-14 — O dono pediu a integração das tasks do batch: status `done`,
+  integrada na `main`. As checagens manuais acima continuam abertas para
+  o dono conferir no celular.

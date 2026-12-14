@@ -1,7 +1,7 @@
 ---
 id: T38
 title: Campo minado relâmpago
-status: review
+status: done
 wave: 5
 branch: task/T38-flash-mines
 depends_on: ["[[T04 Fases de exibição e recordação]]", "[[T05 Grade e tabuleiro comum]]", "[[T22 Opções de partida]]"]
@@ -129,3 +129,6 @@ casa segura da última linha vence. "Desistir" é `Lost`.
 - 2026-12-14 — `./gradlew check` e `./gradlew koverVerify` verdes (`:core` em 100% e `:app` em 98,19% de cobertura de linhas, mantendo limiar 98 em `app/build.gradle.kts`).
 - 2026-12-14 — PENDENTE (testes instrumentados no aparelho): `./gradlew connectedDebugAndroidTest` (não roda no sandbox sem aparelho conectado).
 - 2026-12-14 — Manual checks: visibilidade do relâmpago das minas, contraste da trilha percorrida e aparência do ícone `ic_game_flash_mines` na Home.
+- 2026-12-14 — O dono pediu a integração das tasks do batch: status `done`,
+  integrada na `main`. As checagens manuais acima continuam abertas para
+  o dono conferir no celular.

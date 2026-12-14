@@ -1,7 +1,7 @@
 ---
 id: T43
 title: Arranha-céus
-status: review
+status: done
 wave: 5
 branch: task/T43-skyscrapers
 depends_on: ["[[T22 Opções de partida]]", "[[T25 Quadrado latino com blocos]]"]
@@ -202,3 +202,6 @@ UNATTENDED CHOICE (espelhando T25 e T42 conforme `.batch/plan.md`):
 - 2026-12-14 — Qualidade (`ced2d1b`): extraído `keepClues` em `SkyscrapersGame` e ajustada formatação de `SkyscrapersScreen`; `./gradlew check koverVerify` (incluindo `:core:koverVerify`, `:app:koverVerify`, `ktlintCheck`, `detekt`, `lintDebug`, `assembleDebug` e `batchToolTest`) verde.
 - 2026-12-14 — PENDENTE (testes instrumentados no aparelho): `./gradlew connectedDebugAndroidTest` (não roda no sandbox sem aparelho conectado).
 - 2026-12-14 — Manual checks: alinhamento das pistas nas 4 bordas no 6 × 6 e aparência do ícone `ic_game_skyscrapers` na Home.
+- 2026-12-14 — O dono pediu a integração das tasks do batch: status `done`,
+  integrada na `main`. As checagens manuais acima continuam abertas para
+  o dono conferir no celular.
