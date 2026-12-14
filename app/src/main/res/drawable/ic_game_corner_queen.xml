@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Game icon (ADR-T21-1): simple crown with three arrows (left, down, diagonal) toward a marked corner. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:fillColor="#FF263238"
+        android:pathData="M10,0h28a10,10 0,0 1,10 10v28a10,10 0,0 1,-10 10h-28a10,10 0,0 1,-10 -10v-28a10,10 0,0 1,10 -10z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M27,15 L26,8 L30.5,12 L33.5,7 L36.5,12 L41,8 L40,15 Z M27,16 h13 v2.2 h-13 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M24,11.5 h-10 v-2.5 l-5,3.5 l5,3.5 v-2.5 h10 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M33.5,21 v13 h-2.5 l3.5,5 l3.5,-5 h-2.5 v-13 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M25.8,18.8 L20.3,24.3 L19,23 L18,28 L23,27 L21.7,25.7 L27.2,20.2 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M8,31 h8 a1,1 0,0 1,1 1 v8 a1,1 0,0 1,-1 1 h-8 a1,1 0,0 1,-1 -1 v-8 a1,1 0,0 1,1 -1 Z M9.5,33.5 v5 h5 v-5 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M10.75,34.75 h2.5 v2.5 h-2.5 Z" />
+</vector>

@@ -59,7 +59,7 @@ lógica, escolhidos pelo menor custo de implementação). Segunda leva em
 | T30 | [[T30 Lâmpadas]] (lógica) | 4 | T22 | done |
 | T31 | [[T31 Pares ocultos]] (memória) | 4 | T22 | done |
 | T32 | [[T32 Sequência transformada]] (memória) | 4 | T22 | review |
-| T33 | [[T33 Rainha no canto]] (lógica) | 4 | T22 | todo |
+| T33 | [[T33 Rainha no canto]] (lógica) | 4 | T22 | review |
 | T34 | [[T34 Campo minado sem chute]] (lógica) | 4 | T22 | done |
 | T35 | [[T35 Rotação não perde a partida]] (correção) | 4 | T02 | done |
 | T36 | [[T36 Layout dos jogos em tablet]] (correção) | 4 | T35 | ready |
