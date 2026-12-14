@@ -15,5 +15,21 @@ enum class SequenceTransform {
     fun apply(
         sequence: List<Cell>,
         side: Int,
-    ): List<Cell> = TODO()
+    ): List<Cell> {
+        val mapped = sequence.map { mapCell(it, side) }
+        return when (this) {
+            NONE, MIRROR_HORIZONTAL, ROTATE_90_CW -> mapped
+            REVERSE, MIRROR_AND_REVERSE -> mapped.reversed()
+        }
+    }
+
+    private fun mapCell(
+        cell: Cell,
+        side: Int,
+    ): Cell =
+        when (this) {
+            NONE, REVERSE -> cell
+            MIRROR_HORIZONTAL, MIRROR_AND_REVERSE -> Cell(cell.row, side - 1 - cell.col)
+            ROTATE_90_CW -> Cell(cell.col, side - 1 - cell.row)
+        }
 }

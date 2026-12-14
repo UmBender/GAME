@@ -22,9 +22,15 @@ data class SequenceParams(
     val target: Int get() = sequence.size
     val rounds: Int get() = roundTransforms.size
 
-    fun shownForRound(roundIndex: Int): List<Cell> = TODO()
+    fun shownForRound(roundIndex: Int): List<Cell> {
+        require(roundIndex in 0 until rounds) { "round index must be in 0 until $rounds: $roundIndex" }
+        return sequence.take(roundIndex + SequenceGame.INITIAL_LENGTH)
+    }
 
-    fun expectedForRound(roundIndex: Int): List<Cell> = TODO()
+    fun expectedForRound(roundIndex: Int): List<Cell> {
+        val shown = shownForRound(roundIndex)
+        return roundTransforms[roundIndex].apply(shown, side)
+    }
 
     override val initialState: SequenceState
         get() =
