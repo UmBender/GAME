@@ -230,4 +230,11 @@ class MainActivityTest {
 
         compose.onNodeWithText("Jarras às cegas").assertIsDisplayed()
     }
+
+    @Test
+    fun `main activity lists inequalities under logic`() {
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Desigualdades"))
+
+        compose.onNodeWithText("Desigualdades").assertIsDisplayed()
+    }
 }
