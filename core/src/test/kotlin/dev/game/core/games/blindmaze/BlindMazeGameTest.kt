@@ -15,7 +15,8 @@ import org.junit.jupiter.api.Test
 class BlindMazeGameTest {
     private val game = BlindMazeGame()
 
-    // 5x5 snake perfect maze: horizontal rows open; vertical passages at (0,4)-(1,4), (1,0)-(2,0), (2,4)-(3,4), (3,0)-(4,0).
+    // 5x5 snake perfect maze: horizontal rows open;
+    // vertical passages at (0,4)-(1,4), (1,0)-(2,0), (2,4)-(3,4), (3,0)-(4,0).
     private val literalWalls =
         setOf(
             MazeWall.between(Cell(0, 0), Cell(1, 0)),
@@ -231,6 +232,15 @@ class BlindMazeGameTest {
         BlindMazeRules.hasWall(literalWalls, Cell(0, 0), Cell(0, 1)) shouldBe false
         BlindMazeRules.findPath(0, Cell(0, 0), Cell(0, 0), emptySet()) shouldBe null
         BlindMazeRules.findPath(1, Cell(0, 0), Cell(0, 0), emptySet()) shouldBe listOf(Cell(0, 0))
+        BlindMazeRules.findPath(
+            2,
+            Cell(0, 0),
+            Cell(1, 1),
+            setOf(
+                MazeWall.between(Cell(0, 0), Cell(0, 1)),
+                MazeWall.between(Cell(0, 0), Cell(1, 0)),
+            ),
+        ) shouldBe null
         BlindMazeRules.findPath(5, Cell(0, 0), Cell(4, 4), literalWalls) shouldBe listOf(Cell(0, 0)) + snakePath
         MazeWall.between(Cell(1, 0), Cell(0, 0)) shouldBe MazeWall(Cell(0, 0), Cell(1, 0))
         shouldThrow<IllegalArgumentException> { MazeWall(Cell(0, 0), Cell(1, 1)) }

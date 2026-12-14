@@ -1,6 +1,7 @@
 package dev.game.app.ui.games.blindmaze
 
 import androidx.activity.ComponentActivity
+import androidx.compose.material3.Text
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
@@ -176,6 +177,31 @@ class BlindMazeScreenTest {
         assertEquals(listOf(MatchResult.Lost), records.map { it.result })
         compose.onNodeWithText("Batidas restantes: 0").assertIsDisplayed()
         assertCellStateContains(otherWall.first, "paredes:")
+    }
+
+    @Test
+    fun `giving up finishes the match as lost`() {
+        startMatch(level = 1, seed = SEED)
+
+        compose.onNodeWithText("Desistir").performClick()
+        frame()
+
+        assertEquals(listOf(MatchResult.Lost), records.map { it.result })
+    }
+
+    @Test
+    fun `reveal shows shortest path from start to exit`() {
+        val params = game.generate(level = 1, seed = SEED)
+        val path = BlindMazeRules.findPath(params.side, params.start, params.exit, params.walls)!!
+        val expected = "Caminho até a saída: " + path.joinToString(" → ") { "(${it.row + 1}, ${it.col + 1})" }
+        var revealed = ""
+
+        compose.setContent {
+            revealed = blindMazePlayable.reveal(params).orEmpty()
+            Text(revealed)
+        }
+
+        assertEquals(expected, revealed)
     }
 
     private fun expectedBaseLabel(

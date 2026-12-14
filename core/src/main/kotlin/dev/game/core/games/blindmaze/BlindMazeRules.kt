@@ -23,10 +23,11 @@ object BlindMazeRules {
         side: Int,
         walls: Set<MazeWall>,
     ): Boolean {
-        if (side <= 0) return false
-        if (walls.size != (side - 1) * (side - 1)) return false
-        if (!walls.all { isInside(it.first, side) && isInside(it.second, side) }) return false
-        return reachableCount(side, Cell(0, 0), walls) == side * side
+        val validShape =
+            side > 0 &&
+                walls.size == (side - 1) * (side - 1) &&
+                walls.all { isInside(it.first, side) && isInside(it.second, side) }
+        return validShape && reachableCount(side, Cell(0, 0), walls) == side * side
     }
 
     /** Shortest open path from [start] to [goal] on a [side] × [side] grid avoiding [walls], or null if none. */
@@ -35,26 +36,12 @@ object BlindMazeRules {
         start: Cell,
         goal: Cell,
         walls: Set<MazeWall>,
-    ): List<Cell>? {
-        if (side <= 0 || !isInside(start, side) || !isInside(goal, side)) return null
-        if (start == goal) return listOf(start)
-        val queue = ArrayDeque<Cell>()
-        val parent = HashMap<Cell, Cell?>()
-        queue.addLast(start)
-        parent[start] = null
-
-        while (queue.isNotEmpty()) {
-            val current = queue.removeFirst()
-            for (next in orthogonalNeighbors(current, side)) {
-                if (next !in parent && !hasWall(walls, current, next)) {
-                    parent[next] = current
-                    if (next == goal) return reconstructPath(next, parent)
-                    queue.addLast(next)
-                }
-            }
+    ): List<Cell>? =
+        when {
+            side <= 0 || !isInside(start, side) || !isInside(goal, side) -> null
+            start == goal -> listOf(start)
+            else -> bfsPath(side, start, goal, walls)
         }
-        return null
-    }
 
     /** Orthogonal neighbors of [cell] inside a [side] × [side] grid. */
     internal fun orthogonalNeighbors(
@@ -68,6 +55,30 @@ object BlindMazeRules {
             if (cell.row > 0) add(Cell(cell.row - 1, cell.col))
         }
 
+    private fun bfsPath(
+        side: Int,
+        start: Cell,
+        goal: Cell,
+        walls: Set<MazeWall>,
+    ): List<Cell>? {
+        val queue = ArrayDeque<Cell>()
+        val parent = HashMap<Cell, Cell?>()
+        queue.addLast(start)
+        parent[start] = null
+
+        while (queue.isNotEmpty()) {
+            val current = queue.removeFirst()
+            val openNeighbors =
+                orthogonalNeighbors(current, side).filter { it !in parent && !hasWall(walls, current, it) }
+            for (next in openNeighbors) {
+                parent[next] = current
+                if (next == goal) return reconstructPath(next, parent)
+                queue.addLast(next)
+            }
+        }
+        return null
+    }
+
     private fun reachableCount(
         side: Int,
         start: Cell,
@@ -80,11 +91,11 @@ object BlindMazeRules {
 
         while (queue.isNotEmpty()) {
             val current = queue.removeFirst()
-            for (next in orthogonalNeighbors(current, side)) {
-                if (next !in visited && !hasWall(walls, current, next)) {
-                    visited.add(next)
-                    queue.addLast(next)
-                }
+            val openNeighbors =
+                orthogonalNeighbors(current, side).filter { it !in visited && !hasWall(walls, current, it) }
+            for (next in openNeighbors) {
+                visited.add(next)
+                queue.addLast(next)
             }
         }
         return visited.size

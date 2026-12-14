@@ -190,8 +190,7 @@ private fun MazeCell(
                     memorizing = memorizing,
                     perimeterColor = colors.onSurface,
                     revealedColor = colors.error,
-                )
-                .clip(shape)
+                ).clip(shape)
                 .background(fill)
                 .semantics { stateDescription = description },
         contentAlignment = Alignment.Center,
@@ -267,42 +266,65 @@ private fun Modifier.mazeWalls(
     memorizing: Boolean,
     perimeterColor: Color,
     revealedColor: Color,
-): Modifier =
-    drawBehind {
+): Modifier {
+    val lines =
+        mazeWallLines(
+            cell = cell,
+            side = side,
+            visibleWalls = visibleWalls,
+            revealedWalls = revealedWalls,
+            memorizing = memorizing,
+            perimeterColor = perimeterColor,
+            revealedColor = revealedColor,
+        )
+    return drawBehind {
         val gap = CELL_GAP_DP.dp.toPx()
         val stroke = WALL_STROKE_DP.dp.toPx()
         val outer = Size(size.width + 2 * gap, size.height + 2 * gap)
 
-        fun at(
-            x: Float,
-            y: Float,
-        ): Offset = Offset(x * outer.width - gap, y * outer.height - gap)
+        fun at(corner: Offset): Offset = Offset(corner.x * outer.width - gap, corner.y * outer.height - gap)
 
-        val topLeft = at(0f, 0f)
-        val topRight = at(1f, 0f)
-        val bottomLeft = at(0f, 1f)
-        val bottomRight = at(1f, 1f)
+        lines.forEach { (from, to, color) ->
+            drawLine(color, at(from), at(to), stroke, cap = StrokeCap.Square)
+        }
+    }
+}
 
-        val edges =
-            listOf(
-                EdgeSpec(cell.row - 1, cell.col, cell.row == 0, topLeft, topRight),
-                EdgeSpec(cell.row + 1, cell.col, cell.row == side - 1, bottomLeft, bottomRight),
-                EdgeSpec(cell.row, cell.col - 1, cell.col == 0, topLeft, bottomLeft),
-                EdgeSpec(cell.row, cell.col + 1, cell.col == side - 1, topRight, bottomRight),
-            )
-        for (edge in edges) {
-            if (edge.isPerimeter) {
-                drawLine(perimeterColor, edge.from, edge.to, stroke, cap = StrokeCap.Square)
+@Suppress("LongParameterList")
+private fun mazeWallLines(
+    cell: Cell,
+    side: Int,
+    visibleWalls: Set<MazeWall>,
+    revealedWalls: Set<MazeWall>,
+    memorizing: Boolean,
+    perimeterColor: Color,
+    revealedColor: Color,
+): List<Triple<Offset, Offset, Color>> {
+    val topLeft = Offset(0f, 0f)
+    val topRight = Offset(1f, 0f)
+    val bottomLeft = Offset(0f, 1f)
+    val bottomRight = Offset(1f, 1f)
+    val specs =
+        listOf(
+            EdgeSpec(cell.row - 1, cell.col, cell.row == 0, topLeft, topRight),
+            EdgeSpec(cell.row + 1, cell.col, cell.row == side - 1, bottomLeft, bottomRight),
+            EdgeSpec(cell.row, cell.col - 1, cell.col == 0, topLeft, bottomLeft),
+            EdgeSpec(cell.row, cell.col + 1, cell.col == side - 1, topRight, bottomRight),
+        )
+    return specs.mapNotNull { edge ->
+        if (edge.isPerimeter) {
+            Triple(edge.from, edge.to, perimeterColor)
+        } else {
+            val wall = MazeWall.between(cell, Cell(edge.neighborRow, edge.neighborCol))
+            if (wall in visibleWalls) {
+                val color = if (!memorizing && wall in revealedWalls) revealedColor else perimeterColor
+                Triple(edge.from, edge.to, color)
             } else {
-                val neighbor = Cell(edge.neighborRow, edge.neighborCol)
-                val wall = MazeWall.between(cell, neighbor)
-                if (wall in visibleWalls) {
-                    val wallColor = if (!memorizing && wall in revealedWalls) revealedColor else perimeterColor
-                    drawLine(wallColor, edge.from, edge.to, stroke, cap = StrokeCap.Square)
-                }
+                null
             }
         }
     }
+}
 
 private data class EdgeSpec(
     val neighborRow: Int,
