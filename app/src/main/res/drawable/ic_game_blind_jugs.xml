@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Game icon (ADR-T21-1): two jugs pouring one into another with a question mark. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:fillColor="#FF0D47A1"
+        android:pathData="M10,0h28a10,10 0,0 1,10 10v28a10,10 0,0 1,-10 10h-28a10,10 0,0 1,-10 -10v-28a10,10 0,0 1,10 -10z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M8,14L14,8L22,16L16,22Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M21,16L26,20L25,23L23,21L20,18Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M23,22h16v2.5h-16zM24,24.5h2.5v13.5h-2.5zM35.5,24.5h2.5v13.5h-2.5zM24,37.5h14v2.5h-14zM38,26h3v8h-3v-2h1.2v-4h-1.2z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M29,28.5c0,-1.5 1.1,-2.5 2.5,-2.5s2.5,1 2.5,2.5c0,1.1 -0.8,1.7 -1.5,2.2c-0.5,0.4 -0.5,0.8 -0.5,1.5h-1.8c0,-1.1 0.3,-1.8 1,-2.3c0.6,-0.4 1,-0.8 1,-1.4c0,-0.6 -0.4,-1 -0.9,-1s-0.9,0.4 -0.9,1zM30.1,33.8h1.8v1.8h-1.8z" />
+</vector>
