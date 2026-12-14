@@ -201,4 +201,18 @@
     <string name="mines_flag">bandeira</string>
     <string name="mines_empty">vazia</string>
     <string name="mines_mine">mina</string>
+    <string name="sequence_round">Rodada %1$d / %2$d</string>
+    <string name="sequence_taps">Toques: %1$d / %2$d</string>
+    <string name="sequence_give_up">Desistir</string>
+    <string name="sequence_lit">Acesa</string>
+    <string name="sequence_dark">Apagada</string>
+    <string name="sequence_tapped">Tocada</string>
+    <string name="sequence_transform_none">Repita na ordem</string>
+    <string name="sequence_transform_reverse">Repita invertido</string>
+    <string name="sequence_transform_mirror">Repita espelhado</string>
+    <string name="sequence_transform_rotate">Repita girado 90°</string>
+    <string name="sequence_transform_mirror_reverse">Repita espelhado e invertido</string>
+    <string name="sequence_reveal_uniform">Sequência esperada (%1$s):\n%2$s</string>
+    <string name="sequence_reveal_mixed">Sequência esperada:\n%1$s</string>
+    <string name="sequence_reveal_round">Rodada %1$d (%2$s): %3$s</string>
 </resources>
