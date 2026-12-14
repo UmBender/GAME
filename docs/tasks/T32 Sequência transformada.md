@@ -1,7 +1,7 @@
 ---
 id: T32
 title: Sequência transformada
-status: in-progress
+status: review
 wave: 4
 branch: task/T32-transformed-sequence
 depends_on: ["[[T22 Opções de partida]]"]
@@ -114,12 +114,12 @@ brevemente pelo relógio da partida (200 ms) como retorno visual.
 
 ## Subtasks (one commit each)
 
-- [ ] spec — `docs(T32): specify transformed sequence acceptance criteria`
-- [ ] tests — `test(T32): add failing tests for transformed sequence`
-- [ ] models — `feat(T32): add transformed sequence types`
-- [ ] behaviour — `feat(T32): implement transformed sequence`
-- [ ] quality — `chore(T32): pass check`
-- [ ] docs — `docs(T32): record transformed sequence log`
+- [x] spec — `docs(T32): specify transformed sequence acceptance criteria`
+- [x] tests — `test(T32): add failing tests for transformed sequence`
+- [x] models — `feat(T32): add transformed sequence types`
+- [x] behaviour — `feat(T32): implement transformed sequence`
+- [x] quality — `chore(T32): pass check`
+- [x] docs — `docs(T32): record transformed sequence log`
 
 ## Log
 
@@ -127,3 +127,7 @@ brevemente pelo relógio da partida (200 ms) como retorno visual.
 - 2026-12-14 — Spec refinado para a implementação: revelação via `PlayableGame.reveal` ([[ADR-T10-1 Games reveal text on the result screen]]), sorteio uniforme das 5 transformações no nível 6 e retorno visual do toque de 200 ms pelo relógio da partida.
 - 2026-12-14 — TEST REPAIR: `SequenceGeneratorPropTest > sequence fits the grid without immediate repeats for any seed and level`, faltavam parênteses em `(0 until expectedSide)` ao passar para `shouldBeInRange`, AC-2.
 - 2026-12-14 — BLOCKED (batch, env): Faltam `ANDROID_HOME` (ausente no ambiente do sandbox e sem `local.properties`) e o componente `build-tools;36.0.0` em `/home/bender/.local/share/android-sdk` (apenas `35.0.0` e `37.0.0` estão instalados, e a pasta da SDK é só leitura no sandbox). Tentado `./gradlew :core:compileKotlin :core:compileTestKotlin compileDebugKotlin compileDebugUnitTestKotlin` com e sem `ANDROID_HOME=/home/bender/.local/share/android-sdk`: `:core` compila, mas `:app:compileDebugKotlin` falha tentando instalar `build-tools;36.0.0`. Correção recomendada: instalar `build-tools;36.0.0` via `sdkmanager "build-tools;36.0.0"` (ou criar `local.properties` / fixar `buildToolsVersion = "37.0.0"` na `main` se for a intenção do [[ADR-T01-2 Compile against SDK 37]]) e rodar `./gradlew check` na `main` antes de retomar o batch.
+- 2026-12-14 — Desbloqueada após merge da `main` (`buildToolsVersion = "37.0.0"` e ajustes do sandbox). Implementados `SequenceTransform`, `SequenceParams`, `SequenceState`, `SequenceGame` e `SequenceScreen` (com fases da T04, retorno visual de 200 ms pelo relógio e revelação da resposta esperada via `PlayableGame.reveal`). Sem desvios do spec.
+- 2026-12-14 — `./gradlew check` e `./gradlew koverVerify` verdes: `:core` em 100% de cobertura de linhas e `:app` em 98,26% (limiar em `app/build.gradle.kts` elevado de 97 para 98).
+- 2026-12-14 — PENDENTE (testes instrumentados no aparelho): `./gradlew connectedDebugAndroidTest` (não roda no sandbox sem aparelho conectado).
+- 2026-12-14 — Manual checks: sensação de tempo dos flashes (600/250 ms e 500/200 ms), legibilidade do enunciado de transformação acima da grade e aparência do ícone `ic_game_transformed_sequence` na Home.
