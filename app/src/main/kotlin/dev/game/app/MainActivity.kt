@@ -13,6 +13,7 @@ import dev.game.app.ui.games.binary.binaryBlitzPlayable
 import dev.game.app.ui.games.bridges.bridgesPlayable
 import dev.game.app.ui.games.cages.cagesPlayable
 import dev.game.app.ui.games.chimp.chimpPlayable
+import dev.game.app.ui.games.cornerqueen.cornerQueenPlayable
 import dev.game.app.ui.games.digitspan.digitSpanPlayable
 import dev.game.app.ui.games.hiddencode.hiddenCodePlayable
 import dev.game.app.ui.games.lamps.lampsPlayable
@@ -59,6 +60,7 @@ val installedGames: List<PlayableGame<*, *, *>> =
         robotsPlayable,
         hiddenPairsPlayable,
         transformedSequencePlayable,
+        cornerQueenPlayable,
     )
 
 /**

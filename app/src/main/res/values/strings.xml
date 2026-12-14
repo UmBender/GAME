@@ -215,4 +215,14 @@
     <string name="sequence_reveal_uniform">Sequência esperada (%1$s):\n%2$s</string>
     <string name="sequence_reveal_mixed">Sequência esperada:\n%1$s</string>
     <string name="sequence_reveal_round">Rodada %1$d (%2$s): %3$s</string>
+    <string name="corner_queen_your_turn">Sua vez</string>
+    <string name="corner_queen_app_turn">Vez do app</string>
+    <string name="corner_queen_give_up">Desistir</string>
+    <string name="corner_queen_moves">Lances: %1$d</string>
+    <string name="corner_queen_cell_queen">Rainha</string>
+    <string name="corner_queen_cell_corner">Canto</string>
+    <string name="corner_queen_cell_reachable">Alcançável</string>
+    <string name="corner_queen_cell_cold">Casa fria</string>
+    <string name="corner_queen_cell_empty">Vazia</string>
+    <string name="corner_queen_reveal">Da posição (%1$d, %2$d), um lance vencedor era (%3$d, %4$d).</string>
 </resources>
