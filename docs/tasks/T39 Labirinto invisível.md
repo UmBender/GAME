@@ -1,7 +1,7 @@
 ---
 id: T39
 title: Labirinto invisível
-status: ready
+status: review
 wave: 5
 branch: task/T39-blind-maze
 depends_on: ["[[T04 Fases de exibição e recordação]]", "[[T05 Grade e tabuleiro comum]]", "[[T22 Opções de partida]]"]
@@ -51,38 +51,49 @@ sumirem, e sempre existe caminho da entrada à saída.
 
 Partida: fase de exibição (paredes visíveis, toques ignorados) → fase de
 navegação (paredes ocultas, exceto borda externa e paredes já batidas).
-O jogador move tocando uma casa ortogonal adjacente (ou botões
-direcionais). Se não houver parede entre a casa atual e a vizinha,
-avança; se houver parede, permanece na casa, revela aquela parede e soma
-1 erro. Chegar à saída vence; ultrapassar o limite de batidas perde e
+O jogador move tocando uma casa ortogonal adjacente. Toques fora do
+tabuleiro lançam erro e toques em casas não adjacentes são ignorados. Se
+não houver parede entre a casa atual e a vizinha, avança e soma 1 passo;
+se houver parede, permanece na casa, revela aquela parede e soma 1 erro
+(mesmo que a parede já tenha sido revelada antes). Chegar à saída
+vence; ultrapassar o limite de batidas (`bumps > bumpLimit`) perde e
 revela o labirinto inteiro. "Desistir" é `Lost`.
 
-- **AC-1** — Gerador: labirinto perfeito (conexo e sem ciclos) com
-  caminho de `(0, 0)` até `(side - 1, side - 1)`; mesma seed e opções →
-  mesmo labirinto. Nível fora de `1..5` é erro.
+- **AC-1** — Gerador: labirinto perfeito (conexo e sem ciclos, com
+  `(side - 1)²` paredes internas) com caminho único de `(0, 0)` até
+  `(side - 1, side - 1)`; mesma seed e opções → mesmo labirinto. Nível
+  fora de `1..5` é erro.
   *Testes:*
   `BlindMazeGeneratorPropTest > maze connects start to exit for any seed level and side`,
   `BlindMazeGeneratorPropTest > same seed yields same maze for any seed level and side`,
-  `BlindMazeGameTest > generate rejects a level outside the game`.
+  `BlindMazeGeneratorPropTest > canonical path solves maze for any seed level and side`,
+  `BlindMazeGameTest > generate rejects a level outside the game`,
+  `BlindMazeGameTest > game is a memory game named blind maze with exposed side option`.
 - **AC-2** — Jogadas: toques na exibição são ignorados; mover por
   passagem aberta avança; bater numa parede revela a parede e conta
-  erro; exceder o limite de erros perde; chegar à saída vence; desistir
-  perde.
+  erro (inclusive em parede já revelada); toques não adjacentes são
+  ignorados e fora do tabuleiro falham; exceder o limite de erros perde;
+  chegar à saída vence; desistir perde; ações após o fim são ignoradas.
   *Testes:*
   `BlindMazeGameTest > moves during flash phase are ignored`,
+  `BlindMazeGameTest > non adjacent moves are ignored and out of bounds throws`,
   `BlindMazeGameTest > moving through open passage advances`,
   `BlindMazeGameTest > hitting a wall reveals it and counts a bump`,
+  `BlindMazeGameTest > hitting an already revealed wall still counts a bump`,
   `BlindMazeGameTest > exceeding bump limit loses`,
   `BlindMazeGameTest > reaching the exit wins`,
-  `BlindMazeGameTest > giving up loses`.
+  `BlindMazeGameTest > giving up loses`,
+  `BlindMazeGameTest > actions after match ends are ignored`.
 - **AC-3** — Métricas: `Lado`, `Passos`, `Batidas`.
   *Testes:* `BlindMazeGameTest > record carries side steps and bumps`.
 - **AC-4** — Tela: `GridBoard` com paredes desenhadas na fase de
-  exibição, ocultas depois, entrada/saída e posição atual marcadas, e
-  contador de batidas restantes.
+  exibição, ocultas depois (exceto borda externa e paredes já batidas),
+  entrada/saída e posição atual marcadas, contador de batidas restantes
+  e revelação do labirinto inteiro ao perder.
   *Testes:*
   `BlindMazeScreenTest > walls hide after the flash duration`,
-  `BlindMazeScreenTest > tapping an adjacent cell moves or bumps`.
+  `BlindMazeScreenTest > tapping an adjacent cell moves or bumps`,
+  `BlindMazeScreenTest > exceeding bump limit reveals all walls`.
 - **AC-5** — Ícone `ic_game_blind_maze.xml`
   ([[ADR-T21-1 Every game has its own icon]]): índigo profundo `#311B92`,
   labirinto simples com paredes tracejadas e ponto de saída. Cor e
@@ -105,16 +116,22 @@ revela o labirinto inteiro. "Desistir" é `Lost`.
 - `app/src/main/res/values/strings.xml`, `app/src/main/res/drawable/ic_game_blind_maze.xml`
 - `app/src/test/kotlin/dev/game/app/MainActivityTest.kt`
 - `app/build.gradle.kts`: limiar de cobertura, se ela subir
+- `docs/Home.md`: status da task T39
 
 ## Subtasks (one commit each)
 
-- [ ] spec — `docs(T39): specify blind maze acceptance criteria`
-- [ ] tests — `test(T39): add failing tests for blind maze`
-- [ ] models — `feat(T39): add blind maze types`
-- [ ] behaviour — `feat(T39): implement blind maze`
-- [ ] quality — `chore(T39): pass check`
-- [ ] docs — `docs(T39): record blind maze log`
+- [x] spec — `docs(T39): specify blind maze acceptance criteria`
+- [x] tests — `test(T39): add failing tests for blind maze`
+- [x] models — `feat(T39): add blind maze types`
+- [x] behaviour — `feat(T39): implement blind maze`
+- [x] quality — `chore(T39): pass check`
+- [x] docs — `docs(T39): record blind maze log`
 
 ## Log
 
 - 2026-12-14 — Aceita pelo dono a partir de [[Segunda leva de jogos]] (N32).
+- 2026-12-14 — Spec refinado na fase 1: movimento por toque em casa ortogonal adjacente no `GridBoard` (sem D-pad separado), batida em parede já revelada ainda conta erro e perda ao exceder o limite revela o labirinto inteiro (`.batch/plan.md`).
+- 2026-12-14 — Implementados `BlindMazeRules` (adjacência ortogonal, consulta de paredes, validação de árvore geradora e caminho mínimo por BFS), `BlindMazeGame` (labirinto perfeito por DFS randomizada com `Rng`, regras de batidas e métricas `Lado`, `Passos`, `Batidas`), `BlindMazeScreen` (`FlashHost` + `GridBoard` com fase de memorização, borda externa, paredes batidas reveladas em destaque e revelação completa ao perder) e `blindMazeReveal` (`ADR-T10-1`).
+- 2026-12-14 — `./gradlew check` e `./gradlew koverVerify` verdes (`:core` em 100% e `:app` acima do limiar 98% — 98,03% de linhas no relatório XML — mantendo os limiares atuais). Adicionados dois testes em `BlindMazeScreenTest` (`Desistir` e `reveal`) e um caso desconexo em `BlindMazeGameTest` para cobrir os caminhos da tela e de busca.
+- 2026-12-14 — PENDENTE (testes instrumentados no aparelho): `./gradlew connectedDebugAndroidTest` (não roda no sandbox sem aparelho conectado).
+- 2026-12-14 — Manual checks: espessura do traço das paredes durante a exibição e após batida, e aparência do ícone `ic_game_blind_maze` na Home.

@@ -10,6 +10,7 @@ import androidx.compose.material3.MaterialTheme
 import dev.game.app.storage.ProgressStore
 import dev.game.app.ui.GameApp
 import dev.game.app.ui.games.binary.binaryBlitzPlayable
+import dev.game.app.ui.games.blindmaze.blindMazePlayable
 import dev.game.app.ui.games.bridges.bridgesPlayable
 import dev.game.app.ui.games.cages.cagesPlayable
 import dev.game.app.ui.games.chimp.chimpPlayable
@@ -63,6 +64,7 @@ val installedGames: List<PlayableGame<*, *, *>> =
         transformedSequencePlayable,
         cornerQueenPlayable,
         flashMinesPlayable,
+        blindMazePlayable,
     )
 
 /**
