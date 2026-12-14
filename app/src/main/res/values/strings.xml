@@ -279,5 +279,6 @@
     <string name="inequalities_clue_desc">Desigualdade %1$s entre linha %2$d, coluna %3$d e linha %4$d, coluna %5$d</string>
     <string name="inequalities_clue_violated">Violada</string>
     <string name="inequalities_clue_open">Aberta</string>
+    <string name="inequalities_clue_satisfied">Satisfeita</string>
     <string name="inequalities_reveal">Gabarito:\n%1$s</string>
 </resources>
