@@ -30,8 +30,8 @@ class SequenceGeneratorPropTest {
                 params.sequence shouldHaveSize SequenceGame.DEFAULT_TARGET
                 params.roundTransforms shouldHaveSize SequenceGame.DEFAULT_TARGET - 1
                 params.sequence.forEach { cell ->
-                    cell.row shouldBeInRange 0 until expectedSide
-                    cell.col shouldBeInRange 0 until expectedSide
+                    cell.row shouldBeInRange (0 until expectedSide)
+                    cell.col shouldBeInRange (0 until expectedSide)
                 }
                 params.sequence.zipWithNext().forEach { (a, b) -> a shouldNotBe b }
                 params.roundTransforms.forEach { SequenceTransform.entries shouldContain it }
