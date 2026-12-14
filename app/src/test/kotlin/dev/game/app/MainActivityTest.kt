@@ -199,4 +199,11 @@ class MainActivityTest {
 
         compose.onNodeWithText("Sequência transformada").assertIsDisplayed()
     }
+
+    @Test
+    fun `main activity lists corner queen under logic`() {
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Rainha no canto"))
+
+        compose.onNodeWithText("Rainha no canto").assertIsDisplayed()
+    }
 }
