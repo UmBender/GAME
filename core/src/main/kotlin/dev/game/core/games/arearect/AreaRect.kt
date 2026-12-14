@@ -29,17 +29,27 @@ data class Rect(
     operator fun contains(cell: Cell): Boolean = cell.row in top..bottom && cell.col in left..right
 
     /** Whether this rectangle shares at least one cell with [other]. */
-    fun overlaps(other: Rect): Boolean = TODO("check rectangle overlap")
+    fun overlaps(other: Rect): Boolean =
+        top <= other.bottom && other.top <= bottom && left <= other.right && other.left <= right
 
     /** All cells in this rectangle in row-major order. */
-    fun cells(): List<Cell> = TODO("list rectangle cells")
+    fun cells(): List<Cell> =
+        (top..bottom).flatMap { row ->
+            (left..right).map { col -> Cell(row, col) }
+        }
 
     companion object {
         /** Builds the minimal rectangle spanning opposite corners [a] and [b]. */
         fun fromCorners(
             a: Cell,
             b: Cell,
-        ): Rect = TODO("build rect from opposite corners")
+        ): Rect =
+            Rect(
+                top = minOf(a.row, b.row),
+                left = minOf(a.col, b.col),
+                bottom = maxOf(a.row, b.row),
+                right = maxOf(a.col, b.col),
+            )
     }
 }
 
