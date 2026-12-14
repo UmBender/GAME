@@ -134,7 +134,7 @@ class FlashMinesGameTest {
     fun `record carries side steps and mines`() {
         val clock = FakeClock()
         val session = MatchSession(game, literalParams, clock)
-        clock.advanceBy(literalParams.displayMillis)
+        clock.advance(literalParams.displayMillis)
         val path = listOf(Cell(1, 1), Cell(1, 2), Cell(2, 2), Cell(3, 2), Cell(3, 1), Cell(4, 1))
         path.forEach { session.play(tap(it)) }
 

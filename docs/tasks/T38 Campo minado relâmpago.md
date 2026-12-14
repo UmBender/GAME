@@ -124,3 +124,4 @@ casa segura da última linha vence. "Desistir" é `Lost`.
 ## Log
 
 - 2026-12-14 — Aceita pelo dono a partir de [[Segunda leva de jogos]] (N31).
+- 2026-12-14 — TEST REPAIR: `FlashMinesGameTest > record carries side steps and mines`, chamava `clock.advanceBy(...)` em vez de `clock.advance(...)` da API de `FakeClock`, conforme contrato existente do módulo `:core`.
