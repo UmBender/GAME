@@ -1,7 +1,7 @@
 ---
 id: T33
 title: Rainha no canto
-status: in-progress
+status: review
 wave: 4
 branch: task/T33-corner-queen
 depends_on: ["[[T22 Opções de partida]]"]
@@ -146,12 +146,12 @@ resposta certa daquela posição para eventual extensão futura do contrato.
 
 ## Subtasks (one commit each)
 
-- [ ] spec — `docs(T33): specify corner queen acceptance criteria`
-- [ ] tests — `test(T33): add failing tests for corner queen`
-- [ ] models — `feat(T33): add corner queen types`
-- [ ] behaviour — `feat(T33): implement corner queen`
-- [ ] quality — `chore(T33): pass check`
-- [ ] docs — `docs(T33): record corner queen log`
+- [x] spec — `docs(T33): specify corner queen acceptance criteria`
+- [x] tests — `test(T33): add failing tests for corner queen`
+- [x] models — `feat(T33): add corner queen types`
+- [x] behaviour — `feat(T33): implement corner queen`
+- [x] quality — `chore(T33): pass check`
+- [x] docs — `docs(T33): record corner queen log`
 
 ## Log
 
@@ -159,3 +159,7 @@ resposta certa daquela posição para eventual extensão futura do contrato.
 - 2026-12-14 — DECISÃO PENDENTE DO DONO: o spec pede mostrar no resultado o primeiro movimento errado do jogador e o movimento certo daquela posição via [[ADR-T10-1 Games reveal text on the result screen]], mas `PlayableGame.reveal` recebe apenas `params: P` (não conhece o estado final nem os lances jogados). Opções: (a) manter `PlayableGame`, `MatchRecord`, `MatchScreen` e `GameApp` intactos (dentro de *Files owned*, como na T23) e revelar em `reveal(params)` um lance vencedor a partir da posição inicial `params.start`, guardando `firstMistake` em `CornerQueenState`; (b) alterar `PlayableGame`/`MatchScreen`/`GameApp` fora de *Files owned* com novo ADR para passar `state` ao `reveal`; (c) expor coordenadas do erro em `metrics`. Escolhida (a) por ser a opção conservadora que respeita `ADR-T10-1`, o precedente da T23 e *Files owned*.
 - 2026-12-14 — Spec refinado com mapeamento `(x, y) ↔ Cell(row, col)` da T05 e assinaturas de `:core` e `:app`.
 - 2026-12-14 — TEST REPAIR: `CornerQueenGameTest > reaching the corner wins`, movia de `(3, 3)` para `(2, 2)` esperando resposta `(0, 0)` embora `(2, 2)` responda `(1, 2)` pela prioridade esquerda → baixo → diagonal (trocado para `(1, 1)`), Spec (estratégia do app e AC-3).
+- 2026-12-14 — Implementados `QueenPos`, `CornerQueenTheory` (posições frias com aritmética inteira), `CornerQueenRules`, `CornerQueenStrategy` (prioridade esquerda → baixo → diagonal em não-P e 1 casa à esquerda em P), `CornerQueenGame` e `CornerQueenScreen` (dica de 3 s nos níveis 1–2 e pausa de 800 ms pelo relógio antes da resposta do app).
+- 2026-12-14 — `./gradlew check` e `koverVerify` verdes (`:core` em 100% e `:app` em 98,36% de cobertura de linhas, mantendo limiar 98 em `app/build.gradle.kts`).
+- 2026-12-14 — PENDENTE (testes instrumentados no aparelho): `./gradlew connectedDebugAndroidTest` (não roda no sandbox sem aparelho conectado).
+- 2026-12-14 — Manual checks: legibilidade do tabuleiro 25 × 25 no aparelho, sensação de tempo da dica de 3 s e aparência do ícone `ic_game_corner_queen` na Home.
