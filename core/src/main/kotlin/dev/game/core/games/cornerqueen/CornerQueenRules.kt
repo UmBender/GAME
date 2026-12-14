@@ -6,8 +6,17 @@ object CornerQueenRules {
     fun isValidMove(
         from: QueenPos,
         to: QueenPos,
-    ): Boolean = TODO()
+    ): Boolean {
+        val dx = from.x - to.x
+        val dy = from.y - to.y
+        return (dx > 0 && dy == 0) || (dx == 0 && dy > 0) || (dx > 0 && dx == dy)
+    }
 
     /** All positions reachable in one valid move from [from]. */
-    fun reachableMoves(from: QueenPos): List<QueenPos> = TODO()
+    fun reachableMoves(from: QueenPos): List<QueenPos> =
+        buildList {
+            for (step in 1..from.x) add(QueenPos(from.x - step, from.y))
+            for (step in 1..from.y) add(QueenPos(from.x, from.y - step))
+            for (step in 1..minOf(from.x, from.y)) add(QueenPos(from.x - step, from.y - step))
+        }
 }

@@ -16,14 +16,24 @@ data class QueenPos(
     }
 
     /** Maps this position to a top-left-origin [Cell] on a [side] × [side] board (ADR-T05-1). */
-    fun toCell(side: Int): Cell = TODO()
+    fun toCell(side: Int): Cell {
+        require(side > 0) { "side must be positive: $side" }
+        require(x < side && y < side) { "position ($x, $y) is outside $side × $side board" }
+        return Cell(row = side - 1 - y, col = x)
+    }
 
     companion object {
         /** Maps a top-left-origin [cell] on a [side] × [side] board to `(x, y)` (ADR-T05-1). */
         fun fromCell(
             cell: Cell,
             side: Int,
-        ): QueenPos = TODO()
+        ): QueenPos {
+            require(side > 0) { "side must be positive: $side" }
+            require(cell.row in 0 until side && cell.col in 0 until side) {
+                "cell (${cell.row}, ${cell.col}) is outside $side × $side board"
+            }
+            return QueenPos(x = cell.col, y = side - 1 - cell.row)
+        }
     }
 }
 

@@ -7,5 +7,9 @@ object CornerQueenStrategy {
      * left, down, diagonal. From a nonzero cold position, steps 1 square left.
      * Throws when [pos] is `(0, 0)`.
      */
-    fun reply(pos: QueenPos): QueenPos = TODO()
+    fun reply(pos: QueenPos): QueenPos {
+        require(pos != QueenPos(0, 0)) { "cannot reply from the corner (0, 0)" }
+        return CornerQueenRules.reachableMoves(pos).firstOrNull { CornerQueenTheory.isCold(it) }
+            ?: QueenPos(pos.x - 1, pos.y)
+    }
 }
