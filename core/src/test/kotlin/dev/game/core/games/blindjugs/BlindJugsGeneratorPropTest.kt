@@ -2,12 +2,12 @@ package dev.game.core.games.blindjugs
 
 import dev.game.core.PropConfig
 import dev.game.core.game.Outcome
-import io.kotest.matchers.collections.shouldContain
 import io.kotest.matchers.collections.shouldHaveSize
 import io.kotest.matchers.collections.shouldNotContain
 import io.kotest.matchers.ints.shouldBeInRange
 import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe
+import io.kotest.matchers.shouldNotBe
 import io.kotest.property.Arb
 import io.kotest.property.arbitrary.int
 import io.kotest.property.arbitrary.long
@@ -34,7 +34,8 @@ class BlindJugsGeneratorPropTest {
                 params.capacities.forEach { cap ->
                     cap shouldBeInRange BlindJugsGame.MIN_CAPACITY..BlindJugsGame.MAX_CAPACITY
                 }
-                params.target shouldNotBeIn(0, params.capacities)
+                params.target shouldNotBe 0
+                params.capacities shouldNotContain params.target
                 params.minMoves shouldBeInRange expectedRange
                 params.moveLimit shouldBe BlindJugsGame.moveLimitFor(level, params.minMoves)
 
@@ -86,17 +87,5 @@ class BlindJugsGeneratorPropTest {
                     )
             }
         }
-    }
-
-    private fun Int.shouldNotBeIn(
-        zero: Int,
-        capacities: List<Int>,
-    ) {
-        (this != zero) shouldBe true
-        capacities shouldNotContain this
-    }
-
-    private infix fun Int.shouldNotBe(other: Int) {
-        (this != other) shouldBe true
     }
 }
