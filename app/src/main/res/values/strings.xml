@@ -281,4 +281,19 @@
     <string name="inequalities_clue_open">Aberta</string>
     <string name="inequalities_clue_satisfied">Satisfeita</string>
     <string name="inequalities_reveal">Gabarito:\n%1$s</string>
+    <string name="skyscrapers_counter">Jogadas: %1$d</string>
+    <string name="skyscrapers_give_up">Desistir</string>
+    <string name="skyscrapers_empty">Vazia</string>
+    <string name="skyscrapers_notes">Notas %1$s</string>
+    <string name="skyscrapers_value">Valor %1$d</string>
+    <string name="skyscrapers_given">Valor %1$d, dada</string>
+    <string name="skyscrapers_repeated">%1$s, repetido</string>
+    <string name="skyscrapers_clue_top">Pista topo coluna %1$d: %2$d</string>
+    <string name="skyscrapers_clue_bottom">Pista base coluna %1$d: %2$d</string>
+    <string name="skyscrapers_clue_left">Pista esquerda linha %1$d: %2$d</string>
+    <string name="skyscrapers_clue_right">Pista direita linha %1$d: %2$d</string>
+    <string name="skyscrapers_clue_open">Aberta</string>
+    <string name="skyscrapers_clue_satisfied">Satisfeita</string>
+    <string name="skyscrapers_clue_violated">Violada</string>
+    <string name="skyscrapers_reveal">Gabarito:\n%1$s</string>
 </resources>

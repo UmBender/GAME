@@ -237,4 +237,11 @@ class MainActivityTest {
 
         compose.onNodeWithText("Desigualdades").assertIsDisplayed()
     }
+
+    @Test
+    fun `main activity lists skyscrapers under logic`() {
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Arranha-céus"))
+
+        compose.onNodeWithText("Arranha-céus").assertIsDisplayed()
+    }
 }
