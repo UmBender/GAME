@@ -349,6 +349,19 @@ class SandboxTest(unittest.TestCase):
         self.assertIn("commit=0", r.stdout)
         self.assertEqual((repo.root / ".batch/state/T1").read_text(), "status=running\n")
 
+    def test_sandbox_allows_m2_repository_but_protects_m2_root(self):
+        repo = Repo(self)
+
+        r = repo.sandbox(
+            "touch $HOME/.m2/repository/ok; echo repo=$?; "
+            "touch $HOME/.m2/settings.xml 2>/dev/null; echo settings=$?"
+        )
+
+        self.assertIn("repo=0", r.stdout, r.stderr)
+        self.assertRegex(r.stdout, r"settings=[1-9]", r.stdout + r.stderr)
+        self.assertTrue((repo.home / ".m2/repository/ok").exists())
+        self.assertFalse((repo.home / ".m2/settings.xml").exists())
+
 
 # --- AC-3: the session and its deny list ------------------------------------
 

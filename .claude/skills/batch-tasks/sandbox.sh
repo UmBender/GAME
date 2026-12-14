@@ -102,6 +102,9 @@ for d in "$gradle_home"/* "$gradle_home"/.[!.]*; do
     esac
 done
 [[ -d $HOME/.local/share/kotlin ]] && args+=(--tmpfs "$HOME/.local/share/kotlin")
+# Robolectric downloads and locks Android SDK jars in ~/.m2/repository; keep ~/.m2 root read-only.
+mkdir -p "$HOME/.m2/repository" 2>/dev/null
+[[ -d $HOME/.m2/repository ]] && args+=(--bind "$HOME/.m2/repository" "$HOME/.m2/repository")
 
 # The repository last, so it wins over $HOME and /tmp; then its read-only parts.
 args+=(--bind "$ROOT" "$ROOT")
