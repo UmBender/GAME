@@ -1,7 +1,7 @@
 package dev.game.app.ui.games.cornerqueen
 
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
@@ -25,7 +26,6 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -179,11 +179,6 @@ private fun CornerQueenCell(
         colors.surfaceVariant.copy(
             alpha = if (isDarkSquare) CHECKER_DARK_ALPHA else CHECKER_LIGHT_ALPHA,
         )
-    val coldColor = colors.tertiary.copy(alpha = COLD_HINT_ALPHA)
-    val cornerColor = colors.secondary
-    val reachableColor = colors.primary
-    val queenFill = colors.primary
-    val queenCenter = colors.onPrimary
 
     Box(
         modifier =
@@ -192,36 +187,36 @@ private fun CornerQueenCell(
                 .clip(RoundedCornerShape(percent = CELL_CORNER_PERCENT))
                 .background(baseColor)
                 .semantics { stateDescription = description },
+        contentAlignment = Alignment.Center,
     ) {
-        Canvas(modifier = Modifier.fillMaxSize()) {
-            val minSide = size.minDimension
-            if (isColdHint) {
-                drawRect(color = coldColor)
-            }
-            if (isCorner) {
-                drawCircle(
-                    color = cornerColor,
-                    radius = minSide * CORNER_RING_FRACTION,
-                    style = Stroke(width = minSide * STROKE_WIDTH_FRACTION),
-                )
-            }
-            if (isReachable) {
-                drawCircle(
-                    color = reachableColor,
-                    radius = minSide * REACHABLE_DOT_FRACTION,
-                )
-            }
-            if (isQueen) {
-                drawCircle(
-                    color = queenFill,
-                    radius = minSide * QUEEN_RADIUS_FRACTION,
-                )
-                drawCircle(
-                    color = queenCenter,
-                    radius = minSide * QUEEN_INNER_FRACTION,
-                )
-            }
+        if (isColdHint) {
+            Box(modifier = Modifier.fillMaxSize().background(colors.tertiary.copy(alpha = COLD_HINT_ALPHA)))
         }
+        if (isCorner) {
+            Box(
+                modifier =
+                    Modifier
+                        .fillMaxSize(CORNER_RING_FRACTION)
+                        .border(CORNER_RING_DP.dp, colors.secondary, CircleShape),
+            )
+        }
+        if (isReachable) {
+            Box(modifier = Modifier.fillMaxSize(REACHABLE_DOT_FRACTION).background(colors.primary, CircleShape))
+        }
+        if (isQueen) {
+            QueenMarker()
+        }
+    }
+}
+
+@Composable
+private fun QueenMarker() {
+    val colors = MaterialTheme.colorScheme
+    Box(
+        modifier = Modifier.fillMaxSize(QUEEN_SIZE_FRACTION).background(colors.primary, CircleShape),
+        contentAlignment = Alignment.Center,
+    ) {
+        Box(modifier = Modifier.fillMaxSize(QUEEN_INNER_FRACTION).background(colors.onPrimary, CircleShape))
     }
 }
 
@@ -253,8 +248,8 @@ private const val CELL_CORNER_PERCENT = 15
 private const val CHECKER_LIGHT_ALPHA = 0.35f
 private const val CHECKER_DARK_ALPHA = 0.7f
 private const val COLD_HINT_ALPHA = 0.35f
-private const val CORNER_RING_FRACTION = 0.40f
-private const val REACHABLE_DOT_FRACTION = 0.18f
-private const val QUEEN_RADIUS_FRACTION = 0.36f
-private const val QUEEN_INNER_FRACTION = 0.14f
-private const val STROKE_WIDTH_FRACTION = 0.10f
+private const val CORNER_RING_FRACTION = 0.8f
+private const val CORNER_RING_DP = 1
+private const val REACHABLE_DOT_FRACTION = 0.36f
+private const val QUEEN_SIZE_FRACTION = 0.72f
+private const val QUEEN_INNER_FRACTION = 0.4f

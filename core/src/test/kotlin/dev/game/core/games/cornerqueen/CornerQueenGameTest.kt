@@ -142,7 +142,7 @@ class CornerQueenGameTest {
 
         val twoMistakes = MatchSession(game, paramsOf(side = 8, start = QueenPos(4, 5)), FakeClock())
         twoMistakes.play(CornerQueenAction.Move(QueenPos(4, 3))) // mistake 1
-        twoMistakes.play(CornerQueenAction.Reply) // (2, 1)? Wait: from (4,3) cold is (4,7) no, (5,3) no, diagonal (2,1)? (4-2,3-2)=(2,1) cold!
+        twoMistakes.play(CornerQueenAction.Reply) // app replies to cold (2, 1)
         twoMistakes.play(CornerQueenAction.Move(QueenPos(1, 1))) // mistake 2
         twoMistakes.state.firstMistakeAt shouldBe 1
 
