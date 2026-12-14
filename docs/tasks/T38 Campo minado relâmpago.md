@@ -1,7 +1,7 @@
 ---
 id: T38
 title: Campo minado relâmpago
-status: in-progress
+status: review
 wave: 5
 branch: task/T38-flash-mines
 depends_on: ["[[T04 Fases de exibição e recordação]]", "[[T05 Grade e tabuleiro comum]]", "[[T22 Opções de partida]]"]
@@ -114,14 +114,18 @@ casa segura da última linha vence. "Desistir" é `Lost`.
 
 ## Subtasks (one commit each)
 
-- [ ] spec — `docs(T38): specify flash mines acceptance criteria`
-- [ ] tests — `test(T38): add failing tests for flash mines`
-- [ ] models — `feat(T38): add flash mines types`
-- [ ] behaviour — `feat(T38): implement flash mines`
-- [ ] quality — `chore(T38): pass check`
-- [ ] docs — `docs(T38): record flash mines log`
+- [x] spec — `docs(T38): specify flash mines acceptance criteria`
+- [x] tests — `test(T38): add failing tests for flash mines`
+- [x] models — `feat(T38): add flash mines types`
+- [x] behaviour — `feat(T38): implement flash mines`
+- [x] quality — `chore(T38): pass check`
+- [x] docs — `docs(T38): record flash mines log`
 
 ## Log
 
 - 2026-12-14 — Aceita pelo dono a partir de [[Segunda leva de jogos]] (N31).
 - 2026-12-14 — TEST REPAIR: `FlashMinesGameTest > record carries side steps and mines`, chamava `clock.advanceBy(...)` em vez de `clock.advance(...)` da API de `FakeClock`, conforme contrato existente do módulo `:core`.
+- 2026-12-14 — Implementados `FlashMinesRules` (adjacência ortogonal e caminho mínimo por BFS), `FlashMinesGame` (gerador por seed com até 256 tentativas verificadas por BFS, regras de jogada e métricas `Lado`, `Passos`, `Minas`), `FlashMinesScreen` (`FlashHost` + `GridBoard` com fase de memorização, trilha visitada e revelação das minas ao perder) e `flashMinesReveal` (`ADR-T10-1`).
+- 2026-12-14 — `./gradlew check` e `./gradlew koverVerify` verdes (`:core` em 100% e `:app` em 98,19% de cobertura de linhas, mantendo limiar 98 em `app/build.gradle.kts`).
+- 2026-12-14 — PENDENTE (testes instrumentados no aparelho): `./gradlew connectedDebugAndroidTest` (não roda no sandbox sem aparelho conectado).
+- 2026-12-14 — Manual checks: visibilidade do relâmpago das minas, contraste da trilha percorrida e aparência do ícone `ic_game_flash_mines` na Home.
