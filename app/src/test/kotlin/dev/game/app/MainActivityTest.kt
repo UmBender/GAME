@@ -206,4 +206,12 @@ class MainActivityTest {
 
         compose.onNodeWithText("Rainha no canto").assertIsDisplayed()
     }
+
+    @Test
+    fun `main activity lists flash mines under memory`() {
+        compose.onNodeWithText("Memória").assertIsDisplayed()
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Campo minado relâmpago"))
+
+        compose.onNodeWithText("Campo minado relâmpago").assertIsDisplayed()
+    }
 }
