@@ -244,4 +244,11 @@ class MainActivityTest {
 
         compose.onNodeWithText("Arranha-céus").assertIsDisplayed()
     }
+
+    @Test
+    fun `main activity lists tents under logic`() {
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Barracas e árvores"))
+
+        compose.onNodeWithText("Barracas e árvores").assertIsDisplayed()
+    }
 }
