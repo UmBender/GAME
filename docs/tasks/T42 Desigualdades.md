@@ -1,7 +1,7 @@
 ---
 id: T42
 title: Desigualdades
-status: in-progress
+status: review
 wave: 5
 branch: task/T42-inequalities
 depends_on: ["[[T22 Opções de partida]]", "[[T25 Quadrado latino com blocos]]"]
@@ -166,13 +166,18 @@ UNATTENDED CHOICE (espelhando T25 e T26 conforme `.batch/plan.md`):
 
 ## Subtasks (one commit each)
 
-- [ ] spec — `docs(T42): specify inequalities acceptance criteria`
-- [ ] tests — `test(T42): add failing tests for inequalities`
-- [ ] models — `feat(T42): add inequalities types`
-- [ ] behaviour — `feat(T42): implement inequalities`
-- [ ] quality — `chore(T42): pass check`
-- [ ] docs — `docs(T42): record inequalities log`
+- [x] spec — `docs(T42): specify inequalities acceptance criteria`
+- [x] tests — `test(T42): add failing tests for inequalities`
+- [x] models — `feat(T42): add inequalities types`
+- [x] behaviour — `feat(T42): implement inequalities`
+- [x] quality — `chore(T42): pass check`
+- [x] docs — `docs(T42): record inequalities log`
 
 ## Log
 
 - 2026-12-14 — Aceita pelo dono a partir de [[Segunda leva de jogos]] (N11).
+- 2026-12-14 — Implementados `InequalitiesRules` (`violatedClues` e `solves`), `InequalitiesGame` (gerador sobre `LatinSquare.generate` com amostragem determinística de dadas e desigualdades por nível, validação de ações `Place`/`Note`/`Erase`/`GiveUp`, métricas `Tamanho`, `Jogadas` e `Conflitos`), `InequalitiesScreen` (grade com marcadores `<`, `>`, `^`, `v` em `Canvas` proporcional entre casas e `DigitPad` reutilizado da T25) e `inequalitiesSolution` (`ADR-T10-1`).
+- 2026-12-14 — Ajustes de qualidade: simplificado `BoardWithClues` para respeitar o limite de parâmetros do `detekt`, substituído `chevronPath` por `CHEVRON_POINTS` com pré-cálculo em `LocalDensity` para manter a cobertura de `:app` acima de 98% no `koverVerify`, adicionado `inequalities_clue_satisfied` em `strings.xml` e aplicado `ktlintFormat` em `InequalitiesScreen.kt` e `InequalitiesGeneratorPropTest.kt` (preservando todas as asserções).
+- 2026-12-14 — `./gradlew check` (incluindo `:app:koverVerify` e `:core:koverVerify`, `ktlintCheck`, `detekt`, `lintDebug`, `assembleDebug` e `batchToolTest`) verde no commit `ac598b1`.
+- 2026-12-14 — PENDENTE (testes instrumentados no aparelho): `./gradlew connectedDebugAndroidTest` (não roda no sandbox sem aparelho conectado).
+- 2026-12-14 — Manual checks: legibilidade dos sinais de desigualdade entre casas no 7 × 7, destaque de conflitos e desigualdades violadas e aparência do ícone `ic_game_inequalities` na Home.
