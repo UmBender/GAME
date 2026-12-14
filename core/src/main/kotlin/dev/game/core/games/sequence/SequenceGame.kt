@@ -91,21 +91,29 @@ class SequenceGame : Game<SequenceParams, SequenceState, SequenceAction> {
         require(action.cell.row in 0 until state.side && action.cell.col in 0 until state.side) {
             "cell (${action.cell.row}, ${action.cell.col}) is outside the ${state.side} × ${state.side} grid"
         }
-        if (action.atMillis < state.currentDisplayMillis) return state
         val expected = state.currentExpected[state.enteredCount]
-        if (action.cell != expected) {
-            return state.copy(failedCell = action.cell)
-        }
         val nextEntered = state.enteredCount + 1
-        return if (nextEntered == state.currentExpected.size) {
-            val nextCompleted = state.completedRounds + 1
-            state.copy(
-                completedRounds = nextCompleted,
-                roundIndex = minOf(nextCompleted, state.rounds - 1),
-                enteredCount = 0,
-            )
-        } else {
-            state.copy(enteredCount = nextEntered)
+        return when {
+            action.atMillis < state.currentDisplayMillis -> {
+                state
+            }
+
+            action.cell != expected -> {
+                state.copy(failedCell = action.cell)
+            }
+
+            nextEntered == state.currentExpected.size -> {
+                val nextCompleted = state.completedRounds + 1
+                state.copy(
+                    completedRounds = nextCompleted,
+                    roundIndex = minOf(nextCompleted, state.rounds - 1),
+                    enteredCount = 0,
+                )
+            }
+
+            else -> {
+                state.copy(enteredCount = nextEntered)
+            }
         }
     }
 
@@ -143,7 +151,7 @@ class SequenceGame : Game<SequenceParams, SequenceState, SequenceAction> {
         private const val MAX_LEVEL = 6
         private const val MIN_TARGET = 4
         private const val MAX_TARGET = 12
-        val TARGET_VALUES = (MIN_TARGET..MAX_TARGET).toList()
+        private val TARGET_VALUES = (MIN_TARGET..MAX_TARGET).toList()
 
         private const val SMALL_SIDE = 3
         private const val LARGE_SIDE = 4

@@ -200,8 +200,7 @@ private fun sequenceReveal(params: SequenceParams): String {
     }
 }
 
-private fun formatSequence(cells: List<Cell>): String =
-    cells.joinToString(" → ") { "(${it.row + 1}, ${it.col + 1})" }
+private fun formatSequence(cells: List<Cell>): String = cells.joinToString(" → ") { "(${it.row + 1}, ${it.col + 1})" }
 
 private const val CELL_CORNER = 6
 private const val TAP_FEEDBACK_MILLIS = 200L

@@ -1,6 +1,8 @@
 package dev.game.core.games.sequence
 
 import dev.game.core.FakeClock
+import dev.game.core.flash.Exposure
+import dev.game.core.flash.FlashConfig
 import dev.game.core.game.Category
 import dev.game.core.game.MatchResult
 import dev.game.core.game.MatchSession
@@ -144,5 +146,29 @@ class SequenceGameTest {
         val earlyLoss = MatchSession(game, params, FakeClock())
         earlyLoss.play(SequenceAction.GiveUp)
         earlyLoss.record().metrics shouldBe mapOf("Rodadas" to 0, "Comprimento" to 0)
+    }
+
+    @Test
+    fun `state exposes target length and flash config for current round`() {
+        val start = params.initialState
+
+        start.target shouldBe 4
+        start.currentFlash shouldBe FlashConfig(Exposure.Sequence(count = 2, onMillis = 600L, gapMillis = 250L))
+    }
+
+    @Test
+    fun `apply rejects invalid taps and actions after match ends`() {
+        val start = params.initialState
+
+        shouldThrow<IllegalArgumentException> { game.apply(start, tap(Cell(0, 0), atMillis = -1L)) }
+        shouldThrow<IllegalArgumentException> {
+            game.apply(
+                start,
+                tap(Cell(3, 0), atMillis = start.currentDisplayMillis),
+            )
+        }
+
+        val ended = game.apply(start, SequenceAction.GiveUp)
+        shouldThrow<IllegalArgumentException> { game.apply(ended, SequenceAction.GiveUp) }
     }
 }

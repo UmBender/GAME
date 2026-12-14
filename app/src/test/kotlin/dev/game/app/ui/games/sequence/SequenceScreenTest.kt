@@ -17,6 +17,7 @@ import dev.game.core.Clock
 import dev.game.core.game.MatchRecord
 import dev.game.core.game.MatchResult
 import dev.game.core.games.sequence.SequenceGame
+import dev.game.core.games.sequence.SequenceTransform
 import dev.game.core.grid.Cell
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -130,6 +131,53 @@ class SequenceScreenTest {
         assertEquals(listOf(MatchResult.Lost), records.map { it.result })
         assertEquals(1, records.single().metrics["Rodadas"])
         assertEquals(2, records.single().metrics["Comprimento"])
+    }
+
+    @Test
+    fun `wrong tap ends the match and reveals expected sequence`() {
+        val game = SequenceGame()
+        val params = game.generate(level = 4, seed = SEED)
+        val roundOneDisplay = 2 * params.onMillis + params.gapMillis
+        val firstExpected = params.expectedForRound(0).first()
+        val wrong = Cell(0, 0).takeIf { it != firstExpected } ?: Cell(0, 1)
+
+        startMatch(level = 4)
+        compose.onNodeWithText("Repita girado 90°").assertIsDisplayed()
+        advance(roundOneDisplay + FRAME_SLACK)
+
+        cellNode(wrong).performClick()
+        frame()
+
+        assertEquals(listOf(MatchResult.Lost), records.map { it.result })
+        assertEquals(0, records.single().metrics["Rodadas"])
+    }
+
+    @Test
+    fun `reveal formats uniform and mixed levels`() {
+        val game = SequenceGame()
+        val mirrorParams = game.generate(level = 3, seed = SEED)
+        val mixedParams = game.generate(level = 6, seed = SEED)
+        var mirrorReveal: String? = null
+        var mixedReveal: String? = null
+
+        compose.setContent {
+            mirrorReveal = transformedSequencePlayable.reveal(mirrorParams)
+            mixedReveal = transformedSequencePlayable.reveal(mixedParams)
+        }
+        compose.waitForIdle()
+
+        val lastMirror = mirrorParams.expectedForRound(mirrorParams.rounds - 1).first()
+        assertEquals(
+            true,
+            mirrorReveal?.contains("Repita espelhado") == true &&
+                mirrorReveal?.contains("(${lastMirror.row + 1}, ${lastMirror.col + 1})") == true,
+        )
+        assertEquals(
+            true,
+            mixedReveal?.contains("Rodada 1 (") == true &&
+                mixedReveal?.contains("Rodada ${mixedParams.rounds} (") == true,
+        )
+        assertEquals(SequenceTransform.entries.size, 5)
     }
 
     private companion object {
