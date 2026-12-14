@@ -9,6 +9,7 @@ plugins {
 
 android {
     namespace = "dev.game.app"
+    buildToolsVersion = "37.0.0"
     compileSdk {
         version =
             release(37) {
