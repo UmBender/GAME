@@ -70,7 +70,7 @@ lógica, escolhidos pelo menor custo de implementação). Segunda leva em
 | T41 | [[T41 Passeio do cavalo]] (lógica) | 5 | T05, T22 | ready |
 | T42 | [[T42 Desigualdades]] (lógica) | 5 | T22, T25 | review |
 | T43 | [[T43 Arranha-céus]] (lógica) | 5 | T22, T25 | review |
-| T44 | [[T44 Barracas e árvores]] (lógica) | 5 | T05, T22 | ready |
+| T44 | [[T44 Barracas e árvores]] (lógica) | 5 | T05, T22 | review |
 | T45 | [[T45 Retângulos de área]] (lógica) | 5 | T05, T22 | ready |
 
 Ordem de implementação, com a justificativa de cada posição:

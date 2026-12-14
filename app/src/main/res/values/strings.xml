@@ -296,4 +296,18 @@
     <string name="skyscrapers_clue_satisfied">Satisfeita</string>
     <string name="skyscrapers_clue_violated">Violada</string>
     <string name="skyscrapers_reveal">Gabarito:\n%1$s</string>
+    <string name="tents_counter">Jogadas: %1$d</string>
+    <string name="tents_tents_left">Barracas: %1$d/%2$d</string>
+    <string name="tents_give_up">Desistir</string>
+    <string name="tents_tree">Árvore</string>
+    <string name="tents_empty">Vazia</string>
+    <string name="tents_tent">Barraca</string>
+    <string name="tents_tent_conflict">Barraca em conflito</string>
+    <string name="tents_grass">Grama</string>
+    <string name="tents_clue_row">Pista linha %1$d: %2$d</string>
+    <string name="tents_clue_col">Pista coluna %1$d: %2$d</string>
+    <string name="tents_clue_open">Aberta</string>
+    <string name="tents_clue_satisfied">Satisfeita</string>
+    <string name="tents_clue_violated">Violada</string>
+    <string name="tents_reveal">Gabarito:\n%1$s</string>
 </resources>
