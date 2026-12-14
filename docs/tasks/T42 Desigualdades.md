@@ -1,7 +1,7 @@
 ---
 id: T42
 title: Desigualdades
-status: ready
+status: in-progress
 wave: 5
 branch: task/T42-inequalities
 depends_on: ["[[T22 Opções de partida]]", "[[T25 Quadrado latino com blocos]]"]
@@ -56,33 +56,42 @@ quando a grade está completa e satisfaz todas as restrições. "Desistir"
 é `Lost` e revela o gabarito.
 
 - **AC-1** — Gerador: gera quadrado latino com dadas e desigualdades
-  consistentes com o gabarito, nas frações do nível; mesma seed e opções
-  → mesmo tabuleiro. Nível fora de `1..5` é erro.
+  consistentes com o gabarito, nas frações do nível (arredondadas para
+  baixo); mesma seed e opções → mesmo tabuleiro. Nível fora de `1..5` ou
+  tamanho fora de `{4, 5, 6, 7}` é erro.
   *Testes:*
   `InequalitiesGeneratorPropTest > givens and clues agree with solution for any seed level and size`,
+  `InequalitiesGeneratorPropTest > given and clue counts follow the level for any seed level and size`,
   `InequalitiesGeneratorPropTest > same seed yields same puzzle for any seed level and size`,
+  `InequalitiesGameTest > game is a logic game with an exposed size option`,
   `InequalitiesGameTest > generate rejects a level outside the game`.
 - **AC-2** — Verificador: aceita o gabarito e outra solução válida com
   as mesmas pistas; rejeita repetição em linha/coluna, desigualdade
-  violada, casa dada alterada ou grade incompleta.
+  violada (`<`, `>`, `^`, `v`, ou dígitos iguais), dígito fora de
+  `1..N`, casa dada alterada ou grade incompleta.
   *Testes:*
   `InequalitiesCheckerTest > checker accepts any valid completion`,
   `InequalitiesCheckerTest > checker rejects latin and inequality violations`.
 - **AC-3** — Jogadas: preencher, anotar e apagar casa vazia; casa dada
-  não muda; grade completa válida vence; desistir perde.
+  não muda; grade completa válida vence; desistir perde; ação depois do
+  fim é erro.
   *Testes:*
   `InequalitiesGameTest > digit fills empty cell and notes toggle`,
   `InequalitiesGameTest > given cells cannot change`,
   `InequalitiesGameTest > valid full grid wins`,
-  `InequalitiesGameTest > giving up loses`.
+  `InequalitiesGameTest > giving up loses`,
+  `InequalitiesGameTest > action after the end is rejected`.
 - **AC-4** — Métricas: `Tamanho`, `Jogadas`, `Conflitos`.
   *Testes:* `InequalitiesGameTest > record carries size moves and conflicts`.
 - **AC-5** — Tela: `GridBoard` com sinais `<`, `>`, `^`, `v` desenhados
   nas bordas entre casas, destaque de conflitos e desigualdades
-  violadas, e `DigitPad` da T25.
+  violadas, e `DigitPad` da T25. O resultado mostra o gabarito.
   *Testes:*
   `InequalitiesScreenTest > selecting a cell and digit fills it`,
-  `InequalitiesScreenTest > violated inequality is highlighted`.
+  `InequalitiesScreenTest > violated inequality is highlighted`,
+  `InequalitiesScreenTest > notes mode marks the cell and erase empties it`,
+  `InequalitiesScreenTest > give up button reports giving up`,
+  `InequalitiesScreenTest > reveal shows the solution`.
 - **AC-6** — Ícone `ic_game_inequalities.xml`
   ([[ADR-T21-1 Every game has its own icon]]): verde-floresta `#1B5E20`,
   grade 2 × 2 com sinais `<` e `>` entre as casas. Cor e desenho podem
@@ -91,6 +100,54 @@ quando a grade está completa e satisfaz todas as restrições. "Desistir"
   *Testes:* `GameIconsTest`.
 - **AC-7** — O jogo está instalado: aparece na Home, em Lógica.
   *Testes:* `MainActivityTest > main activity lists inequalities under logic`.
+
+## Contrato (assinaturas)
+
+`dev.game.core.games.inequalities`:
+
+- `data class InequalityClue(val smaller: Cell, val larger: Cell)`:
+  duas casas ortogonalmente vizinhas onde `values[smaller] < values[larger]`.
+- `InequalitiesAction`: `Place(cell, digit)`, `Note(cell, digit)`,
+  `Erase(cell)`, `GiveUp`.
+- `InequalitiesState(givens: Grid<Int?>, clues: List<InequalityClue>,
+  values: Grid<Int?>, notes: Grid<Set<Int>>, moves: Int = 0,
+  conflicts: Int = 0, gaveUp: Boolean = false)` com `val size = values.rows`.
+- `InequalitiesParams(level, seed, givens: Grid<Int?>,
+  clues: List<InequalityClue>, solution: Grid<Int>)`.
+- `InequalitiesRules`:
+  - `violatedClues(values: Grid<Int?>, clues: List<InequalityClue>): List<InequalityClue>`:
+    pistas em que ambas as casas estão preenchidas e `values[smaller] >= values[larger]`.
+  - `solves(givens: Grid<Int?>, values: Grid<Int?>, clues: List<InequalityClue>): Boolean`:
+    grade completa com dígitos em `1..N`, dadas intactas, sem repetição em
+    linha/coluna e sem desigualdades violadas.
+- `InequalitiesGame : Game<InequalitiesParams, InequalitiesState, InequalitiesAction>`,
+  com `InequalitiesGame.SIZE = "size"`,
+  `InequalitiesGame.givenCount(level, size)` (`size * size * givenPercent / 100`) e
+  `InequalitiesGame.clueCount(level, size)` (`2 * size * (size - 1) * cluePercent / 100`).
+
+`dev.game.app.ui.games.inequalities`: `inequalitiesPlayable` e
+`InequalitiesScreen(state, onAction)`.
+
+Descrições de estado de uma casa: "Vazia", "Notas 1, 3", "Valor 2",
+"Valor 2, dada", com os sufixos ", repetido" em conflito e
+", desigualdade violada" quando participa de pista violada. Cada sinal
+na borda (`<`, `>`, `^`, `v`) é desenhado sobre a divisão entre as duas
+casas em `Canvas` proporcional ao lado da casa (sem recorte no 7 × 7),
+com nó semântico descrevendo a pista e seu estado ("Violada" quando
+quebrada). Contador: "Jogadas: N".
+
+UNATTENDED CHOICE (espelhando T25 e T26 conforme `.batch/plan.md`):
+
+- Regras de borda de `Place`, `Note` e `Erase` seguem T25 (`Place` em
+  dada ou no mesmo dígito não muda nada; `Note` em preenchida não muda
+  nada; `Erase` em dada ou já vazia não muda nada; `Jogadas` conta
+  `Place` e `Erase` que alteraram dígito).
+- `Conflitos` conta jogadas `Place` que repetem dígito na linha ou
+  coluna (`LatinRules.conflicts`, como na T25 e T26); desigualdades
+  violadas são destacadas na tela e impedem a vitória até serem
+  corrigidas.
+- Frações de dadas e de desigualdades por nível arredondadas para baixo
+  (`divisão inteira`).
 
 ## Out of scope
 
