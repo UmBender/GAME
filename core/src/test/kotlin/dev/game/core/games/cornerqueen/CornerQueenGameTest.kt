@@ -98,7 +98,7 @@ class CornerQueenGameTest {
         val appWon =
             play(
                 paramsOf(start = QueenPos(3, 3)).initialState,
-                CornerQueenAction.Move(QueenPos(2, 2)),
+                CornerQueenAction.Move(QueenPos(1, 1)),
                 CornerQueenAction.Reply,
             )
         appWon.queen shouldBe QueenPos(0, 0)
