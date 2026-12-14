@@ -191,4 +191,12 @@ class MainActivityTest {
 
         compose.onNodeWithText("Robôs deslizantes").assertIsDisplayed()
     }
+
+    @Test
+    fun `main activity lists transformed sequence under memory`() {
+        compose.onNodeWithText("Memória").assertIsDisplayed()
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Sequência transformada"))
+
+        compose.onNodeWithText("Sequência transformada").assertIsDisplayed()
+    }
 }
